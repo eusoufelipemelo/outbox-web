@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 
 export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
@@ -156,4 +157,13 @@ export function Phone({ children, className }: { children: ReactNode; className?
 /** Superfície branca do Material (cartão). */
 export function Card({ children, className }: { children: ReactNode; className?: string }) {
   return <div className={cx("rounded-[24px] border border-[var(--line)] bg-white", className)}>{children}</div>;
+}
+
+/** Foto gerada para a apresentação (Magnific), com aproximação suave ao entrar no slide. */
+export function Photo({ src, alt, className, sizes = "(min-width: 1024px) 560px, 100vw", priority }: { src: string; alt: string; className?: string; sizes?: string; priority?: boolean }) {
+  return (
+    <div className={cx("apn-photo", className)}>
+      <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+    </div>
+  );
 }

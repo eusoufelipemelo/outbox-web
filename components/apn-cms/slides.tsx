@@ -1,14 +1,15 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import {
   BarChart3, Bell, Bot, BriefcaseBusiness, CalendarDays, Camera, Check, CheckCircle2, FileText, Gauge, Globe,
   Lightbulb, MapPin, MessageCircle, MousePointerClick, Navigation, PhoneCall, Radar, Search, Send, Sparkles,
   Star, Store, TrendingUp, Users, Video, X,
 } from "lucide-react";
-import { Card, Chip, In, Lead, Phone, Title, cx, useAfter, useCount, useTyping } from "./parts";
+import { Card, Chip, In, Lead, Phone, Photo, Title, cx, useAfter, useCount, useTyping } from "./parts";
 import { SITE } from "@/lib/site";
+import { GE_CONDICOES, GE_IMPLANTACAO, GE_ITENS_AUTORIDADE, GE_ITENS_COMUNS, GE_PLANOS, formatarReais } from "@/lib/google-empresas";
 
 export type SlideProps = { on: boolean };
 
@@ -23,11 +24,67 @@ function Frame({ children, className }: { children: ReactNode; className?: strin
 
 const T = "text-[36px] sm:text-[48px] lg:text-[58px]";
 
+/** Foto do segmento ao fundo e a tela do celular por cima (no celular, a tela sobe sobre a foto). */
+function PhotoPhone({ src, alt, children }: { src: string; alt: string; children: ReactNode }) {
+  return (
+    <div className="relative lg:pr-4">
+      <Photo src={src} alt={alt} className="aspect-[4/3] w-full lg:aspect-[4/5] lg:max-h-[560px] lg:w-[74%]" sizes="(min-width: 1024px) 420px, 100vw" />
+      <div className="relative -mt-40 flex justify-center lg:absolute lg:top-1/2 lg:right-0 lg:mt-0 lg:-translate-y-1/2">{children}</div>
+    </div>
+  );
+}
+
 /* ════════════════════ 1. capa ════════════════════ */
 
+/** Buscas de segmentos diferentes: a capa mostra que o sistema serve para qualquer negócio local. */
+const BUSCAS = [
+  { q: "dentista perto de mim", tipo: "Clínica odontológica", titulo: "Clareamento dental: quanto custa e quanto tempo dura", foto: "/img/apn/clinica.webp", alt: "Dentista na recepção da clínica usando o celular" },
+  { q: "padaria aberta agora", tipo: "Padaria", titulo: "Pão de fermentação natural: por que dura mais e faz bem", foto: "/img/apn/padaria.webp", alt: "Dono de padaria no balcão olhando o celular" },
+  { q: "loja de decoração em campinas", tipo: "Loja de decoração", titulo: "Como decorar a sala gastando pouco: 7 ideias práticas", foto: "/img/apn/loja.webp", alt: "Dona de loja de decoração na porta da loja" },
+  { q: "marcenaria de confiança", tipo: "Marcenaria", titulo: "Como escolher uma marcenaria: 6 cuidados antes de fechar", foto: "/img/apn/capa.webp", alt: "Marceneiro sorrindo com o celular na oficina" },
+];
+
+/** Digita a busca, mostra o resultado, espera e passa para o próximo segmento. */
+function useBuscas(on: boolean) {
+  const [i, setI] = useState(0);
+  const [n, setN] = useState(0);
+  const [shown, setShown] = useState(false);
+  useEffect(() => {
+    if (!on) {
+      setI(0);
+      setN(0);
+      setShown(false);
+      return;
+    }
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const q = BUSCAS[i].q;
+    if (reduce) {
+      setN(q.length);
+      setShown(true);
+      return;
+    }
+    let t: ReturnType<typeof setTimeout>;
+    let k = 0;
+    setN(0);
+    setShown(false);
+    const type = () => {
+      k += 1;
+      setN(k);
+      if (k < q.length) t = setTimeout(type, 55 + Math.random() * 35);
+      else
+        t = setTimeout(() => {
+          setShown(true);
+          t = setTimeout(() => setI((x) => (x + 1) % BUSCAS.length), 3600);
+        }, 450);
+    };
+    t = setTimeout(type, i === 0 ? 900 : 350);
+    return () => clearTimeout(t);
+  }, [on, i]);
+  return { atual: BUSCAS[i], i, typed: BUSCAS[i].q.slice(0, n), done: n >= BUSCAS[i].q.length, shown };
+}
+
 export function Capa({ on }: SlideProps) {
-  const { typed, done } = useTyping("marcenaria planejada perto de mim", on, { delay: 900, speed: 60 });
-  const results = useAfter(on, 3400);
+  const { atual, i, typed, done, shown } = useBuscas(on);
   return (
     <Frame>
       <div>
@@ -42,9 +99,9 @@ export function Capa({ on }: SlideProps) {
           </Title>
         </div>
         <Lead>
-          O OutBox CMS é o sistema que pesquisa o que seus clientes buscam, escreve os artigos, publica no seu site, no Google Empresas e nas redes, e mostra os resultados. Tudo em um lugar só, com a sua aprovação no celular.
+          O OutBox CMS é o sistema que pesquisa o que seus clientes buscam, escreve os artigos, publica no seu site, no Google Empresas e nas redes, e mostra os resultados.<span className="max-sm:hidden"> Para clínicas, lojas, escritórios, restaurantes, indústrias e prestadores de serviço. Tudo com a sua aprovação no celular.</span>
         </Lead>
-        <In d={260} className="mt-8 flex flex-wrap items-center gap-3 text-[14.5px] text-[var(--muted)]">
+        <In d={260} className="mt-8 flex flex-wrap items-center gap-3 text-[14.5px] text-[var(--muted)] max-sm:hidden">
           <Image src="/img/felipe-retrato.jpg" alt="" width={44} height={44} className="size-11 rounded-full object-cover" />
           <span>
             Criado pela OutBox
@@ -54,13 +111,27 @@ export function Capa({ on }: SlideProps) {
         </In>
       </div>
 
-      {/* a barra de busca viva */}
-      <In d={200} className="relative">
-        <div className="apn-float">
-          <Card className="p-4 shadow-[0_24px_60px_-28px_rgba(32,33,36,0.35)] sm:p-5">
-            <div className="flex h-14 items-center gap-3 rounded-full border border-[var(--line)] px-5 shadow-[0_1px_6px_rgba(32,33,36,0.18)]">
+      {/* foto do segmento + a barra de busca viva por cima */}
+      <In d={200} className="relative lg:pl-10">
+        <div className="apn-photo relative aspect-[4/3] w-full lg:aspect-[4/5] lg:max-h-[600px]">
+          {BUSCAS.map((b, k) => (
+            <Image
+              key={b.foto}
+              src={b.foto}
+              alt={k === i ? b.alt : ""}
+              fill
+              priority={k === 0}
+              sizes="(min-width: 1024px) 520px, 100vw"
+              className={cx("object-cover transition-opacity duration-1000", k === i ? "opacity-100" : "opacity-0")}
+            />
+          ))}
+          <span className="absolute top-4 left-4 rounded-full bg-white/90 px-3 py-1 text-[13px] font-medium text-[var(--ink-2)] backdrop-blur">{atual.tipo}</span>
+        </div>
+        <div className="apn-float relative -mt-24 px-3 sm:px-6 lg:absolute lg:bottom-8 lg:-left-6 lg:mt-0 lg:w-[86%] lg:px-0">
+          <Card className="p-4 shadow-[0_24px_60px_-24px_rgba(32,33,36,0.45)]">
+            <div className="flex h-13 items-center gap-3 rounded-full border border-[var(--line)] px-5 shadow-[0_1px_6px_rgba(32,33,36,0.18)]">
               <Search className="size-5 shrink-0 text-[var(--muted)]" aria-hidden />
-              <span className="min-w-0 flex-1 truncate text-[17px] text-[var(--ink)]">
+              <span className="min-w-0 flex-1 truncate text-[16.5px] text-[var(--ink)]">
                 {typed}
                 {!done ? <span className="apn-caret" /> : null}
               </span>
@@ -70,47 +141,26 @@ export function Capa({ on }: SlideProps) {
                 ))}
               </span>
             </div>
-
-            <div className={cx("grid transition-all duration-700", results ? "mt-4 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
+            <div className={cx("grid transition-all duration-500", shown ? "mt-3 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
               <div className="overflow-hidden">
-                {/* mapa com o perfil da empresa no topo */}
-                <div className="relative h-36 overflow-hidden rounded-2xl bg-[#e8eaed]">
-                  <svg viewBox="0 0 400 150" className="absolute inset-0 h-full w-full" aria-hidden>
-                    <path d="M0 95 C80 80 120 120 200 98 S320 60 400 80" stroke="#fff" strokeWidth="14" fill="none" />
-                    <path d="M150 0 L170 150" stroke="#fff" strokeWidth="10" />
-                    <path d="M290 0 L270 150" stroke="#fff" strokeWidth="8" />
-                    <rect x="20" y="18" width="90" height="50" rx="6" fill="#d4e8d4" />
-                    <rect x="310" y="96" width="70" height="40" rx="6" fill="#d4e8d4" />
-                  </svg>
-                  {[
-                    { x: "28%", y: "30%", c: "var(--g-red)", d: 0, big: true },
-                    { x: "62%", y: "52%", c: "#9aa0a6", d: 150 },
-                    { x: "80%", y: "26%", c: "#9aa0a6", d: 260 },
-                  ].map((p, i) => (
-                    <span key={i} className="apn-pin absolute" style={{ left: p.x, top: p.y, "--d": p.d } as CSSProperties}>
-                      <MapPin className={p.big ? "size-9 drop-shadow" : "size-6"} style={{ color: p.c, fill: p.c }} strokeWidth={1.5} aria-hidden />
-                    </span>
-                  ))}
-                </div>
-                <div className="mt-3 flex items-start gap-3 rounded-2xl bg-[var(--soft)] p-3.5">
+                <div className="flex items-center gap-3 rounded-2xl bg-[var(--soft)] p-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--t-red)] text-[var(--g-red)]">
-                    <Store className="size-5" aria-hidden />
+                    <MapPin className="size-5" aria-hidden />
                   </span>
                   <div className="min-w-0 text-[14px]">
-                    <p className="font-semibold text-[var(--ink)]">Sua empresa</p>
+                    <p className="font-semibold text-[var(--ink)]">Sua empresa, 1º no mapa</p>
                     <p className="flex items-center gap-1 text-[var(--muted)]">
                       <span className="font-medium text-[var(--ink)]">5,0</span>
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star key={i} className="size-3.5 fill-[var(--g-yellow)] text-[var(--g-yellow)]" aria-hidden />
+                      {Array.from({ length: 5 }).map((_, k) => (
+                        <Star key={k} className="size-3.5 fill-[var(--g-yellow)] text-[var(--g-yellow)]" aria-hidden />
                       ))}
-                      <span>Aberto agora</span>
+                      <span className="truncate">{atual.tipo}</span>
                     </p>
                   </div>
                 </div>
-                <div className="mt-3 rounded-2xl p-3.5 ring-1 ring-[var(--line)]">
+                <div className="mt-2.5 rounded-2xl px-3 py-2.5 ring-1 ring-[var(--line)]">
                   <p className="text-[12.5px] text-[#188038]">seusite.com.br › blog</p>
-                  <p className="text-[16px] leading-snug text-[#1a0dab]">Móveis planejados: quanto custa e como escolher em 2026</p>
-                  <p className="mt-0.5 text-[13px] text-[var(--muted)]">Artigo escrito e publicado pelo OutBox CMS, com resposta direta e perguntas frequentes.</p>
+                  <p className="text-[15.5px] leading-snug text-[#1a0dab]">{atual.titulo}</p>
                 </div>
               </div>
             </div>
@@ -124,7 +174,7 @@ export function Capa({ on }: SlideProps) {
 /* ════════════════════ 2. a busca mudou ════════════════════ */
 
 export function BuscaMudou({ on }: SlideProps) {
-  const { typed } = useTyping("Segundo o blog da Sua Empresa, o preço de uma cozinha planejada depende de três pontos: material, medidas e acabamento…", on, { delay: 1400, speed: 28 });
+  const { typed } = useTyping("Segundo o blog da Sua Empresa, o preço de um clareamento dental depende de três pontos: a técnica usada, o número de sessões e a avaliação inicial…", on, { delay: 1400, speed: 28 });
   return (
     <Frame>
       <div>
@@ -135,6 +185,9 @@ export function BuscaMudou({ on }: SlideProps) {
         <In d={260} className="mt-7 flex flex-wrap gap-2">
           <Chip tone="red" icon={<MapPin className="size-3.5" aria-hidden />}>Busca local no mapa</Chip>
           <Chip tone="blue" icon={<Sparkles className="size-3.5" aria-hidden />}>Respostas de IA</Chip>
+        </In>
+        <In d={340} className="mt-7">
+          <Photo src="/img/apn/busca.webp" alt="Mulher andando numa rua comercial procurando uma empresa no celular" className="aspect-[16/9] w-full lg:aspect-[5/2]" />
         </In>
       </div>
       <div className="grid gap-4">
@@ -267,10 +320,10 @@ export function Jornada({ on }: SlideProps) {
 
 /* ════════════════════ 5. pesquisa de demanda ════════════════════ */
 
-const SUGESTOES = ["cozinha planejada preço", "cozinha planejada pequena", "quanto custa cozinha planejada", "cozinha planejada em campinas", "vale a pena fazer cozinha planejada"];
+const SUGESTOES = ["implante dentário preço", "implante dentário dói", "implante dentário quanto tempo dura", "implante dentário em campinas", "implante dentário vale a pena"];
 
 export function Demanda({ on }: SlideProps) {
-  const { typed, done } = useTyping("cozinha planejada", on, { delay: 800, speed: 70 });
+  const { typed, done } = useTyping("implante dentário", on, { delay: 800, speed: 70 });
   const impr = useCount(140, on, { delay: 1400 });
   return (
     <Frame>
@@ -430,7 +483,7 @@ export function Sincronismo({ on }: SlideProps) {
               </span>
               <div>
                 <p className="text-[13px] text-[var(--muted)]">Artigo aprovado</p>
-                <p className="text-[15.5px] leading-snug font-semibold">Quanto custa uma cozinha planejada</p>
+                <p className="text-[15.5px] leading-snug font-semibold">Quanto custa abrir uma empresa em 2027</p>
               </div>
             </div>
           </Card>
@@ -486,6 +539,7 @@ export function GoogleEmpresas({ on }: SlideProps) {
         </In>
       </div>
       <In d={200}>
+        <PhotoPhone src="/img/apn/loja.webp" alt="Dona de loja de decoração na porta da loja">
         <Phone>
           <div className="px-4 pb-5">
             <p className="text-[18px] font-semibold">Sua empresa</p>
@@ -494,7 +548,7 @@ export function GoogleEmpresas({ on }: SlideProps) {
               {Array.from({ length: 5 }).map((_, i) => (
                 <Star key={i} className="size-3 fill-[var(--g-yellow)] text-[var(--g-yellow)]" aria-hidden />
               ))}
-              Marcenaria
+              Loja de decoração
             </p>
             <div className="mt-3 grid grid-cols-4 gap-1.5 text-center text-[11px] text-[#174ea6]">
               {[
@@ -512,11 +566,12 @@ export function GoogleEmpresas({ on }: SlideProps) {
             <div className={cx("mt-4 rounded-2xl border border-[var(--line)] p-3 transition-all duration-700", on ? "opacity-100" : "opacity-0")} style={{ transitionDelay: "900ms" }}>
               <p className="text-[11.5px] text-[var(--muted)]">Novidade publicada pelo OutBox CMS</p>
               <div className="mt-2 h-24 rounded-xl bg-[linear-gradient(135deg,#fce8e6,#fef7e0)]" />
-              <p className="mt-2 text-[13px] leading-snug">Procurando cozinha planejada em Campinas? Veja quanto custa e o que muda no preço.</p>
+              <p className="mt-2 text-[13px] leading-snug">Procurando loja de decoração em Campinas? Veja 7 ideias para decorar a sala gastando pouco.</p>
               <span className="mt-2 inline-block rounded-full bg-[var(--g-blue)] px-3 py-1 text-[12px] font-medium text-white">Saiba mais</span>
             </div>
           </div>
         </Phone>
+        </PhotoPhone>
       </In>
     </Frame>
   );
@@ -545,6 +600,9 @@ export function Automacoes({ on }: SlideProps) {
         </In>
       </div>
       <In d={200} className="grid gap-4">
+        <div className="relative">
+          <Photo src="/img/apn/padaria.webp" alt="Dono de padaria no balcão olhando o celular" className="aspect-[16/9] w-full" />
+        </div>
         <Card className="p-5">
           <p className="flex items-center gap-2 text-[14px] font-medium text-[var(--muted)]">
             <CalendarDays className="size-4 text-[var(--g-blue)]" aria-hidden /> Agenda da semana
@@ -576,7 +634,7 @@ export function Automacoes({ on }: SlideProps) {
             <Send className="size-4 text-[#229ed9]" aria-hidden /> Telegram, agora
           </p>
           <p className="mt-2 text-[15px] leading-snug">
-            <b>Novo artigo pronto:</b> “Quanto custa uma cozinha planejada”. Nota SEO 100, GEO 100. Vai ao ar amanhã às 9h.
+            <b>Novo artigo pronto:</b> “Pão de fermentação natural: por que dura mais”. Nota SEO 100, GEO 100. Vai ao ar amanhã às 9h.
           </p>
           <div className="mt-3 flex gap-2">
             <span className="rounded-full bg-[var(--g-green)] px-4 py-1.5 text-[13px] font-medium text-white">Aprovar</span>
@@ -607,13 +665,14 @@ export function AreaCliente({ on }: SlideProps) {
         </In>
       </div>
       <In d={200}>
+        <PhotoPhone src="/img/apn/clinica.webp" alt="Dentista aprovando um artigo pelo celular na recepção da clínica">
         <Phone>
           <div className="px-4 pb-5">
             <p className="text-[12px] text-[var(--muted)]">Sugerir temas</p>
             <p className="mt-1 text-[15px] font-semibold">Escolha a versão do tema</p>
             {[
-              { t: "Quanto custa um armário de MDF em 2026", r: "É assim que as pessoas perguntam quando estão decidindo" },
-              { t: "Armário de MDF dura quanto tempo?", r: "Dúvida comum antes de comprar" },
+              { t: "Clareamento dental: quanto custa em 2026", r: "É assim que as pessoas perguntam quando estão decidindo" },
+              { t: "Clareamento dental dói? O que esperar", r: "Dúvida comum antes de marcar a consulta" },
             ].map((s, i) => (
               <div
                 key={s.t}
@@ -631,6 +690,7 @@ export function AreaCliente({ on }: SlideProps) {
             <span className={cx("mt-3 block rounded-full bg-[var(--ink)] py-2.5 text-center text-[13px] font-medium text-white transition-opacity", pick ? "opacity-100" : "opacity-40")}>Enviar tema escolhido</span>
           </div>
         </Phone>
+        </PhotoPhone>
       </In>
     </Frame>
   );
@@ -832,34 +892,44 @@ export function Comparacao({ on }: SlideProps) {
 export function Resultados({ on }: SlideProps) {
   const itens = [
     { i: Search, c: "var(--g-blue)", t: "var(--t-blue)", h: "Mais buscas levando ao seu site", p: "Artigos para o que as pessoas realmente digitam, publicados com constância." },
-    { i: MapPin, c: "var(--g-red)", t: "var(--t-red)", h: "Mais presença no mapa", p: "Perfil completo e ativo, com novidades que usam a busca local da sua cidade." },
-    { i: Sparkles, c: "var(--g-green)", t: "var(--t-green)", h: "Citado pelas IAs", p: "Conteúdo no formato que ChatGPT, Gemini e o resumo com IA do Google usam como fonte." },
+    { i: MapPin, c: "var(--g-red)", t: "var(--t-red)", h: "Mais presença no mapa", p: "Perfil completo e ativo, com novidades na busca local da sua cidade." },
+    { i: Sparkles, c: "var(--g-green)", t: "var(--t-green)", h: "Citado pelas IAs", p: "Conteúdo no formato que ChatGPT, Gemini e o Google usam como fonte." },
     { i: MousePointerClick, c: "#e37400", t: "var(--t-yellow)", h: "Mais contatos", p: "Ligações, rotas, mensagens e cliques no site acompanhados no painel." },
   ];
   return (
-    <div className="mx-auto flex min-h-full w-full max-w-[1240px] flex-col justify-center px-5 pt-6 pb-10 sm:px-10 lg:py-10">
-      <Title className={T}>Os resultados que o sistema gera</Title>
-      <Lead>Constância e qualidade são o que o Google recompensa. O OutBox CMS entrega as duas, todo mês, sem depender de alguém lembrar.</Lead>
-      <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {itens.map((x, i) => {
-          const Icon = x.i;
-          return (
-            <In key={x.h} d={300 + i * 140}>
-              <Card className="h-full p-5">
-                <span className="flex size-12 items-center justify-center rounded-2xl" style={{ background: x.t, color: x.c }}>
-                  <Icon className="size-6" aria-hidden />
-                </span>
-                <p className="mt-4 text-[18px] leading-snug font-semibold">{x.h}</p>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-[var(--muted)]">{x.p}</p>
-              </Card>
-            </In>
-          );
-        })}
+    <Frame className="lg:grid-cols-[1.05fr_1fr]">
+      <div>
+        <Title className={T}>Os resultados que o sistema gera</Title>
+        <Lead>Constância e qualidade são o que o Google recompensa. O OutBox CMS entrega as duas, todo mês, sem depender de alguém lembrar.</Lead>
+        <div className="mt-7 grid gap-3 sm:grid-cols-2">
+          {itens.map((x, k) => {
+            const Icon = x.i;
+            return (
+              <In key={x.h} d={300 + k * 130}>
+                <div className="flex h-full gap-3 rounded-[20px] bg-[var(--soft)] p-4">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-xl" style={{ background: x.t, color: x.c }}>
+                    <Icon className="size-5" aria-hidden />
+                  </span>
+                  <span>
+                    <span className="block text-[16px] leading-snug font-semibold">{x.h}</span>
+                    <span className="mt-1 block text-[14px] leading-snug text-[var(--muted)]">{x.p}</span>
+                  </span>
+                </div>
+              </In>
+            );
+          })}
+        </div>
       </div>
-      <In d={900} className={cx("mt-6 rounded-2xl bg-[var(--t-green)] px-5 py-4 text-[15px] text-[#0d652d]", !on && "")}>
-        Exemplo real do Search Console de um site da OutBox: a busca “diferença entre site e landing page” passou de 0 para 15 aparições em um mês, e virou pauta.
+      <In d={200} className="relative">
+        <Photo src="/img/apn/showroom.webp" alt="Empresária fechando negócio com um casal de clientes" className="aspect-[4/3] w-full lg:aspect-[4/5] lg:max-h-[580px]" />
+        <div className={cx("relative mx-3 -mt-16 rounded-[20px] bg-white p-4 text-[14.5px] leading-snug text-[var(--ink-2)] shadow-[0_20px_50px_-24px_rgba(32,33,36,0.5)] transition-all duration-700 sm:mx-6 lg:absolute lg:right-6 lg:bottom-6 lg:left-6 lg:mx-0 lg:mt-0", on ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0")} style={{ transitionDelay: "1100ms" }}>
+          <p className="flex items-center gap-2 text-[13px] font-medium text-[var(--g-green)]">
+            <TrendingUp className="size-4" aria-hidden /> Exemplo real do Search Console
+          </p>
+          <p className="mt-1">A busca “diferença entre site e landing page” passou de 0 para 15 aparições em um mês num site da OutBox, e virou pauta.</p>
+        </div>
       </In>
-    </div>
+    </Frame>
   );
 }
 
@@ -904,6 +974,106 @@ export function Futuro({ on }: SlideProps) {
           );
         })}
       </div>
+    </div>
+  );
+}
+
+/* ════════════════════ 16. investimento (planos do site, mesma fonte da página Google Empresas) ════════════════════ */
+
+const ORDEM_PLANOS = ["essencial", "crescimento", "autoridade"] as const;
+
+export function Investimento({ on }: SlideProps) {
+  const planos = ORDEM_PLANOS.map((id) => GE_PLANOS.find((p) => p.id === id)!);
+  const wa = (texto: string) => `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent(`Olá, Felipe! Vi a apresentação do OutBox CMS e quero o ${texto}.`)}`;
+  return (
+    <div className="mx-auto flex min-h-full w-full max-w-[1240px] flex-col justify-center px-5 pt-4 pb-10 sm:px-10 lg:py-4">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <Title className="text-[34px] sm:text-[42px] lg:text-[46px]">Escolha o plano da sua empresa</Title>
+        <In d={200} className="flex flex-wrap gap-2">
+          {GE_ITENS_COMUNS.map((t) => (
+            <Chip key={t} tone="ink" icon={<Check className="size-3.5 text-[var(--g-green)]" aria-hidden />}>
+              {t}
+            </Chip>
+          ))}
+        </In>
+      </div>
+
+      <div className="mt-6 grid gap-4 lg:grid-cols-3 lg:items-start">
+        {planos.map((p, k) => {
+          const d = p.destaque;
+          return (
+            <div
+              key={p.id}
+              className={cx(
+                "relative flex flex-col rounded-[28px] p-5 transition-all duration-700",
+                d ? "bg-[var(--ink)] text-white shadow-[0_30px_60px_-30px_rgba(32,33,36,0.7)] max-lg:order-first max-lg:mt-3" : "border border-[var(--line)] bg-white",
+                on ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0",
+              )}
+              style={{ transitionDelay: `${450 + k * 140}ms` }}
+            >
+              {d ? (
+                <span className="absolute -top-3 left-6 rounded-full bg-[var(--ob)] px-3 py-1 text-[12.5px] font-semibold text-black">Recomendado</span>
+              ) : null}
+              <p className={cx("text-[14px]", d ? "text-white/70" : "text-[var(--muted)]")}>{p.perfil}</p>
+              <p className="mt-1 text-[22px] font-bold">{p.nome}</p>
+              <p className="mt-3 flex items-baseline gap-1">
+                <span className="text-[36px] leading-none font-bold tracking-tight">{formatarReais(p.preco)}</span>
+                <span className={cx("text-[15px]", d ? "text-white/70" : "text-[var(--muted)]")}>/mês</span>
+              </p>
+              <p className={cx("mt-2 text-[14.5px]", d ? "text-white/80" : "text-[var(--ink-2)]")}>
+                <b className="font-semibold">{p.artigos} artigos por mês</b>, cerca de {formatarReais(p.porArtigo)} por artigo
+              </p>
+              <p className={cx("mt-3 text-[14.5px] leading-snug", d ? "text-white/75" : "text-[var(--muted)]")}>{p.resumo}</p>
+              {d ? (
+                <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 text-[13.5px]">
+                  {GE_ITENS_AUTORIDADE.map((t) => (
+                    <li key={t} className="flex items-start gap-2">
+                      <Check className="mt-0.5 size-4 shrink-0 text-[var(--g-yellow)]" aria-hidden />
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <a
+                href={wa(`${p.nome} (${p.artigos} artigos por mês)`)}
+                target="_blank"
+                rel="noreferrer"
+                className={cx(
+                  "mt-auto inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-full px-5 pt-0 text-[15px] font-medium transition-colors",
+                  d ? "mt-5 bg-[var(--ob)] text-black hover:bg-[#ff6a47]" : "mt-5 bg-[var(--soft-2)] text-[var(--ink)] hover:bg-[var(--line)]",
+                )}
+              >
+                <MessageCircle className="size-4" aria-hidden />
+                Quero o {p.nome.replace("Plano ", "")}
+              </a>
+            </div>
+          );
+        })}
+      </div>
+
+      <In d={900} className="mt-4 grid gap-4 lg:grid-cols-[1.4fr_1fr]">
+        <div className="flex flex-col gap-3 rounded-[24px] bg-[var(--t-blue)] p-4 sm:flex-row sm:items-start sm:gap-6 sm:p-5">
+          <div className="shrink-0">
+            <p className="text-[14px] text-[#174ea6]">Implantação, uma vez só</p>
+            <p className="text-[32px] leading-tight font-bold text-[#0b3d91]">{formatarReais(GE_IMPLANTACAO.valor)}</p>
+            <p className="mt-1 max-w-[30ch] text-[13.5px] text-[#174ea6]">{GE_IMPLANTACAO.pagamento}</p>
+          </div>
+          <ul className="grid gap-1 text-[13.5px] leading-snug text-[#0b3d91]">
+            {GE_IMPLANTACAO.inclui.map((t) => (
+              <li key={t} className="flex items-start gap-2">
+                <Check className="mt-0.5 size-4 shrink-0" aria-hidden />
+                {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="rounded-[24px] bg-[var(--soft)] p-4 text-[13.5px] leading-snug text-[var(--ink-2)] sm:p-5">
+          <p className="text-[15px] font-semibold text-[var(--ink)]">Formas de pagamento e contrato</p>
+          <p className="mt-1.5">{GE_CONDICOES.pagamento}</p>
+          <p className="mt-1.5">{GE_CONDICOES.contrato}</p>
+          <p className="mt-1.5">Troca de plano de um mês para o outro, para subir ou descer.</p>
+        </div>
+      </In>
     </div>
   );
 }
@@ -987,5 +1157,6 @@ export const SLIDES = [
   { id: "comparacao", nav: "O que muda", C: Comparacao },
   { id: "resultados", nav: "Resultados", C: Resultados },
   { id: "futuro", nav: "Próximas atualizações", C: Futuro },
+  { id: "investimento", nav: "Planos e investimento", C: Investimento },
   { id: "contato", nav: "Vamos conversar", C: Fechamento },
 ] as const;

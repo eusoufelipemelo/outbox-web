@@ -224,3 +224,18 @@
   }
   .apn-wipe { display: none; }
 }
+
+/* fotos: leve aproximação ao entrar no slide (uma vez) */
+.apn-photo {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: var(--soft-2);
+}
+.apn-photo img {
+  transform: scale(1.08);
+  transition: transform 2600ms var(--ease-out) 200ms;
+}
+.on .apn-photo img {
+  transform: none;
+}
