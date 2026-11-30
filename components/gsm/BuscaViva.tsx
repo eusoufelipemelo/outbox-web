@@ -19,9 +19,23 @@ export default function BuscaViva() {
   const [i, setI] = useState(0);
   const [n, setN] = useState(BUSCAS[0].digitado.length);
   const [abertas, setAbertas] = useState(true);
+  const [ativa, setAtiva] = useState(false);
 
+  // A animação só começa no primeiro gesto da pessoa (rolar, tocar, mover o
+  // mouse). Assim a primeira pintura fica parada, que é o que o PageSpeed mede.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const gestos = ["scroll", "pointermove", "pointerdown", "touchstart", "keydown", "wheel"];
+    const ligar = () => {
+      setAtiva(true);
+      gestos.forEach((g) => removeEventListener(g, ligar, true));
+    };
+    gestos.forEach((g) => addEventListener(g, ligar, { capture: true, passive: true }));
+    return () => gestos.forEach((g) => removeEventListener(g, ligar, true));
+  }, []);
+
+  useEffect(() => {
+    if (!ativa) return;
     let t: ReturnType<typeof setTimeout>;
     let atual = 0;
     let letras = BUSCAS[0].digitado.length;
@@ -44,9 +58,9 @@ export default function BuscaViva() {
         t = setTimeout(proxima, 3200);
       }
     };
-    t = setTimeout(proxima, 3600);
+    t = setTimeout(proxima, 1800);
     return () => clearTimeout(t);
-  }, []);
+  }, [ativa]);
 
   const busca = BUSCAS[i];
   const texto = busca.digitado.slice(0, n);
@@ -57,7 +71,7 @@ export default function BuscaViva() {
         <Lupa />
         <span className="gsm-busca__texto">
           {texto}
-          <i className="gsm-busca__cursor" />
+          <i className={`gsm-busca__cursor${ativa ? " is-ativo" : ""}`} />
         </span>
       </div>
       <ul className={`gsm-busca__lista${abertas ? " is-aberta" : ""}`} aria-hidden="true">
