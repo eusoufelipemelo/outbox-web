@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
 import localFont from "next/font/local";
 import BuscaViva from "@/components/gsm/BuscaViva";
 import Diagnostico from "@/components/gsm/Diagnostico";
@@ -46,6 +46,8 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
 };
+
+const { props: fotoCapa } = getImageProps({ src: "/img/gsm/padaria.webp", alt: "", width: 1200, height: 1500, sizes: "340px", quality: 75 });
 
 const preco = GSM.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
@@ -169,17 +171,18 @@ export default function Page() {
               </ul>
             </div>
             <div className="gsm-hero__visual">
-              <figure className="gsm-hero__foto">
-                <Image
-                  src="/img/gsm/padaria.webp"
+              {/* No computador, a foto; no celular, só o app (a foto nem é baixada). */}
+              <picture className="gsm-hero__foto">
+                <source media="(min-width: 1024px)" srcSet={fotoCapa.srcSet} sizes="340px" />
+                <img
+                  src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
                   alt="Dona de padaria sorrindo no balcão enquanto acompanha no celular o progresso do seu negócio"
                   width={1200}
                   height={1500}
-                  priority
                   fetchPriority="high"
-                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 80vw"
+                  decoding="async"
                 />
-              </figure>
+              </picture>
               <Celular className="gsm-hero__cel" rotulo="Tela inicial do app Google Sem Mistério: dia 8 de 30, tarefa de hoje e nota 62 de 100">
                 <TelaHoje />
               </Celular>

@@ -271,7 +271,8 @@ body:has(.gsm-lp)::after { display: none; }
 /* Capa: foto + celular */
 .gsm-hero__visual { position: relative; min-height: 470px; }
 .gsm-hero__foto { margin: 0 0 0 auto; width: 340px; max-width: 78%; }
-.gsm-hero__foto img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); }
+.gsm-hero__foto { display: block; }
+.gsm-hero__foto img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); }
 .gsm-hero__cel { position: absolute; left: 0; bottom: -12px; }
 
 /* Celular e telas do app */
@@ -424,7 +425,9 @@ body:has(.gsm-lp)::after { display: none; }
 .gsm-oferta__form-titulo { font-size: 18px; font-weight: 500; margin-bottom: 14px; }
 
 @media (max-width: 1023px) {
-  .gsm-hero__visual { max-width: 460px; width: 100%; margin-inline: auto; }
+  .gsm-hero__visual { min-height: 0; display: flex; justify-content: center; }
+  .gsm-hero__foto { display: none; }
+  .gsm-hero__cel { position: static; }
   .gsm-telas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; }
   .gsm-depoimentos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .gsm-numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -433,9 +436,7 @@ body:has(.gsm-lp)::after { display: none; }
 @media (max-width: 720px) {
   .gsm-hero { padding-block: 28px 40px; }
   .gsm-hero__acoes .gsm-btn { width: 100%; }
-  .gsm-hero__visual { min-height: 400px; }
-  .gsm-hero__foto { width: 66%; }
-  .gsm-hero__cel { transform: scale(0.8); transform-origin: bottom left; bottom: 0; }
+
   .gsm-telas, .gsm-depoimentos, .gsm-ad, .gsm-passos-como { grid-template-columns: minmax(0, 1fr); }
   .gsm-lugares__demo { padding: 18px; }
   .gsm-oferta-secao { padding-block: 56px; }
