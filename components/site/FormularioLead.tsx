@@ -35,6 +35,7 @@ export default function FormularioLead({
   servicoPadrao,
   botao,
   aviso,
+  destino,
 }: {
   jornada: Jornada;
   campos: CampoLead[];
@@ -43,6 +44,8 @@ export default function FormularioLead({
   botao: string;
   /** Frase curta acima do botão (ex.: "Entrar na lista não confirma vaga"). */
   aviso?: string;
+  /** Para onde vai depois de enviar (padrão: página de obrigado da jornada). */
+  destino?: string;
 }) {
   const { t, href, locale } = useI18n();
   const router = useRouter();
@@ -108,7 +111,7 @@ export default function FormularioLead({
       const json = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(json?.error ?? "Não conseguimos enviar agora. Tente novamente ou fale direto no WhatsApp.");
       evento("generate_lead", { jornada });
-      router.push(href(`/obrigado?origem=${jornada}`));
+      router.push(destino ?? href(`/obrigado?origem=${jornada}`));
     } catch (err) {
       setErro(t(err instanceof Error ? err.message : "Não conseguimos enviar agora. Tente novamente ou fale direto no WhatsApp."));
       setEnviando(false);

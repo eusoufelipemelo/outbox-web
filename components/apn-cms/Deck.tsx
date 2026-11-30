@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, LayoutGrid, Minimize, X } from "lucide-react";
 import { SLIDES } from "./slides";
+import Portao, { APN_CONVITE, jaLiberado, liberarNoNavegador } from "./Portao";
 import { cx } from "./parts";
 import "./apn.css";
 
@@ -40,6 +41,8 @@ export default function Deck({ fontClass }: { fontClass: string }) {
   const [wipe, setWipe] = useState<"go" | "back" | null>(null);
   const [menu, setMenu] = useState(false);
   const [full, setFull] = useState(false);
+  // a apresentação abre para quem deixou os dados (cookie) ou veio pelo link de convite
+  const [acesso, setAcesso] = useState<"verificando" | "bloqueado" | "liberado">("verificando");
   const busy = useRef(false);
   const stage = useRef<HTMLDivElement>(null);
   const total = SLIDES.length;
@@ -71,6 +74,16 @@ export default function Deck({ fontClass }: { fontClass: string }) {
     [idx, total],
   );
 
+  useEffect(() => {
+    const url = new URL(location.href);
+    if (url.searchParams.get("convite") === APN_CONVITE) {
+      liberarNoNavegador();
+      url.searchParams.delete("convite");
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+    }
+    setAcesso(jaLiberado() ? "liberado" : "bloqueado");
+  }, []);
+
   // abre no slide do endereço (#5) e marca o primeiro como ativo
   useEffect(() => {
     const n = Number(location.hash.replace("#", ""));
@@ -83,6 +96,9 @@ export default function Deck({ fontClass }: { fontClass: string }) {
   // teclado
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
+      if (acesso !== "liberado") return;
+      const alvo = e.target as HTMLElement | null;
+      if (alvo && (alvo.tagName === "INPUT" || alvo.tagName === "TEXTAREA" || alvo.isContentEditable)) return;
       if (menu && e.key === "Escape") return setMenu(false);
       if (["ArrowRight", "PageDown", " "].includes(e.key)) {
         e.preventDefault();
@@ -111,7 +127,7 @@ export default function Deck({ fontClass }: { fontClass: string }) {
     const end = (e: TouchEvent) => {
       const dx = e.changedTouches[0].clientX - x0;
       const dy = e.changedTouches[0].clientY - y0;
-      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) goTo(idx + (dx < 0 ? 1 : -1));
+      if (acesso === "liberado" && Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.4) goTo(idx + (dx < 0 ? 1 : -1));
     };
     el.addEventListener("touchstart", start, { passive: true });
     el.addEventListener("touchend", end, { passive: true });
@@ -119,7 +135,7 @@ export default function Deck({ fontClass }: { fontClass: string }) {
       el.removeEventListener("touchstart", start);
       el.removeEventListener("touchend", end);
     };
-  }, [goTo, idx]);
+  }, [goTo, idx, acesso]);
 
   useEffect(() => {
     const onFs = () => setFull(Boolean(document.fullscreenElement));
@@ -145,21 +161,27 @@ export default function Deck({ fontClass }: { fontClass: string }) {
           <span className="rounded-full bg-[var(--soft-2)] px-2.5 py-0.5 text-[13px] font-medium text-[var(--ink-2)]">CMS</span>
         </div>
         <p className="hidden min-w-0 truncate text-[14px] text-[var(--muted)] md:block" aria-live="polite">
-          {SLIDES[idx].nav}
+          {acesso === "liberado" ? SLIDES[idx].nav : "Apresentação do OutBox CMS"}
         </p>
         <div className="flex items-center gap-1">
           <button type="button" onClick={toggleFull} className={cx(btn, "text-[var(--ink-2)] hover:bg-[var(--soft-2)] max-sm:hidden")} aria-label={full ? "Sair da tela cheia" : "Tela cheia"}>
             {full ? <Minimize className="size-5" aria-hidden /> : <Expand className="size-5" aria-hidden />}
           </button>
+{acesso === "liberado" ? (
           <button type="button" onClick={() => setMenu(true)} className={cx(btn, "text-[var(--ink-2)] hover:bg-[var(--soft-2)]")} aria-label="Ver todos os slides" aria-haspopup="dialog">
             <LayoutGrid className="size-5" aria-hidden />
           </button>
+          ) : null}
         </div>
       </header>
 
       {/* palco */}
       <div ref={stage} className="apn-scroll relative z-10 min-h-0 flex-1 overflow-y-auto overscroll-contain" aria-live="off">
-        <Mount key={shown} C={Current} label={`Slide ${shown + 1} de ${total}: ${SLIDES[shown].nav}`} />
+        {acesso === "liberado" ? (
+          <Mount key={shown} C={Current} label={`Slide ${shown + 1} de ${total}: ${SLIDES[shown].nav}`} />
+        ) : acesso === "bloqueado" ? (
+          <Portao aoLiberar={() => setAcesso("liberado")} />
+        ) : null}
       </div>
 
       {/* as quatro cores varrendo a tela na troca */}
@@ -175,7 +197,7 @@ export default function Deck({ fontClass }: { fontClass: string }) {
       </div>
 
       {/* navegação inferior (estilo app no celular) */}
-      <nav className="relative z-30 shrink-0 px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] sm:px-8 sm:pb-6" aria-label="Navegação da apresentação">
+      <nav hidden={acesso !== "liberado"} className="relative z-30 shrink-0 px-3 pt-2 pb-[calc(env(safe-area-inset-bottom)+10px)] sm:px-8 sm:pb-6" aria-label="Navegação da apresentação">
         <div className="mx-auto flex max-w-[760px] items-center gap-2 rounded-full border border-[var(--line)] bg-white/90 p-1.5 shadow-[0_8px_30px_-14px_rgba(32,33,36,0.35)] backdrop-blur-xl">
           <button type="button" onClick={() => goTo(idx - 1)} disabled={idx === 0} className={cx(btn, "text-[var(--ink)] hover:bg-[var(--soft-2)]")} aria-label="Slide anterior">
             <ChevronLeft className="size-6" aria-hidden />

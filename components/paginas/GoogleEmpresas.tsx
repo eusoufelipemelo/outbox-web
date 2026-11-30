@@ -17,7 +17,7 @@ import Faq from "@/components/site/Faq";
 import AboutFelipe from "@/components/site/AboutFelipe";
 import ScrollEffects from "@/components/ui/ScrollEffects";
 import { Revelar } from "@/components/ui/revelar";
-import PlanosGE from "@/components/google-empresas/PlanosGE";
+import ApresentacaoGE from "@/components/google-empresas/ApresentacaoGE";
 import { FundoHero } from "@/components/oferta/Blocos";
 import VantagensGE from "@/components/google-empresas/VantagensGE";
 import { descricaoLocal } from "@/lib/regiao";
@@ -26,12 +26,9 @@ import {
   GE_CONDICOES,
   GE_CONTEXTO,
   GE_FAQ,
-  GE_IMPLANTACAO,
   GE_PASSOS,
-  GE_PLANOS,
   GE_PROBLEMAS,
   GE_ROTA,
-  formatarReais,
   geWhatsapp,
 } from "@/lib/google-empresas";
 import { getT } from "@/lib/i18n/server";
@@ -43,7 +40,7 @@ const urlPagina = (locale: Locale) => `${SITE.url}${localizar(locale, GE_ROTA)}`
 /* O layout acrescenta " · OutBox Group" ao título: o total fica em 53 caracteres. */
 const TITULO = "Google Meu Negócio e Google Empresas: artigos com SEO e GEO";
 const DESCRICAO =
-  "Artigos com SEO e GEO publicados todo mês no seu site e no Perfil da Empresa no Google, para aparecer na busca e nas IAs. Planos a partir de R$ 900.";
+  "Artigos com SEO e GEO publicados todo mês no seu site e no Perfil da Empresa no Google, para aparecer na busca e nas IAs.";
 const OG_IMAGEM = "/google-empresas-og.png";
 
 export function metadataGoogleEmpresas(locale: Locale): Metadata {
@@ -113,47 +110,6 @@ function jsonLd(locale: Locale, t: (pt: string, vars?: Vars) => string) {
         areaServed: { "@type": "Country", name: "Brasil" },
         audience: { "@type": "BusinessAudience", name: t("Empresas de qualquer segmento") },
         termsOfService: `${t(GE_CONDICOES.contrato)} ${t(GE_CONDICOES.pagamento)}`,
-        hasOfferCatalog: {
-          "@type": "OfferCatalog",
-          name: t("Planos Google Empresas"),
-          itemListElement: GE_PLANOS.map((p) => ({
-            "@type": "Offer",
-            name: p.nome,
-            description: t(
-              "{artigos} artigos por mês com SEO e GEO, publicados no site e resumidos no Perfil da Empresa no Google. Mensalidade de {mensalidade} mais implantação única de {implantacao}.",
-              { artigos: p.artigos, mensalidade: formatarReais(p.preco), implantacao: formatarReais(GE_IMPLANTACAO.valor) },
-            ),
-            url: `${URL_PAGINA}#planos`,
-            price: p.preco.toFixed(2),
-            priceCurrency: "BRL",
-            availability: "https://schema.org/InStock",
-            seller: provedor,
-            /* A unidade da cobrança (por mês) mora aqui: unitText não é
-               propriedade de Offer no schema.org, é de UnitPriceSpecification. */
-            priceSpecification: [
-              {
-                "@type": "UnitPriceSpecification",
-                name: t("Mensalidade"),
-                price: p.preco.toFixed(2),
-                priceCurrency: "BRL",
-                unitText: "MONTH",
-                unitCode: "MON",
-                referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
-              },
-              /* Implantação: cobrança única no começo do contrato. ActivationFee é
-                 o tipo do schema.org para taxa de ativação de um serviço contratado. */
-              {
-                "@type": "UnitPriceSpecification",
-                name: t("Implantação"),
-                description: GE_IMPLANTACAO.inclui.map((i) => t(i)).join("; ") + `. ${t(GE_IMPLANTACAO.pagamento)}`,
-                price: GE_IMPLANTACAO.valor.toFixed(2),
-                priceCurrency: "BRL",
-                priceComponentType: "https://schema.org/ActivationFee",
-              },
-            ],
-            eligibleDuration: { "@type": "QuantitativeValue", minValue: 6, unitCode: "MON" },
-          })),
-        },
       },
       {
         "@type": "FAQPage",
@@ -206,7 +162,6 @@ const TITULO_SECAO = "font-display text-[clamp(1.9rem,4.2vw,3rem)] leading-[1.07
 
 export default function GoogleEmpresas() {
   const { t, href, locale } = getT();
-  const menorPreco = Math.min(...GE_PLANOS.map((p) => p.preco));
 
   return (
     <>
@@ -263,10 +218,10 @@ export default function GoogleEmpresas() {
             <Revelar atraso={0.15} className="mt-10 flex flex-col items-stretch gap-4 sm:flex-row sm:items-center">
               <BotaoWhatsapp />
               <a
-                href="#planos"
+                href="#apresentacao"
                 className="flex min-h-12 cursor-pointer items-center rounded-full border border-white/14 px-7 py-3.5 text-[15px] text-white/85 transition-colors duration-300 hover:border-white/30 hover:text-white"
               >
-                {t("Ver os planos")}
+                {t("Receber a apresentação")}
               </a>
             </Revelar>
 
@@ -275,7 +230,7 @@ export default function GoogleEmpresas() {
                 {[
                   t("De 4 a 10 artigos por mês"),
                   t("No seu site e no seu Perfil"),
-                  t("Planos a partir de {valor}/mês", { valor: formatarReais(menorPreco) }),
+                  t("Apresentação com planos e valores"),
                 ].map((item) => (
                   <li
                     key={item}
@@ -422,25 +377,8 @@ export default function GoogleEmpresas() {
         {/* Vantagens: o argumento completo antes do preço */}
         <VantagensGE tituloClasse={TITULO_SECAO} />
 
-        {/* Planos */}
-        <section id="planos" className="cv-auto relative scroll-mt-24 py-20 md:py-28">
-          <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="glow glow--brand absolute left-1/2 top-1/3 h-[560px] w-[760px] -translate-x-1/2 opacity-70" />
-          </div>
-          <div className="container-outbox relative z-10">
-            <Revelar className="mx-auto max-w-[52ch] text-center">
-              <Rotulo>{t("Planos")}</Rotulo>
-              <h2 className={`mt-6 ${TITULO_SECAO}`}>
-                {t("Escolha o ritmo certo para o momento da sua empresa.")}
-              </h2>
-              <p className="mt-5 leading-relaxed text-[var(--color-fg-muted)]">
-                {t("Os planos variam em volume, profundidade de gestão e acompanhamento. Todos têm artigos com SEO e GEO, publicação no seu site e resumo no Perfil da Empresa no Google. A equipe da OutBox ajuda a identificar o formato mais adequado, considerando o seu mercado, a estrutura do site e os objetivos do negócio.")}
-              </p>
-            </Revelar>
-
-            <PlanosGE />
-          </div>
-        </section>
+        {/* Planos e valores ficam na apresentação, liberada para quem deixa os dados */}
+        <ApresentacaoGE tituloClasse={TITULO_SECAO} />
 
         {/* Quem está por trás: vai em toda página nova da OutBox */}
         <AboutFelipe />

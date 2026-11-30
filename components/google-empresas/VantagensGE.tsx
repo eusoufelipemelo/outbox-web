@@ -2,7 +2,6 @@ import { Plus, Search, Sparkles } from "lucide-react";
 import { Revelar } from "@/components/ui/revelar";
 import { GE_IAS, GE_VANTAGENS_GEO, GE_VANTAGENS_SEO } from "@/lib/google-empresas";
 import CelularGE from "./CelularGE";
-import RetornoGE from "./RetornoGE";
 import ConsequenciasGE from "./ConsequenciasGE";
 import v from "./vantagens.module.css";
 import { getT } from "@/lib/i18n/server";
@@ -106,11 +105,9 @@ export default function VantagensGE({ tituloClasse }: { tituloClasse: string }) 
           </div>
         </div>
 
-        <div className="mt-16 grid gap-6 lg:grid-cols-2 lg:gap-5">
+        {/* A calculadora de retorno usava os preços dos planos, que agora ficam só na apresentação */}
+        <div className="mt-16">
           <Revelar className="flex">
-            <RetornoGE />
-          </Revelar>
-          <Revelar atraso={0.06} className="flex">
             <ConsequenciasGE />
           </Revelar>
         </div>

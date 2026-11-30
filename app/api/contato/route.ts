@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { SITE } from "@/lib/site";
 import { createAdminClient } from "@/lib/supabase/server";
-import { ehJornada, JORNADAS, limparOrigem, type Jornada } from "@/lib/leads";
+import { APN_COOKIE, ehJornada, JORNADAS, limparOrigem, type Jornada } from "@/lib/leads";
 
 export const runtime = "nodejs";
 
@@ -244,7 +244,12 @@ export async function POST(request: Request) {
       );
     }
 
-    return NextResponse.json({ ok: true, saved, mailed });
+    const resposta = NextResponse.json({ ok: true, saved, mailed });
+    // Quem pediu a apresentação do OutBox CMS fica liberado para abrir /apn-cms neste navegador.
+    if (jornada === "apn-cms") {
+      resposta.cookies.set(APN_COOKIE, "1", { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax", secure: true });
+    }
+    return resposta;
   } catch {
     return NextResponse.json(
       { error: "Não foi possível enviar agora." },

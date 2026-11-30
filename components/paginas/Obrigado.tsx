@@ -28,6 +28,10 @@ const MENSAGENS: Record<Jornada | "padrao", { titulo: string; texto: string }> =
     titulo: "Você está na lista de interesse.",
     texto: "Quando a próxima turma tiver data, vagas e valor definidos, você recebe as informações antes de todo mundo.",
   },
+  "apn-cms": {
+    titulo: "A apresentação já está liberada para você.",
+    texto: "Abra em outboxgroup.com.br/apn-cms. A equipe da OutBox também vai falar com você pelo WhatsApp.",
+  },
   padrao: {
     titulo: "Recebemos o seu interesse.",
     texto: "Suas informações foram enviadas.",

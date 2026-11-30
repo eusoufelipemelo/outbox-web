@@ -264,3 +264,25 @@
   50% { transform: translate(30px, -24px) scale(1.12); }
   100% { transform: translate(-20px, 18px) scale(0.95); }
 }
+
+/* campos do formulário de entrada (o CSS global do site zera a borda dos inputs) */
+.apn .apn-field {
+  display: block;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+  transition: border-color 150ms, box-shadow 150ms;
+}
+.apn .apn-field::placeholder { color: #9aa0a6; }
+.apn .apn-field:hover { border-color: #bdc1c6; }
+.apn .apn-field:focus {
+  border-color: var(--g-blue);
+  box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.18);
+}

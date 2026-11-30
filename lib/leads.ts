@@ -9,7 +9,11 @@ export const JORNADAS = {
   consultoria: { rotulo: "Consultoria Estratégica Empresarial", assunto: "Consultoria" },
   "mentoria-individual": { rotulo: "Mentoria individual", assunto: "Mentoria individual" },
   "mentoria-grupo": { rotulo: "Lista de interesse: mentoria em grupo", assunto: "Lista da mentoria em grupo" },
+  "apn-cms": { rotulo: "Apresentação do OutBox CMS (Google Empresas)", assunto: "Pediu a apresentação do OutBox CMS" },
 } as const;
+
+/** Cookie que libera a apresentação /apn-cms para quem deixou os dados (1 ano). */
+export const APN_COOKIE = "apn_cms";
 
 export type Jornada = keyof typeof JORNADAS;
 
