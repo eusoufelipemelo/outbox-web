@@ -239,3 +239,20 @@
 .on .apn-photo img {
   transform: none;
 }
+
+/* jornada: painel do passo ativo */
+.apn-step { animation: apn-step 520ms var(--ease-out) both; }
+@keyframes apn-step { from { opacity: 0; transform: translateY(14px) scale(0.98); } }
+.apn-step-in { animation: apn-step-in 480ms var(--ease-out) both; }
+@keyframes apn-step-in { from { opacity: 0; transform: translateY(10px); } }
+.apn-prog { transform-origin: left; animation: apn-prog linear both; }
+@keyframes apn-prog { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.apn-type { transform-origin: left; animation: apn-prog 700ms var(--ease-out) both; }
+.apn-bar-up { transform-origin: bottom; animation: apn-bar-up 700ms var(--ease-out) both; }
+@keyframes apn-bar-up { from { transform: scaleY(0); } }
+.apn-ring-draw { animation: apn-ring-draw 1200ms var(--ease-out) both; }
+@keyframes apn-ring-draw { from { stroke-dashoffset: 264; } to { stroke-dashoffset: 0; } }
+.apn-tap { animation: apn-tap 700ms ease-in-out 900ms both; }
+@keyframes apn-tap { 50% { transform: scale(0.92); box-shadow: 0 0 0 8px rgba(52, 168, 83, 0.2); } }
+.apn-orbit { animation: apn-orbit 40s linear infinite; }
+@keyframes apn-orbit { to { transform: rotate(360deg); } }

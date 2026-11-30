@@ -281,40 +281,235 @@ export function Hub({ on }: SlideProps) {
 /* ════════════════════ 4. como um artigo nasce (sequência real) ════════════════════ */
 
 const JORNADA = [
-  { t: "Pesquisa a procura", d: "Sugestões do Google, Search Console do seu site e época do ano", c: "var(--g-green)" },
-  { t: "Escolhe a pauta", d: "Temas com busca real na sua cidade e no seu segmento", c: "var(--g-blue)" },
-  { t: "Escreve com fontes", d: "A IA pesquisa fontes oficiais e escreve no tom da sua marca", c: "var(--g-blue)" },
-  { t: "Confere SEO e GEO", d: "Checklist que só libera com nota 100 nos dois", c: "var(--g-green)" },
-  { t: "Você aprova", d: "No celular, pelo Telegram ou pela área do cliente", c: "var(--ob)" },
-  { t: "Publica em tudo", d: "Site, Google Empresas, Instagram e LinkedIn", c: "var(--g-red)" },
-  { t: "Mede o resultado", d: "Painel com o que foi ao ar e o que trouxe procura", c: "var(--g-yellow)" },
+  { t: "Pesquisa a procura", d: "Sugestões do Google, Search Console do seu site e época do ano", c: "var(--g-green)", tint: "var(--t-green)", icon: Search },
+  { t: "Escolhe a pauta", d: "Temas com busca real na sua cidade e no seu segmento", c: "var(--g-blue)", tint: "var(--t-blue)", icon: Lightbulb },
+  { t: "Escreve com fontes", d: "A IA pesquisa fontes oficiais e escreve no tom da sua marca", c: "var(--g-blue)", tint: "var(--t-blue)", icon: FileText },
+  { t: "Confere SEO e GEO", d: "Checklist que só libera com nota 100 nos dois", c: "var(--g-green)", tint: "var(--t-green)", icon: CheckCircle2 },
+  { t: "Você aprova", d: "No celular, pelo Telegram ou pela área do cliente", c: "var(--ob)", tint: "#fdeee9", icon: Send },
+  { t: "Publica em tudo", d: "Site, Google Empresas, Instagram e LinkedIn", c: "var(--g-red)", tint: "var(--t-red)", icon: Globe },
+  { t: "Mede o resultado", d: "Painel com o que foi ao ar e o que trouxe procura", c: "#e37400", tint: "var(--t-yellow)", icon: BarChart3 },
 ];
 
+const PASSO_MS = 3400;
+
+/** Mini tela de cada passo, no painel grande à direita. */
+function PassoTela({ i }: { i: number }) {
+  const linha = "rounded-full bg-[var(--soft-2)]";
+  switch (i) {
+    case 0:
+      return (
+        <div className="w-full max-w-[420px]">
+          <div className="flex h-12 items-center gap-3 rounded-full border border-[var(--line)] bg-white px-4 shadow-[0_1px_6px_rgba(32,33,36,0.15)]">
+            <Search className="size-4 text-[var(--muted)]" aria-hidden />
+            <span className="text-[15px]">consultoria contábil</span>
+          </div>
+          <ul className="mt-2 overflow-hidden rounded-2xl bg-white py-1 shadow-[0_8px_24px_-12px_rgba(32,33,36,0.3)]">
+            {["para MEI", "preço", "online", "em campinas"].map((x, k) => (
+              <li key={x} className="apn-step-in flex items-center gap-3 px-4 py-2 text-[14.5px]" style={{ animationDelay: `${150 + k * 120}ms` }}>
+                <Search className="size-3.5 shrink-0 text-[#9aa0a6]" aria-hidden />
+                <span>
+                  consultoria contábil <b className="font-semibold">{x}</b>
+                </span>
+              </li>
+            ))}
+          </ul>
+          <p className="apn-step-in mt-3 flex items-center gap-2 rounded-xl bg-[var(--t-green)] px-3 py-2 text-[13px] text-[#0d652d]" style={{ animationDelay: "700ms" }}>
+            <TrendingUp className="size-4" aria-hidden /> Search Console: “contabilidade para MEI” subiu no último mês
+          </p>
+        </div>
+      );
+    case 1:
+      return (
+        <div className="grid w-full max-w-[420px] gap-2.5">
+          {[
+            { t: "Contabilidade para MEI: o que muda em 2027", tag: "O Google sugere", c: "green", on: true },
+            { t: "Quanto custa um contador para pequena empresa", tag: "Pergunta frequente", c: "blue" },
+            { t: "Imposto de renda: prazos e multas em Campinas", tag: "Busca local", c: "red" },
+          ].map((x, k) => (
+            <div key={x.t} className={cx("apn-step-in rounded-2xl border bg-white p-3.5", x.on ? "border-[var(--g-blue)] shadow-[0_8px_24px_-14px_rgba(26,115,232,0.6)]" : "border-[var(--line)]")} style={{ animationDelay: `${k * 140}ms` }}>
+              <p className="text-[15px] leading-snug font-semibold">{x.t}</p>
+              <p className="mt-1.5 inline-flex rounded-full px-2.5 py-0.5 text-[12px] font-medium" style={{ background: `var(--t-${x.c})`, color: `var(--g-${x.c})` }}>
+                {x.tag}
+              </p>
+            </div>
+          ))}
+        </div>
+      );
+    case 2:
+      return (
+        <div className="w-full max-w-[420px] rounded-2xl bg-white p-5 shadow-[0_8px_24px_-14px_rgba(32,33,36,0.35)]">
+          <p className="text-[16px] font-semibold">Contabilidade para MEI: o que muda em 2027</p>
+          <div className="mt-3 space-y-2">
+            {[100, 92, 96, 70].map((w, k) => (
+              <span key={k} className={cx("apn-type block h-2.5", linha)} style={{ width: `${w}%`, animationDelay: `${200 + k * 260}ms` }} />
+            ))}
+          </div>
+          <p className="mt-4 text-[12.5px] text-[var(--muted)]">Fontes encontradas</p>
+          <div className="mt-1.5 flex flex-wrap gap-1.5">
+            {["gov.br", "Receita Federal", "Sebrae"].map((x, k) => (
+              <span key={x} className="apn-step-in inline-flex items-center gap-1 rounded-full bg-[var(--t-blue)] px-2.5 py-1 text-[12px] text-[#174ea6]" style={{ animationDelay: `${1300 + k * 150}ms` }}>
+                <Globe className="size-3" aria-hidden /> {x}
+              </span>
+            ))}
+          </div>
+        </div>
+      );
+    case 3:
+      return (
+        <div className="flex w-full max-w-[420px] items-center justify-center gap-6 rounded-2xl bg-white p-6 shadow-[0_8px_24px_-14px_rgba(32,33,36,0.35)]">
+          {[
+            { l: "SEO", c: "var(--g-blue)" },
+            { l: "GEO", c: "var(--g-green)" },
+          ].map((x) => (
+            <div key={x.l} className="flex flex-col items-center">
+              <svg viewBox="0 0 100 100" className="size-28" aria-hidden>
+                <circle cx="50" cy="50" r="42" fill="none" stroke="var(--soft-2)" strokeWidth="9" />
+                <circle className="apn-ring-draw" cx="50" cy="50" r="42" fill="none" stroke={x.c} strokeWidth="9" strokeLinecap="round" strokeDasharray="264" transform="rotate(-90 50 50)" />
+                <text x="50" y="58" textAnchor="middle" fontSize="24" fontWeight="700" fill="var(--ink)">
+                  100
+                </text>
+              </svg>
+              <span className="mt-1 text-[15px] font-semibold">{x.l}</span>
+            </div>
+          ))}
+        </div>
+      );
+    case 4:
+      return (
+        <div className="w-full max-w-[420px] rounded-2xl bg-white p-4 shadow-[0_8px_24px_-14px_rgba(32,33,36,0.35)]">
+          <p className="flex items-center gap-2 text-[13px] text-[var(--muted)]">
+            <Send className="size-4 text-[#229ed9]" aria-hidden /> Telegram, agora
+          </p>
+          <p className="apn-step-in mt-2 text-[15px] leading-snug">
+            <b>Artigo pronto para aprovar:</b> “Contabilidade para MEI: o que muda em 2027”. SEO 100, GEO 100.
+          </p>
+          <div className="apn-step-in mt-3 flex gap-2" style={{ animationDelay: "350ms" }}>
+            <span className="apn-tap rounded-full bg-[var(--g-green)] px-4 py-2 text-[13.5px] font-medium text-white">Aprovar</span>
+            <span className="rounded-full bg-[var(--soft-2)] px-4 py-2 text-[13.5px] font-medium">Pedir ajuste</span>
+          </div>
+          <p className="apn-step-in mt-3 flex items-center gap-1.5 text-[13px] font-medium text-[var(--g-green)]" style={{ animationDelay: "1400ms" }}>
+            <Check className="size-4" aria-hidden /> Aprovado. Vai ao ar amanhã às 9h.
+          </p>
+        </div>
+      );
+    case 5:
+      return (
+        <div className="grid w-full max-w-[420px] grid-cols-2 gap-2.5">
+          {[
+            { l: "Blog no site", i: Globe, c: "var(--g-blue)", t: "var(--t-blue)" },
+            { l: "Google Empresas", i: Store, c: "var(--g-red)", t: "var(--t-red)" },
+            { l: "Instagram", i: Camera, c: "#e37400", t: "var(--t-yellow)" },
+            { l: "LinkedIn", i: BriefcaseBusiness, c: "#0a66c2", t: "var(--t-blue)" },
+          ].map((x, k) => {
+            const Icon = x.i;
+            return (
+              <div key={x.l} className="apn-step-in rounded-2xl bg-white p-3.5 shadow-[0_8px_24px_-16px_rgba(32,33,36,0.35)]" style={{ animationDelay: `${k * 180}ms` }}>
+                <span className="flex size-9 items-center justify-center rounded-xl" style={{ background: x.t, color: x.c }}>
+                  <Icon className="size-[18px]" aria-hidden />
+                </span>
+                <p className="mt-2 text-[14px] font-semibold">{x.l}</p>
+                <p className="flex items-center gap-1 text-[12px] font-medium text-[var(--g-green)]">
+                  <Check className="size-3.5" aria-hidden /> Publicado
+                </p>
+              </div>
+            );
+          })}
+        </div>
+      );
+    default:
+      return (
+        <div className="w-full max-w-[420px] rounded-2xl bg-white p-5 shadow-[0_8px_24px_-14px_rgba(32,33,36,0.35)]">
+          <p className="text-[14px] font-semibold">Aparições no Google</p>
+          <div className="mt-4 flex h-32 items-end gap-2">
+            {[22, 30, 26, 38, 44, 52, 61, 70, 84, 100].map((h, k) => (
+              <span key={k} className="apn-bar-up flex-1 rounded-t-md bg-[var(--g-yellow)]" style={{ height: `${h}%`, animationDelay: `${k * 70}ms`, opacity: 0.45 + k * 0.055 }} />
+            ))}
+          </div>
+          <p className="mt-3 text-[12.5px] text-[var(--muted)]">Ilustração do acompanhamento mês a mês no painel</p>
+        </div>
+      );
+  }
+}
+
 export function Jornada({ on }: SlideProps) {
+  const [ativo, setAtivo] = useState(0);
+  const [pausa, setPausa] = useState(false);
+  useEffect(() => {
+    if (!on) {
+      setAtivo(0);
+      return;
+    }
+    if (pausa || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = setTimeout(() => setAtivo((a) => (a + 1) % JORNADA.length), ativo === 0 ? PASSO_MS + 700 : PASSO_MS);
+    return () => clearTimeout(t);
+  }, [on, ativo, pausa]);
+  const passo = JORNADA[ativo];
+  const Icon = passo.icon;
   return (
-    <div className="mx-auto flex min-h-full w-full max-w-[1240px] flex-col justify-center px-5 pt-6 pb-10 sm:px-10 lg:py-10">
-      <Title className={T}>Como cada artigo nasce</Title>
-      <Lead>Sete passos que antes tomavam dias de uma equipe. No OutBox CMS, a máquina faz o trabalho pesado e você só decide.</Lead>
-      <ol className="relative mt-10 grid gap-5 lg:grid-cols-7 lg:gap-3">
-        <span className="absolute top-[22px] right-0 left-0 hidden h-[3px] rounded-full bg-[var(--soft-2)] lg:block" aria-hidden>
-          <span className={cx("apn-fill block h-full rounded-full bg-gradient-to-r from-[var(--g-green)] via-[var(--g-blue)] to-[var(--g-red)]", on && "")} />
-        </span>
-        <span className="absolute top-0 bottom-0 left-[21px] w-[3px] rounded-full bg-[var(--soft-2)] lg:hidden" aria-hidden>
-          <span className="apn-fill-y block h-full w-full rounded-full bg-gradient-to-b from-[var(--g-green)] via-[var(--g-blue)] to-[var(--g-red)]" />
-        </span>
-        {JORNADA.map((s, i) => (
-          <In key={s.t} as="li" d={300 + i * 230} className="relative flex gap-4 lg:flex-col lg:gap-3">
-            <span className="relative z-10 flex size-[45px] shrink-0 items-center justify-center rounded-full bg-white text-[17px] font-bold ring-[3px]" style={{ color: s.c, "--tw-ring-color": s.c } as CSSProperties}>
-              {i + 1}
+    <Frame className="lg:grid-cols-[0.95fr_1.05fr] lg:gap-12">
+      <div>
+        <Title className={T}>Como cada artigo nasce</Title>
+        <Lead>Sete passos que antes tomavam dias de uma equipe. No OutBox CMS, a máquina faz o trabalho pesado e você só decide.</Lead>
+        <ol className="mt-6 grid gap-1" onMouseEnter={() => setPausa(true)} onMouseLeave={() => setPausa(false)}>
+          {JORNADA.map((p, k) => {
+            const sel = k === ativo;
+            const PIcon = p.icon;
+            return (
+              <In key={p.t} as="li" d={300 + k * 70}>
+                <button
+                  type="button"
+                  onClick={() => setAtivo(k)}
+                  aria-current={sel ? "step" : undefined}
+                  className={cx("relative flex w-full cursor-pointer items-center gap-3 overflow-hidden rounded-2xl px-3 py-2 text-left transition-colors duration-300", sel ? "bg-[var(--soft)]" : "hover:bg-[var(--soft)]")}
+                >
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-xl text-[14px] font-bold transition-colors duration-300" style={sel ? { background: p.c, color: "#fff" } : { background: p.tint, color: p.c }}>
+                    {sel ? <PIcon className="size-[18px]" aria-hidden /> : k + 1}
+                  </span>
+                  <span className="min-w-0">
+                    <span className={cx("block text-[16px] leading-tight", sel ? "font-semibold text-[var(--ink)]" : "text-[var(--ink-2)]")}>{p.t}</span>
+                  </span>
+                  {sel && on && !pausa ? (
+                    <span key={`p-${ativo}`} className="apn-prog absolute right-3 bottom-0 left-3 h-[3px] rounded-full" style={{ background: p.c, animationDuration: `${ativo === 0 ? PASSO_MS + 700 : PASSO_MS}ms` }} aria-hidden />
+                  ) : null}
+                </button>
+              </In>
+            );
+          })}
+        </ol>
+      </div>
+
+      <In d={250}>
+        <div className="relative flex min-h-[420px] flex-col overflow-hidden rounded-[32px] p-6 transition-colors duration-700 sm:p-8 lg:min-h-[560px]" style={{ background: passo.tint }}>
+          {/* círculos decorativos nas 4 cores, girando devagar */}
+          <svg viewBox="0 0 200 200" className="apn-orbit pointer-events-none absolute -top-16 -right-16 size-72 opacity-60" aria-hidden>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="var(--g-blue)" strokeWidth="1.5" strokeDasharray="40 210" />
+            <circle cx="100" cy="100" r="80" fill="none" stroke="var(--g-red)" strokeWidth="1.5" strokeDasharray="40 210" strokeDashoffset="-62" />
+            <circle cx="100" cy="100" r="80" fill="none" stroke="var(--g-yellow)" strokeWidth="1.5" strokeDasharray="40 210" strokeDashoffset="-124" />
+            <circle cx="100" cy="100" r="80" fill="none" stroke="var(--g-green)" strokeWidth="1.5" strokeDasharray="40 210" strokeDashoffset="-186" />
+          </svg>
+          <div className="relative flex items-center gap-3">
+            <span className="flex size-12 items-center justify-center rounded-2xl bg-white shadow-sm" style={{ color: passo.c }}>
+              <Icon className="size-6" aria-hidden />
             </span>
-            <span>
-              <span className="block text-[17px] font-semibold text-[var(--ink)]">{s.t}</span>
-              <span className="mt-1 block text-[14.5px] leading-snug text-[var(--muted)]">{s.d}</span>
-            </span>
-          </In>
-        ))}
-      </ol>
-    </div>
+            <div>
+              <p className="text-[13px] font-medium" style={{ color: passo.c }}>
+                Passo {ativo + 1} de {JORNADA.length}
+              </p>
+              <p className="text-[20px] leading-tight font-semibold sm:text-[22px]">{passo.t}</p>
+              <p key={`d-${ativo}`} className="apn-step-in mt-0.5 text-[14.5px] leading-snug text-[var(--ink-2)]">{passo.d}</p>
+            </div>
+          </div>
+          <div key={ativo} className="apn-step relative flex flex-1 items-center justify-center py-6">
+            <PassoTela i={ativo} />
+          </div>
+          <div className="relative flex gap-1.5" aria-hidden>
+            {JORNADA.map((p, k) => (
+              <span key={p.t} className="h-1.5 flex-1 rounded-full transition-colors duration-500" style={{ background: k <= ativo ? p.c : "rgba(32,33,36,0.1)" }} />
+            ))}
+          </div>
+        </div>
+      </In>
+    </Frame>
   );
 }
 
