@@ -256,3 +256,11 @@
 @keyframes apn-tap { 50% { transform: scale(0.92); box-shadow: 0 0 0 8px rgba(52, 168, 83, 0.2); } }
 .apn-orbit { animation: apn-orbit 40s linear infinite; }
 @keyframes apn-orbit { to { transform: rotate(360deg); } }
+
+/* slide final: manchas de cor flutuando devagar */
+.apn-blob { animation: apn-blob 14s ease-in-out infinite alternate; }
+@keyframes apn-blob {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(30px, -24px) scale(1.12); }
+  100% { transform: translate(-20px, 18px) scale(0.95); }
+}

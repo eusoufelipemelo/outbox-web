@@ -13,6 +13,9 @@ import { GE_CONDICOES, GE_IMPLANTACAO, GE_ITENS_AUTORIDADE, GE_ITENS_COMUNS, GE_
 
 export type SlideProps = { on: boolean };
 
+/** Foto pequena do Felipe (capa). Troque aqui para mudar em todas as miniaturas. */
+const FOTO_MINI = "/img/felipe-retrato.jpg";
+
 /** Área útil de cada slide: duas colunas no computador, empilhado no celular. */
 function Frame({ children, className }: { children: ReactNode; className?: string }) {
   return (
@@ -102,7 +105,7 @@ export function Capa({ on }: SlideProps) {
           O OutBox CMS é o sistema que pesquisa o que seus clientes buscam, escreve os artigos, publica no seu site, no Google Empresas e nas redes, e mostra os resultados.<span className="max-sm:hidden"> Para clínicas, lojas, escritórios, restaurantes, indústrias e prestadores de serviço. Tudo com a sua aprovação no celular.</span>
         </Lead>
         <In d={260} className="mt-8 flex flex-wrap items-center gap-3 text-[14.5px] text-[var(--muted)] max-sm:hidden">
-          <Image src="/img/felipe-retrato.jpg" alt="" width={44} height={44} className="size-11 rounded-full object-cover" />
+          <Image src={FOTO_MINI} alt="" width={44} height={44} className="size-11 rounded-full object-cover" />
           <span>
             Criado pela OutBox
             <br />
@@ -1300,39 +1303,72 @@ export function Fechamento({ on }: SlideProps) {
           </a>
         </In>
       </div>
-      <In d={200}>
-        <Card className="relative overflow-hidden p-6 sm:p-8">
-          <div className="flex items-center gap-4">
-            <Image src="/img/felipe-retrato.jpg" alt="Felipe Melo" width={96} height={96} className="size-20 rounded-full object-cover sm:size-24" />
-            <div>
-              <p className="text-[20px] font-semibold">Felipe Melo</p>
-              <p className="text-[15px] text-[var(--muted)]">Fundador da OutBox e idealizador do OutBox CMS</p>
+      <In d={200} className="relative mx-auto w-full max-w-[460px]">
+        <div aria-hidden className="absolute -inset-5 rounded-[40px] bg-[radial-gradient(circle_at_30%_20%,rgba(241,85,50,0.22),transparent_60%),radial-gradient(circle_at_80%_80%,rgba(26,115,232,0.18),transparent_55%)] blur-2xl" />
+        <div className="apn-photo relative aspect-[4/5] w-full shadow-[0_40px_80px_-40px_rgba(32,33,36,0.6)]">
+          <Image src="/img/felipe-retrato.jpg" alt="Felipe Melo, fundador da OutBox" fill sizes="(min-width: 1024px) 460px, 92vw" className="object-cover" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent" />
+          <div className="absolute right-6 bottom-6 left-6 text-white">
+            <p className="text-[26px] leading-tight font-bold">Felipe Melo</p>
+            <p className="mt-1 text-[15px] text-white/80">Fundador da OutBox e idealizador do OutBox CMS</p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              {["Atendimento próximo", "IA com método", "Resultado medido"].map((t) => (
+                <span key={t} className="rounded-full bg-white/15 px-3 py-1 text-[12.5px] backdrop-blur">
+                  {t}
+                </span>
+              ))}
             </div>
           </div>
-          <div className="mt-6 grid grid-cols-2 gap-3 text-[14px]">
-            {[
-              { i: Users, t: "Atendimento próximo" },
-              { i: Sparkles, t: "IA com método" },
-              { i: CheckCircle2, t: "Qualidade conferida" },
-              { i: TrendingUp, t: "Resultado medido" },
-            ].map(({ i: Icon, t }) => (
-              <span key={t} className="flex items-center gap-2 rounded-xl bg-[var(--soft)] px-3 py-2.5">
-                <Icon className="size-4 text-[var(--ob)]" aria-hidden />
-                {t}
-              </span>
-            ))}
-          </div>
-          <div className="mt-6 flex items-center gap-3">
-            <Image src="/brand/outbox-horizontal-preto.svg" alt="OutBox" width={140} height={36} className="h-8 w-auto" />
-            <span className="flex gap-1" aria-hidden>
-              {["blue", "red", "yellow", "green"].map((c) => (
-                <i key={c} className={cx("size-2 rounded-full transition-transform duration-500", on ? "scale-100" : "scale-0")} style={{ background: `var(--g-${c})` }} />
-              ))}
-            </span>
-          </div>
-        </Card>
+        </div>
+        <div className={cx("absolute -top-4 -right-3 rounded-[20px] bg-white px-4 py-3 text-center shadow-[0_16px_40px_-18px_rgba(32,33,36,0.5)] transition-all duration-700", on ? "scale-100 opacity-100" : "scale-75 opacity-0")} style={{ transitionDelay: "900ms" }}>
+          <span className="block text-[30px] leading-none font-bold text-[var(--ob)]">15</span>
+          <span className="mt-1 block text-[12px] text-[var(--muted)]">anos de estrada</span>
+        </div>
       </In>
     </Frame>
+  );
+}
+
+/* ════════════════════ final: mensagem ════════════════════ */
+
+export function Mensagem({ on }: SlideProps) {
+  return (
+    <div className="relative flex min-h-[calc(100dvh-150px)] w-full flex-col items-center justify-center overflow-hidden px-5 py-10 text-center sm:px-10">
+      {/* as quatro cores do Google flutuando ao fundo */}
+      <div aria-hidden className="pointer-events-none absolute inset-0">
+        {[
+          { c: "var(--g-blue)", x: "6%", y: "10%", s: 340, d: "0s" },
+          { c: "var(--g-red)", x: "70%", y: "2%", s: 300, d: "-3s" },
+          { c: "var(--g-yellow)", x: "74%", y: "58%", s: 360, d: "-6s" },
+          { c: "var(--g-green)", x: "2%", y: "60%", s: 320, d: "-9s" },
+        ].map((b) => (
+          <span
+            key={b.c}
+            className="apn-blob absolute rounded-full opacity-[0.14] blur-[90px]"
+            style={{ left: b.x, top: b.y, width: b.s, height: b.s, background: b.c, animationDelay: b.d }}
+          />
+        ))}
+      </div>
+      <In d={0} className="relative">
+        <span className="flex justify-center gap-2" aria-hidden>
+          {["blue", "red", "yellow", "green"].map((c, k) => (
+            <i key={c} className={cx("size-3 rounded-full transition-transform duration-500", on ? "scale-100" : "scale-0")} style={{ background: `var(--g-${c})`, transitionDelay: `${200 + k * 90}ms` }} />
+          ))}
+        </span>
+      </In>
+      <div className="relative mt-8 flex flex-col items-center">
+        <Title as="h2" bar={false} className="max-w-[16ch] text-[44px] sm:text-[64px] lg:text-[84px]">
+          Quem é encontrado é escolhido
+        </Title>
+      </div>
+      <Lead className="mx-auto max-w-[48ch] text-center" d={500}>
+        Todos os dias, alguém na sua cidade procura exatamente o que você faz. O seu trabalho merece ser encontrado. A partir de hoje, a OutBox cuida para que seja.
+      </Lead>
+      <In d={800} className="relative mt-10 flex flex-col items-center gap-3">
+        <Image src="/brand/outbox-horizontal-preto.svg" alt="OutBox" width={170} height={42} className="h-9 w-auto" />
+        <p className="text-[15px] text-[var(--muted)]">Obrigado pela atenção. Felipe Melo e equipe OutBox</p>
+      </In>
+    </div>
   );
 }
 
@@ -1352,6 +1388,7 @@ export const SLIDES = [
   { id: "comparacao", nav: "O que muda", C: Comparacao },
   { id: "resultados", nav: "Resultados", C: Resultados },
   { id: "futuro", nav: "Próximas atualizações", C: Futuro },
+  { id: "contato", nav: "Quem criou e contato", C: Fechamento },
   { id: "investimento", nav: "Planos e investimento", C: Investimento },
-  { id: "contato", nav: "Vamos conversar", C: Fechamento },
+  { id: "mensagem", nav: "Mensagem final", C: Mensagem },
 ] as const;
