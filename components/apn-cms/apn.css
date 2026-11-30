@@ -1,0 +1,226 @@
+/*
+  APN do OutBox CMS: linguagem visual do Google (Google Sans, superfícies brancas do Material,
+  as quatro cores como código dos canais) com a marca OutBox no laranja das ações.
+  Cada cor tem um papel fixo: azul = blog e busca, vermelho = Google Empresas e mapa,
+  amarelo = redes sociais, verde = dados e resultados. Laranja = OutBox e chamadas para ação.
+*/
+.apn {
+  --g-blue: #1a73e8;
+  --g-red: #ea4335;
+  --g-yellow: #fbbc04;
+  --g-green: #34a853;
+  --t-blue: #e8f0fe;
+  --t-red: #fce8e6;
+  --t-yellow: #fef7e0;
+  --t-green: #e6f4ea;
+  --ink: #202124;
+  --ink-2: #3c4043;
+  --muted: #5f6368;
+  --line: #dadce0;
+  --soft: #f8f9fa;
+  --soft-2: #f1f3f4;
+  --ob: #f15532;
+  --ob-ink: #b3361a;
+  --ease: cubic-bezier(0.2, 0, 0, 1); /* Material 3: emphasized */
+  --ease-out: cubic-bezier(0.05, 0.7, 0.1, 1);
+
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  color: var(--ink);
+  font-family: var(--font-gsans), "Google Sans", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+.apn ::selection {
+  background: var(--t-blue);
+}
+.apn :focus-visible {
+  outline: 3px solid var(--g-blue);
+  outline-offset: 2px;
+  border-radius: 12px;
+}
+
+/* ───────── título: palavras sobem e um sublinhado nas 4 cores se desenha ───────── */
+.apn-title {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.06;
+  color: var(--ink);
+  text-wrap: balance;
+}
+.apn-title .w {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.apn-title .w > span {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform 700ms var(--ease-out);
+  transition-delay: calc(var(--i) * 45ms + 260ms);
+}
+.on .apn-title .w > span {
+  transform: none;
+}
+.apn-bar {
+  display: flex;
+  gap: 6px;
+  height: 6px;
+  width: 132px;
+  margin-top: 22px;
+}
+.apn-bar i {
+  flex: 1;
+  border-radius: 99px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 420ms var(--ease-out);
+}
+.apn-bar i:nth-child(1) { background: var(--g-blue); transition-delay: 520ms; }
+.apn-bar i:nth-child(2) { background: var(--g-red); transition-delay: 600ms; }
+.apn-bar i:nth-child(3) { background: var(--g-yellow); transition-delay: 680ms; }
+.apn-bar i:nth-child(4) { background: var(--g-green); transition-delay: 760ms; }
+.on .apn-bar i { transform: none; }
+
+/* entradas do conteúdo de cada slide (uma sequência só, ao chegar no slide) */
+.apn-in {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 600ms var(--ease-out), transform 700ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms + 420ms);
+}
+.on .apn-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ───────── transição entre slides: as quatro cores varrem a tela ───────── */
+.apn-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  display: grid;
+  grid-template-rows: repeat(4, 1fr);
+}
+.apn-wipe i {
+  transform: scaleX(0);
+}
+.apn-wipe.go i,
+.apn-wipe.back i {
+  animation: apn-sweep 760ms var(--ease) both;
+}
+.apn-wipe i:nth-child(1) { background: var(--g-blue); animation-delay: 0ms; }
+.apn-wipe i:nth-child(2) { background: var(--g-red); animation-delay: 50ms; }
+.apn-wipe i:nth-child(3) { background: var(--g-yellow); animation-delay: 100ms; }
+.apn-wipe i:nth-child(4) { background: var(--g-green); animation-delay: 150ms; }
+@keyframes apn-sweep {
+  0% { transform: scaleX(0); transform-origin: var(--from, left); }
+  45% { transform: scaleX(1); transform-origin: var(--from, left); }
+  55% { transform: scaleX(1); transform-origin: var(--to, right); }
+  100% { transform: scaleX(0); transform-origin: var(--to, right); }
+}
+.apn-wipe.back { --from: right; --to: left; }
+
+/* ───────── barra de busca viva (capa e pesquisa de demanda) ───────── */
+.apn-caret {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.18em;
+  background: var(--g-blue);
+  animation: apn-blink 1s steps(1) infinite;
+}
+@keyframes apn-blink { 50% { opacity: 0; } }
+
+/* linhas que "correm" entre os canais */
+.apn-flow {
+  stroke-dasharray: 6 10;
+  animation: apn-flow 1.4s linear infinite;
+}
+@keyframes apn-flow { to { stroke-dashoffset: -32; } }
+
+.apn-pulse {
+  animation: apn-pulse 2.4s var(--ease) infinite;
+  transform-origin: center;
+  transform-box: fill-box;
+}
+@keyframes apn-pulse {
+  0% { transform: scale(1); opacity: 0.55; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+.apn-float {
+  animation: apn-float 6s ease-in-out infinite;
+}
+@keyframes apn-float {
+  50% { transform: translateY(-8px); }
+}
+
+/* anel de nota que enche até 100 */
+.apn-ring circle.val {
+  transition: stroke-dashoffset 1600ms var(--ease-out) 600ms;
+}
+
+/* pino que cai no mapa */
+.apn-pin {
+  opacity: 0;
+  transform: translateY(-24px);
+  transition: opacity 300ms ease-out, transform 600ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition-delay: calc(var(--d, 0) * 1ms + 700ms);
+}
+.on .apn-pin { opacity: 1; transform: none; }
+
+/* linha do tempo que se preenche */
+.apn-fill {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 2200ms var(--ease) 700ms;
+}
+.on .apn-fill { transform: none; }
+.apn-fill-y {
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 2200ms var(--ease) 700ms;
+}
+.on .apn-fill-y { transform: none; }
+
+/* barras de gráfico que crescem */
+.apn-grow {
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 900ms var(--ease-out);
+  transition-delay: calc(var(--d, 0) * 1ms + 600ms);
+}
+.on .apn-grow { transform: none; }
+
+/* painel de índice */
+.apn-sheet { animation: apn-sheet 420ms var(--ease-out); }
+@keyframes apn-sheet { from { transform: translateY(100%); } }
+.apn-fade { animation: apn-fade 240ms ease-out; }
+@keyframes apn-fade { from { opacity: 0; } }
+
+.apn-scroll {
+  scrollbar-width: none;
+}
+.apn-scroll::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .apn *,
+  .apn *::before,
+  .apn *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .apn-wipe { display: none; }
+}

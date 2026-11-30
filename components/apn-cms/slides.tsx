@@ -1,0 +1,991 @@
+"use client";
+
+import Image from "next/image";
+import type { CSSProperties, ReactNode } from "react";
+import {
+  BarChart3, Bell, Bot, BriefcaseBusiness, CalendarDays, Camera, Check, CheckCircle2, FileText, Gauge, Globe,
+  Lightbulb, MapPin, MessageCircle, MousePointerClick, Navigation, PhoneCall, Radar, Search, Send, Sparkles,
+  Star, Store, TrendingUp, Users, Video, X,
+} from "lucide-react";
+import { Card, Chip, In, Lead, Phone, Title, cx, useAfter, useCount, useTyping } from "./parts";
+import { SITE } from "@/lib/site";
+
+export type SlideProps = { on: boolean };
+
+/** Área útil de cada slide: duas colunas no computador, empilhado no celular. */
+function Frame({ children, className }: { children: ReactNode; className?: string }) {
+  return (
+    <div className={cx("mx-auto grid min-h-full w-full max-w-[1240px] items-center gap-10 px-5 pt-6 pb-10 sm:px-10 lg:grid-cols-[1fr_1fr] lg:gap-14 lg:py-10", className)}>
+      {children}
+    </div>
+  );
+}
+
+const T = "text-[36px] sm:text-[48px] lg:text-[58px]";
+
+/* ════════════════════ 1. capa ════════════════════ */
+
+export function Capa({ on }: SlideProps) {
+  const { typed, done } = useTyping("marcenaria planejada perto de mim", on, { delay: 900, speed: 60 });
+  const results = useAfter(on, 3400);
+  return (
+    <Frame>
+      <div>
+        <In d={0}>
+          <Chip tone="ob" icon={<Sparkles className="size-3.5" aria-hidden />}>
+            Apresentação do OutBox CMS
+          </Chip>
+        </In>
+        <div className="mt-6">
+          <Title as="h1" className="text-[40px] sm:text-[56px] lg:text-[70px]">
+            Seu negócio encontrado no Google todos os dias
+          </Title>
+        </div>
+        <Lead>
+          O OutBox CMS é o sistema que pesquisa o que seus clientes buscam, escreve os artigos, publica no seu site, no Google Empresas e nas redes, e mostra os resultados. Tudo em um lugar só, com a sua aprovação no celular.
+        </Lead>
+        <In d={260} className="mt-8 flex flex-wrap items-center gap-3 text-[14.5px] text-[var(--muted)]">
+          <Image src="/img/felipe-retrato.jpg" alt="" width={44} height={44} className="size-11 rounded-full object-cover" />
+          <span>
+            Criado pela OutBox
+            <br />
+            <span className="font-medium text-[var(--ink)]">Idealizado por Felipe Melo</span>
+          </span>
+        </In>
+      </div>
+
+      {/* a barra de busca viva */}
+      <In d={200} className="relative">
+        <div className="apn-float">
+          <Card className="p-4 shadow-[0_24px_60px_-28px_rgba(32,33,36,0.35)] sm:p-5">
+            <div className="flex h-14 items-center gap-3 rounded-full border border-[var(--line)] px-5 shadow-[0_1px_6px_rgba(32,33,36,0.18)]">
+              <Search className="size-5 shrink-0 text-[var(--muted)]" aria-hidden />
+              <span className="min-w-0 flex-1 truncate text-[17px] text-[var(--ink)]">
+                {typed}
+                {!done ? <span className="apn-caret" /> : null}
+              </span>
+              <span className="hidden gap-1 sm:flex" aria-hidden>
+                {["blue", "red", "yellow", "green"].map((c) => (
+                  <i key={c} className="size-2 rounded-full" style={{ background: `var(--g-${c})` }} />
+                ))}
+              </span>
+            </div>
+
+            <div className={cx("grid transition-all duration-700", results ? "mt-4 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
+              <div className="overflow-hidden">
+                {/* mapa com o perfil da empresa no topo */}
+                <div className="relative h-36 overflow-hidden rounded-2xl bg-[#e8eaed]">
+                  <svg viewBox="0 0 400 150" className="absolute inset-0 h-full w-full" aria-hidden>
+                    <path d="M0 95 C80 80 120 120 200 98 S320 60 400 80" stroke="#fff" strokeWidth="14" fill="none" />
+                    <path d="M150 0 L170 150" stroke="#fff" strokeWidth="10" />
+                    <path d="M290 0 L270 150" stroke="#fff" strokeWidth="8" />
+                    <rect x="20" y="18" width="90" height="50" rx="6" fill="#d4e8d4" />
+                    <rect x="310" y="96" width="70" height="40" rx="6" fill="#d4e8d4" />
+                  </svg>
+                  {[
+                    { x: "28%", y: "30%", c: "var(--g-red)", d: 0, big: true },
+                    { x: "62%", y: "52%", c: "#9aa0a6", d: 150 },
+                    { x: "80%", y: "26%", c: "#9aa0a6", d: 260 },
+                  ].map((p, i) => (
+                    <span key={i} className="apn-pin absolute" style={{ left: p.x, top: p.y, "--d": p.d } as CSSProperties}>
+                      <MapPin className={p.big ? "size-9 drop-shadow" : "size-6"} style={{ color: p.c, fill: p.c }} strokeWidth={1.5} aria-hidden />
+                    </span>
+                  ))}
+                </div>
+                <div className="mt-3 flex items-start gap-3 rounded-2xl bg-[var(--soft)] p-3.5">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-[var(--t-red)] text-[var(--g-red)]">
+                    <Store className="size-5" aria-hidden />
+                  </span>
+                  <div className="min-w-0 text-[14px]">
+                    <p className="font-semibold text-[var(--ink)]">Sua empresa</p>
+                    <p className="flex items-center gap-1 text-[var(--muted)]">
+                      <span className="font-medium text-[var(--ink)]">5,0</span>
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className="size-3.5 fill-[var(--g-yellow)] text-[var(--g-yellow)]" aria-hidden />
+                      ))}
+                      <span>Aberto agora</span>
+                    </p>
+                  </div>
+                </div>
+                <div className="mt-3 rounded-2xl p-3.5 ring-1 ring-[var(--line)]">
+                  <p className="text-[12.5px] text-[#188038]">seusite.com.br › blog</p>
+                  <p className="text-[16px] leading-snug text-[#1a0dab]">Móveis planejados: quanto custa e como escolher em 2026</p>
+                  <p className="mt-0.5 text-[13px] text-[var(--muted)]">Artigo escrito e publicado pelo OutBox CMS, com resposta direta e perguntas frequentes.</p>
+                </div>
+              </div>
+            </div>
+          </Card>
+        </div>
+      </In>
+    </Frame>
+  );
+}
+
+/* ════════════════════ 2. a busca mudou ════════════════════ */
+
+export function BuscaMudou({ on }: SlideProps) {
+  const { typed } = useTyping("Segundo o blog da Sua Empresa, o preço de uma cozinha planejada depende de três pontos: material, medidas e acabamento…", on, { delay: 1400, speed: 28 });
+  return (
+    <Frame>
+      <div>
+        <Title className={T}>A busca mudou duas vezes</Title>
+        <Lead>
+          Hoje o cliente decide no mapa do Google e nas respostas das inteligências artificiais, como ChatGPT, Gemini e o resumo com IA do próprio Google. Quem não aparece nesses dois lugares fica fora da escolha, mesmo sendo o melhor da cidade.
+        </Lead>
+        <In d={260} className="mt-7 flex flex-wrap gap-2">
+          <Chip tone="red" icon={<MapPin className="size-3.5" aria-hidden />}>Busca local no mapa</Chip>
+          <Chip tone="blue" icon={<Sparkles className="size-3.5" aria-hidden />}>Respostas de IA</Chip>
+        </In>
+      </div>
+      <div className="grid gap-4">
+        <In d={200}>
+          <Card className="p-5">
+            <p className="flex items-center gap-2 text-[14px] font-medium text-[var(--muted)]">
+              <MapPin className="size-4 text-[var(--g-red)]" aria-hidden /> No mapa
+            </p>
+            <div className="mt-3 grid grid-cols-3 gap-2">
+              {["Sua empresa", "Concorrente A", "Concorrente B"].map((n, i) => (
+                <div key={n} className={cx("rounded-xl p-3 text-[13px]", i === 0 ? "bg-[var(--t-red)] font-semibold text-[#a50e0e]" : "bg-[var(--soft)] text-[var(--muted)]")}>
+                  <span className="block text-[22px] leading-none font-bold">{i + 1}</span>
+                  {n}
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-[13.5px] text-[var(--muted)]">Os primeiros do mapa recebem a maior parte das ligações e rotas.</p>
+          </Card>
+        </In>
+        <In d={360}>
+          <Card className="p-5">
+            <p className="flex items-center gap-2 text-[14px] font-medium text-[var(--muted)]">
+              <Sparkles className="size-4 text-[var(--g-blue)]" aria-hidden /> Na resposta da IA
+            </p>
+            <div className="mt-3 rounded-2xl bg-[var(--soft)] p-4 text-[15px] leading-relaxed text-[var(--ink)]">
+              {typed}
+              <span className="apn-caret" />
+            </div>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Chip tone="blue" icon={<Globe className="size-3.5" aria-hidden />}>Fonte: seusite.com.br/blog</Chip>
+            </div>
+          </Card>
+        </In>
+      </div>
+    </Frame>
+  );
+}
+
+/* ════════════════════ 3. um sistema, todos os canais ════════════════════ */
+
+const CANAIS = [
+  { label: "Blog no seu site", icon: Globe, c: "var(--g-blue)", t: "var(--t-blue)", x: 50, y: 6 },
+  { label: "Google Empresas", icon: Store, c: "var(--g-red)", t: "var(--t-red)", x: 92, y: 40 },
+  { label: "Instagram", icon: Camera, c: "#e37400", t: "var(--t-yellow)", x: 78, y: 88 },
+  { label: "LinkedIn", icon: BriefcaseBusiness, c: "var(--g-blue)", t: "var(--t-blue)", x: 22, y: 88 },
+  { label: "Aprovação no Telegram", icon: Send, c: "var(--g-green)", t: "var(--t-green)", x: 8, y: 40 },
+];
+
+export function Hub({ on }: SlideProps) {
+  return (
+    <Frame>
+      <div>
+        <Title className={T}>Um sistema que cuida de todos os canais</Title>
+        <Lead>
+          Em vez de cinco ferramentas, cinco senhas e cinco pessoas, o OutBox CMS centraliza tudo. Um artigo aprovado vira conteúdo no seu blog, novidade no Google Empresas, carrossel no Instagram e post no LinkedIn, no tom de voz da sua marca.
+        </Lead>
+      </div>
+      <In d={200}>
+        <div className="relative mx-auto aspect-square w-full max-w-[460px]">
+          <svg viewBox="0 0 100 100" className="absolute inset-0 h-full w-full" aria-hidden>
+            {CANAIS.map((c) => (
+              <line key={c.label} x1="50" y1="50" x2={c.x} y2={c.y} stroke={c.c} strokeWidth="0.6" className={on ? "apn-flow" : ""} opacity="0.7" />
+            ))}
+            <circle cx="50" cy="50" r="13" fill="var(--ob)" className="apn-pulse" />
+          </svg>
+          <div className="absolute top-1/2 left-1/2 flex size-[30%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center rounded-full bg-[var(--ob)] text-center text-white shadow-[0_16px_40px_-14px_rgba(241,85,50,0.8)]">
+            <span className="text-[13px] font-medium opacity-90">OutBox</span>
+            <span className="text-[24px] leading-none font-bold sm:text-[30px]">CMS</span>
+          </div>
+          {CANAIS.map((c, i) => {
+            const Icon = c.icon;
+            return (
+              <div
+                key={c.label}
+                className="apn-pin absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center gap-1.5 text-center"
+                style={{ left: `${c.x}%`, top: `${c.y}%`, "--d": 200 + i * 140 } as CSSProperties}
+              >
+                <span className="flex size-12 items-center justify-center rounded-2xl shadow-sm sm:size-14" style={{ background: c.t, color: c.c }}>
+                  <Icon className="size-6" aria-hidden />
+                </span>
+                <span className="max-w-[110px] text-[12px] leading-tight font-medium text-[var(--ink-2)] sm:text-[13px]">{c.label}</span>
+              </div>
+            );
+          })}
+        </div>
+      </In>
+    </Frame>
+  );
+}
+
+/* ════════════════════ 4. como um artigo nasce (sequência real) ════════════════════ */
+
+const JORNADA = [
+  { t: "Pesquisa a procura", d: "Sugestões do Google, Search Console do seu site e época do ano", c: "var(--g-green)" },
+  { t: "Escolhe a pauta", d: "Temas com busca real na sua cidade e no seu segmento", c: "var(--g-blue)" },
+  { t: "Escreve com fontes", d: "A IA pesquisa fontes oficiais e escreve no tom da sua marca", c: "var(--g-blue)" },
+  { t: "Confere SEO e GEO", d: "Checklist que só libera com nota 100 nos dois", c: "var(--g-green)" },
+  { t: "Você aprova", d: "No celular, pelo Telegram ou pela área do cliente", c: "var(--ob)" },
+  { t: "Publica em tudo", d: "Site, Google Empresas, Instagram e LinkedIn", c: "var(--g-red)" },
+  { t: "Mede o resultado", d: "Painel com o que foi ao ar e o que trouxe procura", c: "var(--g-yellow)" },
+];
+
+export function Jornada({ on }: SlideProps) {
+  return (
+    <div className="mx-auto flex min-h-full w-full max-w-[1240px] flex-col justify-center px-5 pt-6 pb-10 sm:px-10 lg:py-10">
+      <Title className={T}>Como cada artigo nasce</Title>
+      <Lead>Sete passos que antes tomavam dias de uma equipe. No OutBox CMS, a máquina faz o trabalho pesado e você só decide.</Lead>
+      <ol className="relative mt-10 grid gap-5 lg:grid-cols-7 lg:gap-3">
+        <span className="absolute top-[22px] right-0 left-0 hidden h-[3px] rounded-full bg-[var(--soft-2)] lg:block" aria-hidden>
+          <span className={cx("apn-fill block h-full rounded-full bg-gradient-to-r from-[var(--g-green)] via-[var(--g-blue)] to-[var(--g-red)]", on && "")} />
+        </span>
+        <span className="absolute top-0 bottom-0 left-[21px] w-[3px] rounded-full bg-[var(--soft-2)] lg:hidden" aria-hidden>
+          <span className="apn-fill-y block h-full w-full rounded-full bg-gradient-to-b from-[var(--g-green)] via-[var(--g-blue)] to-[var(--g-red)]" />
+        </span>
+        {JORNADA.map((s, i) => (
+          <In key={s.t} as="li" d={300 + i * 230} className="relative flex gap-4 lg:flex-col lg:gap-3">
+            <span className="relative z-10 flex size-[45px] shrink-0 items-center justify-center rounded-full bg-white text-[17px] font-bold ring-[3px]" style={{ color: s.c, "--tw-ring-color": s.c } as CSSProperties}>
+              {i + 1}
+            </span>
+            <span>
+              <span className="block text-[17px] font-semibold text-[var(--ink)]">{s.t}</span>
+              <span className="mt-1 block text-[14.5px] leading-snug text-[var(--muted)]">{s.d}</span>
+            </span>
+          </In>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/* ════════════════════ 5. pesquisa de demanda ════════════════════ */
+
+const SUGESTOES = ["cozinha planejada preço", "cozinha planejada pequena", "quanto custa cozinha planejada", "cozinha planejada em campinas", "vale a pena fazer cozinha planejada"];
+
+export function Demanda({ on }: SlideProps) {
+  const { typed, done } = useTyping("cozinha planejada", on, { delay: 800, speed: 70 });
+  const impr = useCount(140, on, { delay: 1400 });
+  return (
+    <Frame>
+      <div>
+        <Title className={T}>Antes de escrever, o sistema pergunta ao Google</Title>
+        <Lead>
+          Nenhum artigo nasce de achismo. O CMS consulta, em tempo real, como as pessoas estão digitando no Google, o que já faz o site do cliente aparecer no Search Console e o que está em alta no Google Trends. A pauta sai de procura real.
+        </Lead>
+        <In d={260} className="mt-7 flex flex-wrap gap-2">
+          <Chip tone="blue" icon={<Search className="size-3.5" aria-hidden />}>Sugestões do Google</Chip>
+          <Chip tone="green" icon={<BarChart3 className="size-3.5" aria-hidden />}>Google Search Console</Chip>
+          <Chip tone="yellow" icon={<TrendingUp className="size-3.5" aria-hidden />}>Google Trends</Chip>
+        </In>
+      </div>
+      <div className="grid gap-4">
+        <In d={200}>
+          <Card className="overflow-hidden">
+            <div className="flex h-14 items-center gap-3 px-5">
+              <Search className="size-5 text-[var(--muted)]" aria-hidden />
+              <span className="text-[17px]">
+                {typed}
+                <span className="apn-caret" />
+              </span>
+            </div>
+            <ul className="border-t border-[var(--line)] py-2">
+              {SUGESTOES.map((s, i) => (
+                <li
+                  key={s}
+                  className={cx("flex items-center gap-3 px-5 py-2 text-[15px] transition-all duration-500", done ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0")}
+                  style={{ transitionDelay: `${i * 120}ms` }}
+                >
+                  <Search className="size-4 text-[#9aa0a6]" aria-hidden />
+                  <span>
+                    {typed}
+                    <b className="font-semibold">{s.slice(typed.length)}</b>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Card>
+        </In>
+        <In d={380} className="grid grid-cols-2 gap-4">
+          <Card className="p-4">
+            <p className="text-[13px] text-[var(--muted)]">Search Console</p>
+            <p className="mt-1 text-[28px] leading-none font-bold text-[var(--g-green)]">{impr}</p>
+            <p className="mt-1 text-[13px] leading-snug text-[var(--muted)]">aparições no mês para uma busca na posição 9: quase na primeira página</p>
+            <svg viewBox="0 0 120 30" className="mt-2 h-8 w-full" aria-hidden>
+              <path d="M0 26 L20 24 L40 25 L60 18 L80 14 L100 8 L120 3" fill="none" stroke="var(--g-green)" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+          </Card>
+          <Card className="p-4">
+            <p className="text-[13px] text-[var(--muted)]">Google Trends</p>
+            <svg viewBox="0 0 120 50" className="mt-2 h-14 w-full" aria-hidden>
+              <path d="M0 40 C15 38 20 30 30 33 S50 20 60 26 S80 8 92 14 S110 4 120 6" fill="none" stroke="var(--g-blue)" strokeWidth="2.5" strokeLinecap="round" />
+            </svg>
+            <p className="text-[13px] leading-snug text-[var(--muted)]">Curva de 12 meses no estado do cliente, a um clique de cada pauta</p>
+          </Card>
+        </In>
+      </div>
+    </Frame>
+  );
+}
+
+/* ════════════════════ 6. notas SEO e GEO ════════════════════ */
+
+function Ring({ label, color, on }: { label: string; color: string; on: boolean }) {
+  const v = useCount(100, on, { delay: 600, duration: 1600 });
+  const r = 46;
+  const len = 2 * Math.PI * r;
+  return (
+    <div className="flex flex-col items-center">
+      <svg viewBox="0 0 110 110" className="apn-ring size-[132px] sm:size-[160px]" aria-hidden>
+        <circle cx="55" cy="55" r={r} fill="none" stroke="var(--soft-2)" strokeWidth="9" />
+        <circle
+          className="val"
+          cx="55"
+          cy="55"
+          r={r}
+          fill="none"
+          stroke={color}
+          strokeWidth="9"
+          strokeLinecap="round"
+          strokeDasharray={len}
+          strokeDashoffset={on ? 0 : len}
+          transform="rotate(-90 55 55)"
+        />
+        <text x="55" y="63" textAnchor="middle" fontSize="28" fontWeight="700" fill="var(--ink)">
+          {v}
+        </text>
+      </svg>
+      <p className="mt-2 text-[16px] font-semibold">{label}</p>
+    </div>
+  );
+}
+
+const CHECKS = [
+  "Resposta direta de 40 a 60 palavras no primeiro parágrafo",
+  "Palavra-chave no título, no começo do texto e na descrição",
+  "Perguntas frequentes como as pessoas digitam",
+  "Fontes oficiais citadas com dado verificável",
+  "Dados estruturados para o Google e para as IAs",
+  "Empresa, serviço e cidade bem identificados no texto",
+];
+
+export function Notas({ on }: SlideProps) {
+  return (
+    <Frame>
+      <div>
+        <Title className={T}>Nota 100 em SEO e GEO em cada artigo</Title>
+        <Lead>
+          Cada artigo passa por um checklist automático: SEO para ranquear no Google e GEO para ser citado pelas IAs. Se algum item falha, o próprio sistema reescreve o trecho até fechar a nota. Nada vai ao ar pela metade.
+        </Lead>
+        <In as="ul" d={260} className="mt-7 grid gap-2.5">
+          {CHECKS.map((c, i) => (
+            <li key={c} className="flex items-start gap-2.5 text-[15.5px] text-[var(--ink-2)]">
+              <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-[var(--g-green)]" style={{ transitionDelay: `${i * 80}ms` }} aria-hidden />
+              {c}
+            </li>
+          ))}
+        </In>
+      </div>
+      <In d={200}>
+        <Card className="flex flex-wrap items-center justify-center gap-8 p-8 sm:gap-12 sm:p-10">
+          <Ring label="SEO" color="var(--g-blue)" on={on} />
+          <Ring label="GEO" color="var(--g-green)" on={on} />
+          <p className="w-full text-center text-[14px] text-[var(--muted)]">SEO: aparecer no Google. GEO: ser a fonte citada por ChatGPT, Gemini e pelo resumo com IA do Google.</p>
+        </Card>
+      </In>
+    </Frame>
+  );
+}
+
+/* ════════════════════ 7. sincronismo ════════════════════ */
+
+export function Sincronismo({ on }: SlideProps) {
+  const split = useAfter(on, 1100);
+  const saidas = [
+    { label: "Blog no site", sub: "Artigo completo com FAQ", icon: Globe, c: "var(--g-blue)", t: "var(--t-blue)" },
+    { label: "Google Empresas", sub: "Novidade com busca local", icon: Store, c: "var(--g-red)", t: "var(--t-red)" },
+    { label: "Instagram", sub: "Carrossel e story", icon: Camera, c: "#e37400", t: "var(--t-yellow)" },
+    { label: "LinkedIn", sub: "Post para decisores", icon: BriefcaseBusiness, c: "#0a66c2", t: "var(--t-blue)" },
+  ];
+  return (
+    <Frame>
+      <div>
+        <Title className={T}>Um artigo vira quatro publicações</Title>
+        <Lead>
+          O sincronismo é o coração do sistema. Quando o artigo entra no ar, o CMS adapta o texto para cada canal: uma novidade no Google Empresas com o termo que mais se busca na sua cidade, um carrossel com as cores da sua marca, um post para o LinkedIn. Mesma mensagem, formato certo em cada lugar.
+        </Lead>
+      </div>
+      <In d={200}>
+        <div className="relative grid gap-4">
+          <Card className={cx("relative z-10 mx-auto w-full max-w-[360px] p-4 transition-all duration-700", split ? "scale-95 opacity-90" : "")}>
+            <div className="flex items-center gap-3">
+              <span className="flex size-11 items-center justify-center rounded-xl bg-[#fdeee9] text-[var(--ob)]">
+                <FileText className="size-5" aria-hidden />
+              </span>
+              <div>
+                <p className="text-[13px] text-[var(--muted)]">Artigo aprovado</p>
+                <p className="text-[15.5px] leading-snug font-semibold">Quanto custa uma cozinha planejada</p>
+              </div>
+            </div>
+          </Card>
+          <div className="grid grid-cols-2 gap-3">
+            {saidas.map((s, i) => {
+              const Icon = s.icon;
+              return (
+                <div
+                  key={s.label}
+                  className={cx("rounded-[20px] border border-[var(--line)] bg-white p-4 transition-all duration-700", split ? "translate-y-0 opacity-100" : "-translate-y-10 opacity-0")}
+                  style={{ transitionDelay: `${i * 130}ms` }}
+                >
+                  <span className="flex size-10 items-center justify-center rounded-xl" style={{ background: s.t, color: s.c }}>
+                    <Icon className="size-5" aria-hidden />
+                  </span>
+                  <p className="mt-2.5 text-[15px] font-semibold">{s.label}</p>
+                  <p className="text-[13px] text-[var(--muted)]">{s.sub}</p>
+                  <p className="mt-2 flex items-center gap-1 text-[12.5px] font-medium text-[var(--g-green)]">
+                    <Check className="size-3.5" aria-hidden /> Publicado
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </In>
+    </Frame>
+  );
+}
+
+/* ════════════════════ 8. Google Empresas ════════════════════ */
+
+export function GoogleEmpresas({ on }: SlideProps) {
+  return (
+    <Frame>
+      <div>
+        <Title className={T}>Google Empresas vivo e completo</Title>
+        <Lead>
+          Perfil parado perde posição no mapa. O CMS publica novidades toda semana a partir dos artigos, acompanha impressões, ligações, rotas e cliques no site, e guia a equipe por um checklist de otimização até o perfil ficar completo.
+        </Lead>
+        <In as="ul" d={260} className="mt-7 grid gap-3 sm:grid-cols-2">
+          {[
+            { i: Bell, t: "Novidades semanais automáticas" },
+            { i: CheckCircle2, t: "Checklist de otimização do perfil" },
+            { i: Star, t: "Avaliações acompanhadas" },
+            { i: BarChart3, t: "Desempenho no painel" },
+          ].map(({ i: Icon, t }) => (
+            <li key={t} className="flex items-center gap-3 rounded-2xl bg-[var(--soft)] px-4 py-3 text-[15px]">
+              <Icon className="size-5 text-[var(--g-red)]" aria-hidden />
+              {t}
+            </li>
+          ))}
+        </In>
+      </div>
+      <In d={200}>
+        <Phone>
+          <div className="px-4 pb-5">
+            <p className="text-[18px] font-semibold">Sua empresa</p>
+            <p className="flex items-center gap-1 text-[13px] text-[var(--muted)]">
+              5,0
+              {Array.from({ length: 5 }).map((_, i) => (
+                <Star key={i} className="size-3 fill-[var(--g-yellow)] text-[var(--g-yellow)]" aria-hidden />
+              ))}
+              Marcenaria
+            </p>
+            <div className="mt-3 grid grid-cols-4 gap-1.5 text-center text-[11px] text-[#174ea6]">
+              {[
+                { i: PhoneCall, t: "Ligar" },
+                { i: Navigation, t: "Rotas" },
+                { i: Globe, t: "Site" },
+                { i: MessageCircle, t: "Mensagem" },
+              ].map(({ i: Icon, t }) => (
+                <span key={t} className="flex flex-col items-center gap-1 rounded-xl bg-[var(--t-blue)] py-2">
+                  <Icon className="size-4" aria-hidden />
+                  {t}
+                </span>
+              ))}
+            </div>
+            <div className={cx("mt-4 rounded-2xl border border-[var(--line)] p-3 transition-all duration-700", on ? "opacity-100" : "opacity-0")} style={{ transitionDelay: "900ms" }}>
+              <p className="text-[11.5px] text-[var(--muted)]">Novidade publicada pelo OutBox CMS</p>
+              <div className="mt-2 h-24 rounded-xl bg-[linear-gradient(135deg,#fce8e6,#fef7e0)]" />
+              <p className="mt-2 text-[13px] leading-snug">Procurando cozinha planejada em Campinas? Veja quanto custa e o que muda no preço.</p>
+              <span className="mt-2 inline-block rounded-full bg-[var(--g-blue)] px-3 py-1 text-[12px] font-medium text-white">Saiba mais</span>
+            </div>
+          </div>
+        </Phone>
+      </In>
+    </Frame>
+  );
+}
+
+/* ════════════════════ 9. automações ════════════════════ */
+
+const DIAS = ["Seg", "Ter", "Qua", "Qui", "Sex", "Sáb", "Dom"];
+
+export function Automacoes({ on }: SlideProps) {
+  const msg = useAfter(on, 1900);
+  return (
+    <Frame>
+      <div>
+        <Title className={T}>Automação que trabalha enquanto você atende</Title>
+        <Lead>
+          Você define quantos artigos por mês, em quais dias e em que horário. O sistema escolhe a pauta, escreve, gera a capa e manda para aprovação no Telegram. Um toque em Aprovar e tudo vai ao ar no horário marcado, no site e nos canais.
+        </Lead>
+        <In as="ul" d={260} className="mt-7 grid gap-2.5 text-[15.5px] text-[var(--ink-2)]">
+          {["Agenda por cliente: dias, horário e quantidade", "Capa gerada com a identidade visual do cliente", "Aprovar, pedir ajuste ou cancelar em um toque", "Programa diário de posts para o Instagram"].map((t) => (
+            <li key={t} className="flex items-start gap-2.5">
+              <Check className="mt-0.5 size-5 shrink-0 text-[var(--g-blue)]" aria-hidden />
+              {t}
+            </li>
+          ))}
+        </In>
+      </div>
+      <In d={200} className="grid gap-4">
+        <Card className="p-5">
+          <p className="flex items-center gap-2 text-[14px] font-medium text-[var(--muted)]">
+            <CalendarDays className="size-4 text-[var(--g-blue)]" aria-hidden /> Agenda da semana
+          </p>
+          <div className="mt-3 grid grid-cols-7 gap-1.5">
+            {DIAS.map((d, i) => {
+              const filled = [1, 3, 5].includes(i);
+              return (
+                <div key={d} className="text-center">
+                  <p className="text-[12px] text-[var(--muted)]">{d}</p>
+                  <div
+                    className={cx("mt-1.5 h-16 rounded-xl transition-all duration-500", filled && on ? "bg-[var(--t-blue)]" : "bg-[var(--soft)]")}
+                    style={{ transitionDelay: `${700 + i * 120}ms` }}
+                  >
+                    {filled ? (
+                      <span className={cx("block pt-2 text-[11px] font-medium text-[#174ea6] transition-opacity duration-500", on ? "opacity-100" : "opacity-0")} style={{ transitionDelay: `${900 + i * 120}ms` }}>
+                        9h
+                        <FileText className="mx-auto mt-1 size-4" aria-hidden />
+                      </span>
+                    ) : null}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </Card>
+        <Card className={cx("p-4 transition-all duration-700", msg ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0")}>
+          <p className="flex items-center gap-2 text-[13px] text-[var(--muted)]">
+            <Send className="size-4 text-[#229ed9]" aria-hidden /> Telegram, agora
+          </p>
+          <p className="mt-2 text-[15px] leading-snug">
+            <b>Novo artigo pronto:</b> “Quanto custa uma cozinha planejada”. Nota SEO 100, GEO 100. Vai ao ar amanhã às 9h.
+          </p>
+          <div className="mt-3 flex gap-2">
+            <span className="rounded-full bg-[var(--g-green)] px-4 py-1.5 text-[13px] font-medium text-white">Aprovar</span>
+            <span className="rounded-full bg-[var(--soft-2)] px-4 py-1.5 text-[13px] font-medium">Pedir ajuste</span>
+          </div>
+        </Card>
+      </In>
+    </Frame>
+  );
+}
+
+/* ════════════════════ 10. área do cliente ════════════════════ */
+
+export function AreaCliente({ on }: SlideProps) {
+  const pick = useAfter(on, 2000);
+  return (
+    <Frame>
+      <div>
+        <Title className={T}>Sua empresa no controle, pelo celular</Title>
+        <Lead>
+          Cada cliente tem a própria área, com login individual. Ali ele aprova artigos, pede ajustes, acompanha o que foi publicado e sugere temas. Ao sugerir, o sistema compara o tema com o que as pessoas buscam no Google e propõe versões com mais chance de serem encontradas.
+        </Lead>
+        <In d={260} className="mt-7 flex flex-wrap gap-2">
+          <Chip tone="blue">Para aprovar</Chip>
+          <Chip tone="green">Publicados</Chip>
+          <Chip tone="yellow">Sugerir temas</Chip>
+          <Chip tone="ink">Funciona como app no celular</Chip>
+        </In>
+      </div>
+      <In d={200}>
+        <Phone>
+          <div className="px-4 pb-5">
+            <p className="text-[12px] text-[var(--muted)]">Sugerir temas</p>
+            <p className="mt-1 text-[15px] font-semibold">Escolha a versão do tema</p>
+            {[
+              { t: "Quanto custa um armário de MDF em 2026", r: "É assim que as pessoas perguntam quando estão decidindo" },
+              { t: "Armário de MDF dura quanto tempo?", r: "Dúvida comum antes de comprar" },
+            ].map((s, i) => (
+              <div
+                key={s.t}
+                className={cx("mt-2.5 rounded-2xl border p-3 transition-all duration-500", i === 0 && pick ? "border-[var(--g-blue)] bg-[var(--t-blue)]" : "border-[var(--line)]")}
+              >
+                <p className="text-[13.5px] leading-snug font-semibold">{s.t}</p>
+                <p className="mt-1 text-[12px] text-[var(--muted)]">{s.r}</p>
+                {i === 0 ? (
+                  <p className="mt-2 flex items-center gap-1 rounded-lg bg-[var(--t-green)] px-2 py-1 text-[11.5px] text-[#0d652d]">
+                    <TrendingUp className="size-3" aria-hidden /> O Google sugere essa busca
+                  </p>
+                ) : null}
+              </div>
+            ))}
+            <span className={cx("mt-3 block rounded-full bg-[var(--ink)] py-2.5 text-center text-[13px] font-medium text-white transition-opacity", pick ? "opacity-100" : "opacity-40")}>Enviar tema escolhido</span>
+          </div>
+        </Phone>
+      </In>
+    </Frame>
+  );
+}
+
+/* ════════════════════ 11. gestão ════════════════════ */
+
+export function Gestao({ on }: SlideProps) {
+  const artigos = useCount(14, on);
+  const posts = useCount(37, on);
+  const sites = useCount(20, on);
+  const barras = [3, 5, 2, 7, 4, 6, 8, 5, 9, 7, 10, 8];
+  return (
+    <Frame>
+      <div>
+        <Title className={T}>Gestão com números de verdade</Title>
+        <Lead>
+          O painel mostra, por cliente e por canal, o que foi ao ar, o que está agendado, o que espera aprovação e como cada canal evoluiu. A equipe da OutBox enxerga a operação inteira, e você recebe a prova do trabalho, não promessa.
+        </Lead>
+        <In d={260} className="mt-7 grid grid-cols-3 gap-3">
+          {[
+            { v: artigos, l: "artigos no ar em novembro", c: "var(--g-blue)" },
+            { v: posts, l: "posts no Instagram em 30 dias", c: "#e37400" },
+            { v: sites, l: "sites de clientes no sistema", c: "var(--g-green)" },
+          ].map((k) => (
+            <div key={k.l} className="rounded-2xl bg-[var(--soft)] p-4">
+              <p className="text-[32px] leading-none font-bold" style={{ color: k.c }}>
+                {k.v}
+              </p>
+              <p className="mt-1.5 text-[13px] leading-snug text-[var(--muted)]">{k.l}</p>
+            </div>
+          ))}
+        </In>
+        <In d={340} as="p" className="mt-3 text-[12.5px] text-[var(--muted)]">
+          Números do painel do OutBox CMS, somando os clientes da OutBox.
+        </In>
+      </div>
+      <In d={200}>
+        <Card className="p-5">
+          <div className="flex items-center justify-between">
+            <p className="text-[15px] font-semibold">O que foi ao ar, por canal</p>
+            <span className="flex gap-2 text-[12px] text-[var(--muted)]">
+              <span className="flex items-center gap-1"><i className="size-2 rounded-full bg-[var(--g-blue)]" />Blog</span>
+              <span className="flex items-center gap-1"><i className="size-2 rounded-full bg-[var(--g-red)]" />Google</span>
+              <span className="flex items-center gap-1"><i className="size-2 rounded-full bg-[var(--g-yellow)]" />Instagram</span>
+            </span>
+          </div>
+          <div className="mt-5 flex h-44 items-end gap-1.5">
+            {barras.map((b, i) => (
+              <div key={i} className="flex flex-1 flex-col justify-end gap-0.5">
+                <span className="apn-grow block rounded-t bg-[var(--g-yellow)]" style={{ height: `${b * 5}px`, "--d": i * 60 } as CSSProperties} />
+                <span className="apn-grow block bg-[var(--g-red)]" style={{ height: `${Math.max(1, b - 4) * 4}px`, "--d": i * 60 + 100 } as CSSProperties} />
+                <span className="apn-grow block rounded-b bg-[var(--g-blue)]" style={{ height: `${(b % 4) * 5 + 4}px`, "--d": i * 60 + 200 } as CSSProperties} />
+              </div>
+            ))}
+          </div>
+          <div className="mt-5 grid grid-cols-3 gap-2 text-[13px]">
+            {[
+              { t: "Artigos para aprovar", v: "5", c: "var(--ob)" },
+              { t: "Posts para aprovar", v: "0", c: "var(--g-blue)" },
+              { t: "Ajustes pedidos", v: "0", c: "var(--g-green)" },
+            ].map((x) => (
+              <div key={x.t} className="rounded-xl bg-[var(--soft)] px-3 py-2">
+                <p className="text-[var(--muted)]">{x.t}</p>
+                <p className="text-[20px] font-bold" style={{ color: x.c }}>
+                  {x.v}
+                </p>
+              </div>
+            ))}
+          </div>
+        </Card>
+      </In>
+    </Frame>
+  );
+}
+
+/* ════════════════════ 12. diagnóstico e sites ════════════════════ */
+
+export function Diagnostico({ on }: SlideProps) {
+  const scores = [
+    { l: "Desempenho", c: "var(--g-green)" },
+    { l: "Acessibilidade", c: "var(--g-green)" },
+    { l: "Boas práticas", c: "var(--g-green)" },
+    { l: "SEO", c: "var(--g-green)" },
+  ];
+  return (
+    <Frame>
+      <div>
+        <Title className={T}>Diagnóstico completo em minutos</Title>
+        <Lead>
+          O CMS gera um relatório do site e da presença no Google de qualquer empresa: velocidade, SEO, preparo para as IAs e o Perfil da Empresa. Cada problema já vem com a correção. É o mesmo padrão que a OutBox usa nos sites que entrega: nota máxima no PageSpeed do Google.
+        </Lead>
+      </div>
+      <In d={200}>
+        <Card className="p-6">
+          <p className="flex items-center gap-2 text-[14px] text-[var(--muted)]">
+            <Gauge className="size-4 text-[var(--g-green)]" aria-hidden /> PageSpeed Insights, site entregue pela OutBox
+          </p>
+          <div className="mt-5 grid grid-cols-2 gap-6 sm:grid-cols-4">
+            {scores.map((s, i) => (
+              <ScoreDial key={s.l} label={s.l} color={s.c} on={on} delay={600 + i * 150} />
+            ))}
+          </div>
+          <div className="mt-6 grid gap-2">
+            {[
+              { p: "Sem resposta direta no topo da página", f: "Resposta de 40 a 60 palavras adicionada" },
+              { p: "Perfil do Google sem novidades há 60 dias", f: "Novidades semanais ativadas" },
+            ].map((x, i) => (
+              <div key={x.p} className={cx("grid gap-1 rounded-xl bg-[var(--soft)] p-3 text-[13.5px] transition-all duration-700 sm:grid-cols-2", on ? "opacity-100" : "opacity-0")} style={{ transitionDelay: `${1400 + i * 300}ms` }}>
+                <span className="flex items-start gap-1.5 text-[#a50e0e]">
+                  <X className="mt-0.5 size-4 shrink-0" aria-hidden /> {x.p}
+                </span>
+                <span className="flex items-start gap-1.5 text-[#0d652d]">
+                  <Check className="mt-0.5 size-4 shrink-0" aria-hidden /> {x.f}
+                </span>
+              </div>
+            ))}
+          </div>
+        </Card>
+      </In>
+    </Frame>
+  );
+}
+
+function ScoreDial({ label, color, on, delay }: { label: string; color: string; on: boolean; delay: number }) {
+  const v = useCount(100, on, { delay, duration: 1400 });
+  const r = 30;
+  const len = 2 * Math.PI * r;
+  return (
+    <div className="flex flex-col items-center text-center">
+      <svg viewBox="0 0 72 72" className="size-[72px]" aria-hidden>
+        <circle cx="36" cy="36" r={r} fill="var(--t-green)" stroke="var(--t-green)" strokeWidth="5" />
+        <circle
+          cx="36"
+          cy="36"
+          r={r}
+          fill="none"
+          stroke={color}
+          strokeWidth="5"
+          strokeLinecap="round"
+          strokeDasharray={len}
+          strokeDashoffset={len - (len * v) / 100}
+          transform="rotate(-90 36 36)"
+        />
+        <text x="36" y="42" textAnchor="middle" fontSize="18" fontWeight="700" fill="#0d652d">
+          {v}
+        </text>
+      </svg>
+      <p className="mt-1.5 text-[13px] text-[var(--muted)]">{label}</p>
+    </div>
+  );
+}
+
+/* ════════════════════ 13. comparação ════════════════════ */
+
+const COMPARA = [
+  { a: "Pauta escolhida no achismo", b: "Pauta com procura real no Google e no Search Console" },
+  { a: "Texto genérico, igual ao do concorrente", b: "Texto no tom da marca, com fontes oficiais" },
+  { a: "SEO conferido quando dá tempo", b: "Nota 100 em SEO e GEO antes de publicar" },
+  { a: "Cada canal feito à mão, um por vez", b: "Um artigo vira blog, Google, Instagram e LinkedIn" },
+  { a: "Aprovação por e-mail e planilha", b: "Aprovação em um toque, no celular" },
+  { a: "Relatório quando você pede", b: "Painel aberto, com tudo o que foi ao ar" },
+];
+
+export function Comparacao({ on }: SlideProps) {
+  return (
+    <div className="mx-auto flex min-h-full w-full max-w-[1240px] flex-col justify-center px-5 pt-6 pb-10 sm:px-10 lg:py-10">
+      <Title className={T}>O que muda em relação ao jeito comum</Title>
+      <In d={200} className="mt-8 overflow-hidden rounded-[24px] border border-[var(--line)]">
+        <div className="grid grid-cols-2 bg-[var(--soft)] text-[14px] font-semibold sm:text-[15px]">
+          <p className="px-4 py-3 text-[var(--muted)] sm:px-6">Marketing de busca comum</p>
+          <p className="flex items-center gap-2 px-4 py-3 text-[var(--ob-ink)] sm:px-6">
+            <span className="size-2 rounded-full bg-[var(--ob)]" /> Com o OutBox CMS
+          </p>
+        </div>
+        {COMPARA.map((r, i) => (
+          <div
+            key={r.a}
+            className={cx("grid grid-cols-2 border-t border-[var(--line)] text-[14px] leading-snug transition-all duration-500 sm:text-[16px]", on ? "translate-x-0 opacity-100" : "translate-x-4 opacity-0")}
+            style={{ transitionDelay: `${500 + i * 110}ms` }}
+          >
+            <p className="flex items-start gap-2 px-4 py-3.5 text-[var(--muted)] sm:px-6">
+              <X className="mt-0.5 size-4 shrink-0 text-[#9aa0a6]" aria-hidden />
+              {r.a}
+            </p>
+            <p className="flex items-start gap-2 bg-[#fffaf8] px-4 py-3.5 font-medium text-[var(--ink)] sm:px-6">
+              <Check className="mt-0.5 size-4 shrink-0 text-[var(--g-green)]" aria-hidden />
+              {r.b}
+            </p>
+          </div>
+        ))}
+      </In>
+    </div>
+  );
+}
+
+/* ════════════════════ 14. resultados ════════════════════ */
+
+export function Resultados({ on }: SlideProps) {
+  const itens = [
+    { i: Search, c: "var(--g-blue)", t: "var(--t-blue)", h: "Mais buscas levando ao seu site", p: "Artigos para o que as pessoas realmente digitam, publicados com constância." },
+    { i: MapPin, c: "var(--g-red)", t: "var(--t-red)", h: "Mais presença no mapa", p: "Perfil completo e ativo, com novidades que usam a busca local da sua cidade." },
+    { i: Sparkles, c: "var(--g-green)", t: "var(--t-green)", h: "Citado pelas IAs", p: "Conteúdo no formato que ChatGPT, Gemini e o resumo com IA do Google usam como fonte." },
+    { i: MousePointerClick, c: "#e37400", t: "var(--t-yellow)", h: "Mais contatos", p: "Ligações, rotas, mensagens e cliques no site acompanhados no painel." },
+  ];
+  return (
+    <div className="mx-auto flex min-h-full w-full max-w-[1240px] flex-col justify-center px-5 pt-6 pb-10 sm:px-10 lg:py-10">
+      <Title className={T}>Os resultados que o sistema gera</Title>
+      <Lead>Constância e qualidade são o que o Google recompensa. O OutBox CMS entrega as duas, todo mês, sem depender de alguém lembrar.</Lead>
+      <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {itens.map((x, i) => {
+          const Icon = x.i;
+          return (
+            <In key={x.h} d={300 + i * 140}>
+              <Card className="h-full p-5">
+                <span className="flex size-12 items-center justify-center rounded-2xl" style={{ background: x.t, color: x.c }}>
+                  <Icon className="size-6" aria-hidden />
+                </span>
+                <p className="mt-4 text-[18px] leading-snug font-semibold">{x.h}</p>
+                <p className="mt-1.5 text-[15px] leading-relaxed text-[var(--muted)]">{x.p}</p>
+              </Card>
+            </In>
+          );
+        })}
+      </div>
+      <In d={900} className={cx("mt-6 rounded-2xl bg-[var(--t-green)] px-5 py-4 text-[15px] text-[#0d652d]", !on && "")}>
+        Exemplo real do Search Console de um site da OutBox: a busca “diferença entre site e landing page” passou de 0 para 15 aparições em um mês, e virou pauta.
+      </In>
+    </div>
+  );
+}
+
+/* ════════════════════ 15. próximas atualizações ════════════════════ */
+
+const ROADMAP = [
+  { i: Radar, c: "var(--g-green)", t: "Monitor de citações em IA", p: "Saber quando ChatGPT e Gemini citam a sua empresa." },
+  { i: MapPin, c: "var(--g-red)", t: "Ranking no mapa por bairro", p: "Sua posição no Google Maps em cada região da cidade." },
+  { i: Star, c: "var(--g-yellow)", t: "Respostas às avaliações", p: "Respostas sugeridas pela IA, aprovadas por você." },
+  { i: Search, c: "var(--g-blue)", t: "Termos do Perfil da Empresa", p: "As palavras que levam clientes ao seu perfil viram pauta." },
+  { i: Video, c: "var(--g-red)", t: "Vídeos curtos dos artigos", p: "Reels e Shorts gerados a partir do conteúdo aprovado." },
+  { i: MessageCircle, c: "var(--g-green)", t: "Aprovação pelo WhatsApp", p: "Aprovar e acompanhar sem sair da conversa." },
+  { i: FileText, c: "var(--g-blue)", t: "Relatório mensal automático", p: "Resumo do mês enviado para você, pronto para compartilhar." },
+  { i: Lightbulb, c: "var(--g-yellow)", t: "Curva do Google Trends na pauta", p: "Picos de procura do ano direto no planejamento." },
+];
+
+export function Futuro({ on }: SlideProps) {
+  return (
+    <div className="mx-auto flex min-h-full w-full max-w-[1240px] flex-col justify-center px-5 pt-6 pb-10 sm:px-10 lg:py-10">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <Title className={T}>O que vem por aí</Title>
+        <In d={200}>
+          <Chip tone="ob" icon={<Bot className="size-3.5" aria-hidden />}>
+            Atualizações contínuas
+          </Chip>
+        </In>
+      </div>
+      <Lead>O OutBox CMS evolui continuamente. Estas são as próximas frentes em desenvolvimento.</Lead>
+      <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {ROADMAP.map((r, i) => {
+          const Icon = r.i;
+          return (
+            <div
+              key={r.t}
+              className={cx("rounded-[20px] border border-dashed border-[var(--line)] bg-white p-4 transition-all duration-500", on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0")}
+              style={{ transitionDelay: `${450 + i * 90}ms` }}
+            >
+              <Icon className="size-6" style={{ color: r.c }} aria-hidden />
+              <p className="mt-3 text-[16px] leading-snug font-semibold">{r.t}</p>
+              <p className="mt-1 text-[14px] leading-snug text-[var(--muted)]">{r.p}</p>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+/* ════════════════════ 16. fechamento ════════════════════ */
+
+export function Fechamento({ on }: SlideProps) {
+  const wa = `https://wa.me/${SITE.whatsappNumber}?text=${encodeURIComponent("Olá, Felipe! Vi a apresentação do OutBox CMS e quero conversar.")}`;
+  return (
+    <Frame>
+      <div>
+        <Title className="text-[40px] sm:text-[56px] lg:text-[68px]">Seu próximo cliente já está procurando</Title>
+        <Lead>
+          O OutBox CMS foi pensado por Felipe Melo para resolver um problema simples: empresas boas que não aparecem no Google. Hoje ele cuida da presença de 20 marcas, todos os dias, com método, tecnologia e prova de resultado.
+        </Lead>
+        <In d={300} className="mt-8 flex flex-wrap gap-3">
+          <a
+            href={wa}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[var(--ob)] px-6 text-[16px] font-medium text-black transition-colors hover:bg-[#ff6a47]"
+          >
+            <MessageCircle className="size-5" aria-hidden />
+            Falar com o Felipe no WhatsApp
+          </a>
+          <a href="/" className="inline-flex h-12 cursor-pointer items-center gap-2 rounded-full bg-[var(--soft-2)] px-6 text-[16px] font-medium text-[var(--ink)] transition-colors hover:bg-[var(--line)]">
+            <Globe className="size-5" aria-hidden />
+            outboxgroup.com.br
+          </a>
+        </In>
+      </div>
+      <In d={200}>
+        <Card className="relative overflow-hidden p-6 sm:p-8">
+          <div className="flex items-center gap-4">
+            <Image src="/img/felipe-retrato.jpg" alt="Felipe Melo" width={96} height={96} className="size-20 rounded-full object-cover sm:size-24" />
+            <div>
+              <p className="text-[20px] font-semibold">Felipe Melo</p>
+              <p className="text-[15px] text-[var(--muted)]">Fundador da OutBox e idealizador do OutBox CMS</p>
+            </div>
+          </div>
+          <div className="mt-6 grid grid-cols-2 gap-3 text-[14px]">
+            {[
+              { i: Users, t: "Atendimento próximo" },
+              { i: Sparkles, t: "IA com método" },
+              { i: CheckCircle2, t: "Qualidade conferida" },
+              { i: TrendingUp, t: "Resultado medido" },
+            ].map(({ i: Icon, t }) => (
+              <span key={t} className="flex items-center gap-2 rounded-xl bg-[var(--soft)] px-3 py-2.5">
+                <Icon className="size-4 text-[var(--ob)]" aria-hidden />
+                {t}
+              </span>
+            ))}
+          </div>
+          <div className="mt-6 flex items-center gap-3">
+            <Image src="/brand/outbox-horizontal-preto.svg" alt="OutBox" width={140} height={36} className="h-8 w-auto" />
+            <span className="flex gap-1" aria-hidden>
+              {["blue", "red", "yellow", "green"].map((c) => (
+                <i key={c} className={cx("size-2 rounded-full transition-transform duration-500", on ? "scale-100" : "scale-0")} style={{ background: `var(--g-${c})` }} />
+              ))}
+            </span>
+          </div>
+        </Card>
+      </In>
+    </Frame>
+  );
+}
+
+export const SLIDES = [
+  { id: "capa", nav: "Capa", C: Capa },
+  { id: "busca", nav: "A busca mudou", C: BuscaMudou },
+  { id: "sistema", nav: "Um sistema, todos os canais", C: Hub },
+  { id: "jornada", nav: "Como cada artigo nasce", C: Jornada },
+  { id: "demanda", nav: "Pesquisa de demanda", C: Demanda },
+  { id: "notas", nav: "Nota 100 em SEO e GEO", C: Notas },
+  { id: "sincronismo", nav: "Sincronismo entre canais", C: Sincronismo },
+  { id: "google-empresas", nav: "Google Empresas", C: GoogleEmpresas },
+  { id: "automacao", nav: "Automações", C: Automacoes },
+  { id: "area-do-cliente", nav: "Área do cliente", C: AreaCliente },
+  { id: "gestao", nav: "Gestão e painel", C: Gestao },
+  { id: "diagnostico", nav: "Diagnóstico", C: Diagnostico },
+  { id: "comparacao", nav: "O que muda", C: Comparacao },
+  { id: "resultados", nav: "Resultados", C: Resultados },
+  { id: "futuro", nav: "Próximas atualizações", C: Futuro },
+  { id: "contato", nav: "Vamos conversar", C: Fechamento },
+] as const;
