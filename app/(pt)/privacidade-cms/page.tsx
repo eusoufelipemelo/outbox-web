@@ -28,7 +28,7 @@ export default function PrivacidadeCms() {
 
       <h2>1. O que é o OutBox CMS</h2>
       <p>
-        O OutBox CMS é o sistema da OutBox Group (razão social {SITE.razaoSocial}, CNPJ {SITE.cnpj}) que fica em{" "}
+        O OutBox CMS é o sistema da OutBox Group (CNPJ {SITE.cnpj}) que fica em{" "}
         <a href="https://cms.outboxgroup.com.br">cms.outboxgroup.com.br</a>. Com ele, a
         nossa equipe e as empresas clientes planejam, aprovam e publicam artigos de blog,
         novidades no Perfil da Empresa no Google, posts no Instagram e no LinkedIn.
@@ -180,7 +180,7 @@ export default function PrivacidadeCms() {
       <h3>1. What OutBox CMS is</h3>
       <p>
         OutBox CMS is a content management system operated by OutBox Group (Brazilian
-        company registration CNPJ {SITE.cnpj}, legal name {SITE.razaoSocial}), available at cms.outboxgroup.com.br. Our team
+        company registration CNPJ {SITE.cnpj}), available at cms.outboxgroup.com.br. Our team
         and our business clients use it to plan, approve and publish blog articles, Google
         Business Profile updates, and Instagram and LinkedIn posts on behalf of the
         businesses that authorize it.

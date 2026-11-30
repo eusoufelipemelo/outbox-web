@@ -155,3 +155,46 @@ export const FAQ: { pergunta: string; resposta: string }[] = [
       "A OutBox Group, agência de tecnologia de Santa Cruz do Rio Pardo (SP), fundada por Felipe Melo. É o mesmo método que a OutBox aplica nos clientes com o OutBox CMS, agora em formato para você fazer sozinho.",
   },
 ];
+
+/** Clientes que já usam o OutBox CMS (cadastro do CMS em 30/11/2026, sem a própria OutBox). */
+export const CLIENTES: { nome: string; segmento: string; cidade: string }[] = [
+  { nome: "Casa 46", segmento: "Móveis planejados", cidade: "São Paulo, SP" },
+  { nome: "Dr. Moveleiro", segmento: "Indústria de móveis", cidade: "Tremembé, SP" },
+  { nome: "Ton&Cor Acabamentos", segmento: "Tintas de alto padrão", cidade: "Bento Gonçalves, RS" },
+  { nome: "Noble Design", segmento: "Revestimentos", cidade: "Bento Gonçalves, RS" },
+  { nome: "Dra. Michelle Sanches", segmento: "Cardiopediatria", cidade: "Brasília, DF" },
+  { nome: "Pneumomed", segmento: "Pneumologia", cidade: "Brasília, DF" },
+  { nome: "Werte", segmento: "Construtora", cidade: "Balneário Camboriú, SC" },
+  { nome: "Je Aromas", segmento: "Fragrâncias", cidade: "Balneário Camboriú, SC" },
+  { nome: "Mobid Marcenaria", segmento: "Móveis planejados", cidade: "Joinville, SC" },
+  { nome: "Zara Planejados", segmento: "Móveis planejados", cidade: "Goiânia, GO" },
+  { nome: "Magare", segmento: "Planejados e arquitetura", cidade: "Valparaíso de Goiás, GO" },
+  { nome: "Karla Justo", segmento: "Mentoria", cidade: "Valparaíso de Goiás, GO" },
+  { nome: "Boa Vista Brasília", segmento: "Móveis planejados", cidade: "Brasília, DF" },
+  { nome: "Modini Planejados", segmento: "Móveis planejados", cidade: "Louveira, SP" },
+  { nome: "Ápice Montagem", segmento: "Montagem de móveis", cidade: "São Paulo, SP" },
+  { nome: "Jônas Pastore", segmento: "Educação", cidade: "São Paulo, SP" },
+  { nome: "New Bike Center", segmento: "Loja de bicicletas", cidade: "Santa Cruz do Rio Pardo, SP" },
+  { nome: "Santa Rã", segmento: "Nutrição animal", cidade: "Santa Cruz do Rio Pardo, SP" },
+  { nome: "InCasa Projetos", segmento: "Mobiliário à medida", cidade: "Lisboa, Portugal" },
+];
+
+/** Números reais do OutBox CMS (30/11/2026). */
+export const NUMEROS = [
+  { valor: "19", rotulo: "empresas usando o método" },
+  { valor: "45", rotulo: "artigos publicados com nota 100" },
+  { valor: "89", rotulo: "posts publicados no Instagram" },
+  { valor: "2", rotulo: "países: Brasil e Portugal" },
+] as const;
+
+/** O que a pessoa leva: a oferta. */
+export const OFERTA = [
+  { titulo: "App Google Sem Mistério", texto: "A trilha de 30 dias no celular, com progresso salvo e uma tarefa por dia." },
+  { titulo: "Buscador de demanda", texto: "Mostra o que as pessoas da sua cidade procuram sobre o seu serviço." },
+  { titulo: "Diagnóstico de 0 a 100", texto: "No começo e no fim, para ver a sua evolução em números." },
+  { titulo: "52 modelos de post", texto: "Um por semana do ano inteiro, para o seu Perfil da Empresa." },
+  { titulo: "30 comandos de IA", texto: "Para o ChatGPT, o Claude ou o Gemini escreverem por você." },
+  { titulo: "Checklist nota 100 em SEO e GEO", texto: "O mesmo padrão que a OutBox usa nos clientes." },
+  { titulo: "Roteiros de avaliação", texto: "Para pedir avaliações no WhatsApp e responder qualquer uma." },
+  { titulo: "1 ano de atualizações", texto: "Quando o Google muda, o método muda junto, sem custo." },
+] as const;

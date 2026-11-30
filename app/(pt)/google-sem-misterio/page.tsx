@@ -4,8 +4,9 @@ import localFont from "next/font/local";
 import BuscaViva from "@/components/gsm/BuscaViva";
 import Diagnostico from "@/components/gsm/Diagnostico";
 import ListaEspera from "@/components/gsm/ListaEspera";
-import { FAQ, GSM, LUGARES, MATERIAIS, SEMANAS } from "@/components/gsm/conteudo";
-import { SITE } from "@/lib/site";
+import { CLIENTES, FAQ, GSM, LUGARES, NUMEROS, OFERTA, SEMANAS } from "@/components/gsm/conteudo";
+import { AntesDepois, Celular, SeloGarantia, TelaBuscador, TelaHoje, TelaNota, TelaTarefa } from "@/components/gsm/Telas";
+import { SITE, TESTIMONIALS } from "@/lib/site";
 import "@/components/gsm/gsm.css";
 
 /** Google Sans (OFL, Google Fonts), servida pelo próprio site. */
@@ -131,8 +132,8 @@ export default function Page() {
             <span className="gsm-marca__nome">Google Sem Mistério</span>
             <span className="gsm-marca__por">um método OutBox</span>
           </a>
-          <a href="#diagnostico" className="gsm-btn gsm-btn--secundario gsm-topo__cta">
-            Diagnóstico grátis
+          <a href="#oferta" className="gsm-btn gsm-btn--primary gsm-topo__cta">
+            Quero o app
           </a>
         </div>
       </header>
@@ -141,64 +142,187 @@ export default function Page() {
         <section className="gsm-hero" aria-labelledby="gsm-titulo">
           <div className="gsm-wrap gsm-hero__grade">
             <div className="gsm-hero__texto">
-              <p className="gsm-chip">SEO + GEO em 30 dias</p>
-              <h1 id="gsm-titulo">Seu negócio aparecendo no Google, sem mistério.</h1>
+              <p className="gsm-chip">SEO + GEO em 30 dias, com app</p>
+              <h1 id="gsm-titulo">Seu negócio no Google, sem mistério.</h1>
               <p className="gsm-lead">
-                Quando alguém da sua cidade procura o que você vende, quem aparece leva o cliente. Em 30 dias, com 15 minutos por dia, você arruma o
-                seu perfil no Google, descobre o que as pessoas procuram e passa a aparecer também nas respostas das IAs.
+                O app que mostra, dia a dia, o que fazer para o seu negócio aparecer no Google, no Maps e nas respostas das IAs. 15 minutos por dia,
+                sem termos difíceis.
               </p>
-              <BuscaViva />
               <div className="gsm-hero__acoes">
-                <a href="#diagnostico" className="gsm-btn gsm-btn--primary">
+                <a href="#oferta" className="gsm-btn gsm-btn--primary gsm-btn--grande">
+                  Quero o app por {preco}
+                </a>
+                <a href="#diagnostico" className="gsm-btn gsm-btn--secundario gsm-btn--grande">
                   Fazer o diagnóstico grátis
                 </a>
-                <a href="#trilha" className="gsm-btn gsm-btn--secundario">
-                  Ver os 30 dias
-                </a>
               </div>
-              <p className="gsm-hero__preco">{preco}, pagamento único. Pré-venda em breve.</p>
+              <ul className="gsm-confianca">
+                <li>
+                  <span className="gsm-confianca__icone gsm-confianca__icone--verde">7</span>7 dias de garantia
+                </li>
+                <li>
+                  <span className="gsm-confianca__icone">15</span>minutos por dia
+                </li>
+                <li>
+                  <span className="gsm-confianca__icone gsm-confianca__icone--azul">19</span>empresas já usam o método
+                </li>
+              </ul>
             </div>
-            <figure className="gsm-hero__foto">
-              <Image
-                src="/img/gsm/padaria.webp"
-                alt="Dona de padaria sorrindo no balcão enquanto vê no celular a localização do seu negócio"
-                width={1200}
-                height={1500}
-                priority
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 440px, (min-width: 640px) 60vw, 92vw"
-              />
-              <figcaption className="gsm-resultado-local">
-                <span className="gsm-resultado-local__nome">Padaria Pão da Vila</span>
-                <span className="gsm-resultado-local__nota">
-                  4,9 <span aria-hidden="true">★★★★★</span> <span className="gsm-mudo">(128 avaliações)</span>
-                </span>
-                <span className="gsm-resultado-local__info">
-                  <b>Aberto agora</b> · a 600 m de você
-                </span>
-              </figcaption>
-            </figure>
+            <div className="gsm-hero__visual">
+              <figure className="gsm-hero__foto">
+                <Image
+                  src="/img/gsm/padaria.webp"
+                  alt="Dona de padaria sorrindo no balcão enquanto acompanha no celular o progresso do seu negócio"
+                  width={1200}
+                  height={1500}
+                  priority
+                  fetchPriority="high"
+                  sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 80vw"
+                />
+              </figure>
+              <Celular className="gsm-hero__cel" rotulo="Tela inicial do app Google Sem Mistério: dia 8 de 30, tarefa de hoje e nota 62 de 100">
+                <TelaHoje />
+              </Celular>
+            </div>
           </div>
         </section>
 
-        <section className="gsm-secao gsm-secao--suave" aria-labelledby="gsm-lugares">
+        <section className="gsm-clientes" aria-labelledby="gsm-clientes-titulo">
           <div className="gsm-wrap">
-            <h2 id="gsm-lugares">Hoje o cliente procura em três lugares</h2>
-            <Barra />
-            <p className="gsm-lead gsm-lead--estreito">
-              Não basta ter Instagram. Quem não aparece nesses três lugares fica de fora justamente quando a pessoa está pronta para comprar.
-            </p>
-            <ul className="gsm-lugares">
-              {LUGARES.map((l, i) => (
-                <li key={l.titulo}>
-                  <span className={`gsm-lugares__icone gsm-lugares__icone--${i}`}>{ICONES[i]}</span>
-                  <h3>
-                    {l.titulo} <span className="gsm-mudo">({l.sigla})</span>
-                  </h3>
-                  <p>{l.texto}</p>
+            <h2 id="gsm-clientes-titulo" className="gsm-clientes__titulo">
+              O mesmo método que a OutBox aplica com o OutBox CMS em empresas como estas
+            </h2>
+            <ul className="gsm-clientes__lista">
+              {CLIENTES.map((c) => (
+                <li key={c.nome}>
+                  <b>{c.nome}</b>
+                  <span>{c.segmento}</span>
                 </li>
               ))}
             </ul>
+            <ul className="gsm-numeros">
+              {NUMEROS.map((n) => (
+                <li key={n.rotulo}>
+                  <b>{n.valor}</b>
+                  <span>{n.rotulo}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section className="gsm-secao" aria-labelledby="gsm-lugares">
+          <div className="gsm-wrap gsm-lugares-grade">
+            <div>
+              <h2 id="gsm-lugares">Hoje o cliente procura em três lugares</h2>
+              <Barra />
+              <p className="gsm-lead">
+                Quem não aparece nesses três lugares fica de fora justamente quando a pessoa está pronta para comprar. Instagram sozinho não resolve.
+              </p>
+              <ul className="gsm-lugares">
+                {LUGARES.map((l, i) => (
+                  <li key={l.titulo}>
+                    <span className={`gsm-lugares__icone gsm-lugares__icone--${i}`}>{ICONES[i]}</span>
+                    <div>
+                      <h3>
+                        {l.titulo} <span className="gsm-mudo">({l.sigla})</span>
+                      </h3>
+                      <p>{l.texto}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="gsm-lugares__demo">
+              <BuscaViva />
+              <p className="gsm-legenda">As sugestões do Google mostram as palavras exatas que o seu cliente usa. O app ensina a usar isso a seu favor.</p>
+            </div>
+          </div>
+        </section>
+
+        <section id="app" className="gsm-secao gsm-secao--suave" aria-labelledby="gsm-app-titulo">
+          <div className="gsm-wrap">
+            <div className="gsm-cabeca">
+              <h2 id="gsm-app-titulo">Você leva o app que faz o trabalho com você</h2>
+              <Barra />
+              <p className="gsm-lead">
+                Nada de curso parado ou e-book esquecido. O app diz o que fazer hoje, entrega o material pronto e mede a sua evolução até o dia 30.
+              </p>
+            </div>
+            <ol className="gsm-telas">
+              <li>
+                <Celular rotulo="Tela Hoje: progresso do dia 8 de 30, dias feitos e tarefa de hoje">
+                  <TelaHoje />
+                </Celular>
+                <h3>Uma tarefa por dia</h3>
+                <p>Você abre e já sabe o que fazer. Leva de 15 a 30 minutos.</p>
+              </li>
+              <li>
+                <Celular rotulo="Tela da tarefa do dia 8 com passos marcados">
+                  <TelaTarefa />
+                </Celular>
+                <h3>Passo a passo de marcar</h3>
+                <p>Cada passo explicado, com o porquê. Marcou, avançou.</p>
+              </li>
+              <li>
+                <Celular rotulo="Buscador de demanda mostrando o que as pessoas procuram sobre pizzaria em Marília">
+                  <TelaBuscador />
+                </Celular>
+                <h3>O que a sua cidade procura</h3>
+                <p>O buscador mostra as buscas reais sobre o seu serviço, de graça.</p>
+              </li>
+              <li>
+                <Celular rotulo="Diagnóstico com nota 38 no dia 1 e 86 no dia 30">
+                  <TelaNota />
+                </Celular>
+                <h3>Sua evolução em números</h3>
+                <p>Diagnóstico no dia 1 e no dia 30. Você vê o quanto melhorou.</p>
+              </li>
+            </ol>
+            <div className="gsm-cta-faixa">
+              <a href="#oferta" className="gsm-btn gsm-btn--primary gsm-btn--grande">
+                Quero o app por {preco}
+              </a>
+              <span className="gsm-mudo">Pagamento único. Acesso por 1 ano.</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="gsm-secao" aria-labelledby="gsm-ad-titulo">
+          <div className="gsm-wrap">
+            <div className="gsm-cabeca">
+              <h2 id="gsm-ad-titulo">O que muda no seu perfil em 30 dias</h2>
+              <Barra />
+              <p className="gsm-lead">É assim que o cliente vê o seu negócio quando procura no mapa. Fotos, avaliações, horário e novidades fazem ele escolher você.</p>
+            </div>
+            <AntesDepois />
+            <p className="gsm-legenda gsm-legenda--centro">Exemplo ilustrativo de um perfil antes e depois de seguir os 30 dias.</p>
+          </div>
+        </section>
+
+        <section className="gsm-secao gsm-secao--suave" aria-labelledby="gsm-como-titulo">
+          <div className="gsm-wrap">
+            <div className="gsm-cabeca">
+              <h2 id="gsm-como-titulo">Como funciona</h2>
+              <Barra />
+            </div>
+            <ol className="gsm-passos-como">
+              <li>
+                <span className="gsm-passos-como__num">1</span>
+                <h3>Faça o diagnóstico</h3>
+                <p>Em 2 minutos você descobre a sua nota de 0 a 100 e o que está faltando.</p>
+              </li>
+              <li>
+                <span className="gsm-passos-como__num">2</span>
+                <h3>Siga o app por 30 dias</h3>
+                <p>15 minutos por dia: perfil, pesquisa do que o cliente procura e conteúdo com IA.</p>
+              </li>
+              <li>
+                <span className="gsm-passos-como__num">3</span>
+                <h3>Seja encontrado</h3>
+                <p>Seu negócio passa a aparecer no Google, no Maps e nas respostas das IAs. E você sabe manter.</p>
+              </li>
+            </ol>
           </div>
         </section>
 
@@ -210,7 +334,7 @@ export default function Page() {
               <p className="gsm-lead">
                 Responda 10 perguntas de sim ou não sobre o seu negócio e receba uma nota de 0 a 100, com os três primeiros ajustes que fazem diferença.
               </p>
-              <p className="gsm-mudo">Grátis, sem cadastro. A nota aparece aqui mesmo.</p>
+              <p className="gsm-mudo gsm-pequeno">Grátis, sem cadastro. A nota aparece aqui mesmo.</p>
             </div>
             <Diagnostico />
           </div>
@@ -218,9 +342,11 @@ export default function Page() {
 
         <section id="trilha" className="gsm-secao gsm-secao--suave" aria-labelledby="gsm-trilha-titulo">
           <div className="gsm-wrap">
-            <h2 id="gsm-trilha-titulo">Os 30 dias, um passo por dia</h2>
-            <Barra />
-            <p className="gsm-lead gsm-lead--estreito">Cada dia traz o passo a passo, o material pronto e um botão para marcar como feito.</p>
+            <div className="gsm-cabeca">
+              <h2 id="gsm-trilha-titulo">Os 30 dias, um passo por dia</h2>
+              <Barra />
+              <p className="gsm-lead">Tudo o que você vai fazer dentro do app, na ordem.</p>
+            </div>
             <ol className="gsm-semanas">
               {SEMANAS.map((s, w) => (
                 <li key={s.titulo} className="gsm-semana">
@@ -249,71 +375,38 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="gsm-secao" aria-labelledby="gsm-dentro-titulo">
-          <div className="gsm-wrap gsm-dentro">
-            <div>
-              <h2 id="gsm-dentro-titulo">O que vem dentro</h2>
-              <Barra />
-              <ul className="gsm-materiais">
-                {MATERIAIS.map((m) => (
-                  <li key={m.titulo}>
-                    <span className="gsm-check">
-                      <Check />
-                    </span>
-                    <span>
-                      <b>{m.titulo}.</b> {m.texto}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="gsm-amostras" aria-label="Exemplos do que você encontra na área de membros">
-              <article className="gsm-tarefa">
-                <div className="gsm-tarefa__meta">
-                  <span className="gsm-etiqueta gsm-etiqueta--azul">Dia 08</span>
-                  <span className="gsm-etiqueta">Cerca de 15 minutos</span>
-                </div>
-                <h3>Descubra o que o Google sugere</h3>
-                <ul className="gsm-passos">
-                  <li className="is-feito">Abra o Google no celular, sem fazer login</li>
-                  <li className="is-feito">Digite “[seu serviço] em [sua cidade]”</li>
-                  <li>Anote as 5 sugestões que aparecerem</li>
-                </ul>
-              </article>
-              <div className="gsm-comando">
-                <p className="gsm-comando__topo">Comando para o ChatGPT, Claude ou Gemini</p>
-                <p className="gsm-comando__texto">
-                  Escreva a descrição do Perfil da Empresa de uma <mark>padaria</mark> em <mark>Ourinhos, SP</mark>. Use até 750 caracteres, cite{" "}
-                  <mark>pão de fermentação natural e bolos sob encomenda</mark> e termine convidando a pessoa a passar na loja.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section className="gsm-secao gsm-secao--suave" aria-labelledby="gsm-quem-titulo">
+        <section className="gsm-secao" aria-labelledby="gsm-dep-titulo">
           <div className="gsm-wrap">
-            <h2 id="gsm-quem-titulo">Feito para quem atende a sua cidade</h2>
-            <Barra />
-            <p className="gsm-lead gsm-lead--estreito">Comércio, clínica, oficina, salão, loja ou prestador de serviço: o caminho é o mesmo.</p>
-            <ul className="gsm-fotos">
-              <li>
-                <Image src="/img/gsm/dentista.webp" alt="Dentista mostrando no celular para a recepcionista o perfil da clínica" width={1600} height={1200} sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw" loading="lazy" />
-                <p>Clínicas e profissionais de saúde</p>
-              </li>
-              <li>
-                <Image src="/img/gsm/oficina.webp" alt="Mecânico na porta da oficina conferindo o celular" width={1200} height={1500} sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw" loading="lazy" />
-                <p>Oficinas e prestadores de serviço</p>
-              </li>
-              <li>
-                <Image src="/img/gsm/salao.webp" alt="Dona de salão de beleza trabalhando no notebook antes de abrir" width={1600} height={1200} sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 92vw" loading="lazy" />
-                <p>Salões, lojas e comércio local</p>
-              </li>
+            <div className="gsm-cabeca">
+              <h2 id="gsm-dep-titulo">O que dizem os clientes da OutBox</h2>
+              <Barra />
+              <p className="gsm-lead">Empresas e profissionais que já trabalham com a OutBox, a criadora do método.</p>
+            </div>
+            <ul className="gsm-depoimentos">
+              {TESTIMONIALS.map((d) => (
+                <li key={d.name}>
+                  <figure>
+                    <span className="gsm-depoimentos__estrelas" aria-label="5 estrelas">
+                      ★★★★★
+                    </span>
+                    <blockquote>
+                      <p>{d.quote}</p>
+                    </blockquote>
+                    <figcaption>
+                      <Image src={d.avatar} alt="" width={96} height={96} sizes="48px" loading="lazy" />
+                      <span>
+                        <b>{d.name}</b>
+                        <span>{d.role}</span>
+                      </span>
+                    </figcaption>
+                  </figure>
+                </li>
+              ))}
             </ul>
           </div>
         </section>
 
-        <section className="gsm-secao" aria-labelledby="gsm-autor-titulo">
+        <section className="gsm-secao gsm-secao--suave" aria-labelledby="gsm-autor-titulo">
           <div className="gsm-wrap gsm-autor">
             <Image src="/img/gsm/felipe-melo.webp" alt="Felipe Melo, fundador da OutBox Group, de terno azul" width={800} height={1000} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 92vw" loading="lazy" className="gsm-autor__foto" />
             <div>
@@ -321,7 +414,7 @@ export default function Page() {
               <Barra />
               <p className="gsm-lead">
                 Felipe Melo é fundador da OutBox Group, agência de tecnologia de Santa Cruz do Rio Pardo (SP). O Google Sem Mistério é o mesmo método que a
-                OutBox aplica nos clientes com o OutBox CMS, o sistema que escreve artigos com nota 100 em SEO e GEO e publica no Google, agora em formato
+                OutBox aplica nos clientes com o OutBox CMS, o sistema que escreve artigos com nota 100 em SEO e GEO e publica no Google, agora em um app
                 para você fazer sozinho.
               </p>
               <p className="gsm-autor__assinatura">
@@ -332,23 +425,41 @@ export default function Page() {
           </div>
         </section>
 
-        <section id="oferta" className="gsm-secao gsm-secao--azul" aria-labelledby="gsm-oferta-titulo">
-          <div className="gsm-wrap gsm-oferta">
-            <div className="gsm-oferta__info">
-              <h2 id="gsm-oferta-titulo">Entre na lista da pré-venda</h2>
-              <Barra />
-              <p className="gsm-preco">
-                {preco} <span>pagamento único</span>
-              </p>
-              <ul className="gsm-materiais gsm-materiais--compacto">
-                <li><span className="gsm-check"><Check /></span><span>Acesso por 1 ano à área de membros, com as atualizações</span></li>
-                <li><span className="gsm-check"><Check /></span><span>PIX ou cartão parcelado</span></li>
-                <li><span className="gsm-check"><Check /></span><span>7 dias para desistir e receber o dinheiro de volta</span></li>
-                <li><span className="gsm-check"><Check /></span><span>Quem está na lista recebe o link antes de todo mundo</span></li>
-              </ul>
-            </div>
-            <div className="gsm-oferta__form">
-              <ListaEspera />
+        <section id="oferta" className="gsm-oferta-secao" aria-labelledby="gsm-oferta-titulo">
+          <div className="gsm-wrap">
+            <div className="gsm-oferta">
+              <div className="gsm-oferta__esq">
+                <p className="gsm-chip gsm-chip--branco">Pré-venda</p>
+                <h2 id="gsm-oferta-titulo">Tudo o que você leva</h2>
+                <ul className="gsm-pilha">
+                  {OFERTA.map((o) => (
+                    <li key={o.titulo}>
+                      <span className="gsm-check">
+                        <Check />
+                      </span>
+                      <span>
+                        <b>{o.titulo}</b>
+                        <span>{o.texto}</span>
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="gsm-oferta__dir">
+                <div className="gsm-preco-box">
+                  <SeloGarantia />
+                  <p className="gsm-preco-box__de">Menos do que um mês de qualquer agência</p>
+                  <p className="gsm-preco-box__valor">{preco}</p>
+                  <p className="gsm-preco-box__cond">Pagamento único · PIX ou até 12x no cartão</p>
+                  <p className="gsm-preco-box__garantia">
+                    <b>Garantia de 7 dias.</b> Não gostou, devolvemos 100% do valor, sem perguntas.
+                  </p>
+                </div>
+                <div className="gsm-oferta__form">
+                  <p className="gsm-oferta__form-titulo">Entre na lista e garanta a pré-venda</p>
+                  <ListaEspera />
+                </div>
+              </div>
             </div>
           </div>
         </section>
@@ -372,8 +483,8 @@ export default function Page() {
       <footer className="gsm-rodape">
         <div className="gsm-wrap gsm-rodape__in">
           <p>
-            <b>Google Sem Mistério</b> é um produto independente da {SITE.name} ({SITE.razaoSocial}, CNPJ {SITE.cnpj}), sem vínculo com o Google. Google é
-            marca registrada da Google LLC.
+            <b>Google Sem Mistério</b> é um produto independente da {SITE.name} (CNPJ {SITE.cnpj}), sem vínculo com o Google. Google é marca registrada da
+            Google LLC.
           </p>
           <nav aria-label="Links do rodapé" className="gsm-rodape__links">
             <a href="/">Site da OutBox</a>
