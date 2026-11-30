@@ -29,3 +29,6 @@ export const DOCS_LEGAIS = {
 } as const;
 
 export type DocLegal = keyof typeof DOCS_LEGAIS;
+
+/** Data dos documentos do OutBox CMS (privacidade, termos e exclusão de dados). */
+export const CMS_ATUALIZADO_EM = "30 de novembro de 2026";

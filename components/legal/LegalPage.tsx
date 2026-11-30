@@ -13,10 +13,13 @@ export const ATUALIZADO_EM = "1º de setembro de 2026";
 export default function LegalPage({
   titulo,
   resumo,
+  atualizadoEm = ATUALIZADO_EM,
   children,
 }: {
   titulo: string;
   resumo: string;
+  /** Data própria do documento (os documentos do OutBox CMS têm data diferente dos do site). */
+  atualizadoEm?: string;
   children: React.ReactNode;
 }) {
   const { t, href } = getT();
@@ -52,7 +55,7 @@ export default function LegalPage({
                 {t(resumo)}
               </p>
               <p className="mt-6 border-t border-white/8 pt-5 text-[13.5px] text-[var(--color-fg-subtle)]">
-                {t("Última atualização:")} {t(ATUALIZADO_EM)}
+                {t("Última atualização:")} {t(atualizadoEm)}
               </p>
             </header>
 

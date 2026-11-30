@@ -16,6 +16,11 @@ export default function Privacidade() {
         os dados que chegam até nós por ele. Se você contratar um projeto, a
         relação passa a ser regida também pelo contrato assinado entre as partes.
       </p>
+      <p>
+        Quem usa o OutBox CMS, o nosso sistema de conteúdo e publicação, encontra as
+        regras sobre as contas conectadas na{" "}
+        <Link href="/privacidade-cms">Política de Privacidade do OutBox CMS</Link>.
+      </p>
 
       <h2>2. Quais dados coletamos</h2>
       <p>Coletamos apenas o que você digita nos formulários do site:</p>
