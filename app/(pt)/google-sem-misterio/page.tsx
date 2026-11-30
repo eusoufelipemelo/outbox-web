@@ -3,10 +3,12 @@ import Image, { getImageProps } from "next/image";
 import localFont from "next/font/local";
 import BuscaViva from "@/components/gsm/BuscaViva";
 import Diagnostico from "@/components/gsm/Diagnostico";
-import ListaEspera from "@/components/gsm/ListaEspera";
-import { CLIENTES, FAQ, GSM, LUGARES, NUMEROS, OFERTA, SEMANAS } from "@/components/gsm/conteudo";
+import Depoimentos3D from "@/components/gsm/Depoimentos3D";
+import { Logo } from "@/components/gsm/Logo";
+import WhatsFlutuante from "@/components/gsm/WhatsFlutuante";
+import { CLIENTES, FAQ, GSM, LINK_COMPRA, LUGARES, NUMEROS, OFERTA, SEMANAS } from "@/components/gsm/conteudo";
 import { AntesDepois, Celular, SeloGarantia, TelaBuscador, TelaHoje, TelaNota, TelaTarefa } from "@/components/gsm/Telas";
-import { SITE, TESTIMONIALS } from "@/lib/site";
+import { SITE } from "@/lib/site";
 import "@/components/gsm/gsm.css";
 
 /** Google Sans (OFL, Google Fonts), servida pelo próprio site. */
@@ -20,9 +22,9 @@ const googleSans = localFont({
 });
 
 const URL_PAGINA = `${SITE.url}${GSM.rota}`;
-const TITULO = "Google Sem Mistério: SEO e GEO em 30 dias para o seu negócio";
+const TITULO = "Google Sem Mistério: SEO e GEO em até 30 dias para o seu negócio";
 const DESCRICAO =
-  "Método de 30 dias para qualquer negócio aparecer no Google, no Google Maps e nas respostas das IAs. 15 minutos por dia, sem termos difíceis. Faça o diagnóstico grátis.";
+  "Método com app para qualquer negócio aparecer no Google, no Google Maps e nas respostas das IAs. em até 30 dias, com 15 minutos por dia e sem termos difíceis. Faça o diagnóstico grátis.";
 
 export const metadata: Metadata = {
   title: { absolute: TITULO },
@@ -35,7 +37,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: TITULO,
     description: DESCRICAO,
-    images: [{ url: GSM.og, width: 1200, height: 630, alt: "Google Sem Mistério: SEO e GEO em 30 dias" }],
+    images: [{ url: GSM.og, width: 1200, height: 630, alt: "Google Sem Mistério: SEO e GEO em até 30 dias" }],
   },
   twitter: { card: "summary_large_image", title: TITULO, description: DESCRICAO, images: [GSM.og] },
   robots: { index: true, follow: true },
@@ -47,7 +49,7 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const { props: fotoCapa } = getImageProps({ src: "/img/gsm/padaria.webp", alt: "", width: 1200, height: 1500, sizes: "340px", quality: 75 });
+const { props: fotoCapa } = getImageProps({ src: "/img/gsm/padaria-horizontal.webp", alt: "", width: 1600, height: 1067, sizes: "(min-width: 1280px) 720px, 56vw", quality: 75 });
 
 const preco = GSM.preco.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
@@ -71,7 +73,7 @@ function JsonLd() {
         "@type": "Offer",
         price: GSM.preco,
         priceCurrency: "BRL",
-        availability: "https://schema.org/PreOrder",
+        availability: "https://schema.org/InStock",
         url: `${URL_PAGINA}#oferta`,
         category: "Pagamento único",
       },
@@ -131,11 +133,10 @@ export default function Page() {
       <header className="gsm-topo">
         <div className="gsm-wrap gsm-topo__in">
           <a href={GSM.rota} className="gsm-marca" aria-label="Google Sem Mistério, início">
-            <span className="gsm-marca__nome">Google Sem Mistério</span>
-            <span className="gsm-marca__por">um método OutBox</span>
+            <Logo />
           </a>
           <a href="#oferta" className="gsm-btn gsm-btn--primary gsm-topo__cta">
-            Quero o app
+            Quero o método
           </a>
         </div>
       </header>
@@ -144,7 +145,7 @@ export default function Page() {
         <section className="gsm-hero" aria-labelledby="gsm-titulo">
           <div className="gsm-wrap gsm-hero__grade">
             <div className="gsm-hero__texto">
-              <p className="gsm-chip">SEO + GEO em 30 dias, com app</p>
+              <p className="gsm-chip">SEO + GEO em até 30 dias, com app</p>
               <h1 id="gsm-titulo">Seu negócio no Google, sem mistério.</h1>
               <p className="gsm-lead">
                 O app que mostra, dia a dia, o que fazer para o seu negócio aparecer no Google, no Maps e nas respostas das IAs. 15 minutos por dia,
@@ -173,12 +174,12 @@ export default function Page() {
             <div className="gsm-hero__visual">
               {/* No computador, a foto; no celular, só o app (a foto nem é baixada). */}
               <picture className="gsm-hero__foto">
-                <source media="(min-width: 1024px)" srcSet={fotoCapa.srcSet} sizes="340px" />
+                <source media="(min-width: 1024px)" srcSet={fotoCapa.srcSet} sizes={fotoCapa.sizes} />
                 <img
                   src="data:image/gif;base64,R0lGODlhAQABAAAAACw="
                   alt="Dona de padaria sorrindo no balcão enquanto acompanha no celular o progresso do seu negócio"
-                  width={1200}
-                  height={1500}
+                  width={1600}
+                  height={1067}
                   fetchPriority="high"
                   decoding="async"
                 />
@@ -192,22 +193,35 @@ export default function Page() {
 
         <section className="gsm-clientes" aria-labelledby="gsm-clientes-titulo">
           <div className="gsm-wrap">
-            <h2 id="gsm-clientes-titulo" className="gsm-clientes__titulo">
-              O mesmo método que a OutBox aplica com o OutBox CMS em empresas como estas
-            </h2>
+            <div className="gsm-clientes__topo">
+              <div>
+                <p className="gsm-chip gsm-chip--verde">Método testado na prática</p>
+                <h2 id="gsm-clientes-titulo">19 empresas já aparecem no Google com o método da OutBox</h2>
+                <Barra />
+                <p className="gsm-lead">
+                  O Google Sem Mistério é o mesmo método que a OutBox aplica todos os dias com o OutBox CMS. Agora ele cabe no seu celular.
+                </p>
+              </div>
+              <ul className="gsm-numeros">
+                {NUMEROS.map((n) => (
+                  <li key={n.rotulo}>
+                    <b>{n.valor}</b>
+                    <span>{n.rotulo}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
             <ul className="gsm-clientes__lista">
-              {CLIENTES.map((c) => (
+              {CLIENTES.map((c, k) => (
                 <li key={c.nome}>
-                  <b>{c.nome}</b>
-                  <span>{c.segmento}</span>
-                </li>
-              ))}
-            </ul>
-            <ul className="gsm-numeros">
-              {NUMEROS.map((n) => (
-                <li key={n.rotulo}>
-                  <b>{n.valor}</b>
-                  <span>{n.rotulo}</span>
+                  <span className={`gsm-clientes__sigla gsm-clientes__sigla--${k % 4}`} aria-hidden="true">
+                    {c.nome.replace(/^(Dra?\. )/, "").split(/[\s&]+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase()}
+                  </span>
+                  <span className="gsm-clientes__info">
+                    <b>{c.nome}</b>
+                    <span>{c.segmento}</span>
+                    <span className="gsm-clientes__cidade">{c.cidade}</span>
+                  </span>
                 </li>
               ))}
             </ul>
@@ -294,12 +308,12 @@ export default function Page() {
         <section className="gsm-secao" aria-labelledby="gsm-ad-titulo">
           <div className="gsm-wrap">
             <div className="gsm-cabeca">
-              <h2 id="gsm-ad-titulo">O que muda no seu perfil em 30 dias</h2>
+              <h2 id="gsm-ad-titulo">O que muda no seu perfil em até 30 dias</h2>
               <Barra />
               <p className="gsm-lead">É assim que o cliente vê o seu negócio quando procura no mapa. Fotos, avaliações, horário e novidades fazem ele escolher você.</p>
             </div>
             <AntesDepois />
-            <p className="gsm-legenda gsm-legenda--centro">Exemplo ilustrativo de um perfil antes e depois de seguir os 30 dias.</p>
+            <p className="gsm-legenda gsm-legenda--centro">Exemplo ilustrativo de um perfil antes e depois de seguir o método.</p>
           </div>
         </section>
 
@@ -317,7 +331,7 @@ export default function Page() {
               </li>
               <li>
                 <span className="gsm-passos-como__num">2</span>
-                <h3>Siga o app por 30 dias</h3>
+                <h3>Siga o app por até 30 dias</h3>
                 <p>15 minutos por dia: perfil, pesquisa do que o cliente procura e conteúdo com IA.</p>
               </li>
               <li>
@@ -346,9 +360,9 @@ export default function Page() {
         <section id="trilha" className="gsm-secao gsm-secao--suave" aria-labelledby="gsm-trilha-titulo">
           <div className="gsm-wrap">
             <div className="gsm-cabeca">
-              <h2 id="gsm-trilha-titulo">Os 30 dias, um passo por dia</h2>
+              <h2 id="gsm-trilha-titulo">Até 30 dias, um passo por dia</h2>
               <Barra />
-              <p className="gsm-lead">Tudo o que você vai fazer dentro do app, na ordem.</p>
+              <p className="gsm-lead">Tudo o que você vai fazer dentro do app, na ordem. Quem se dedica mais termina antes: o ritmo é seu.</p>
             </div>
             <ol className="gsm-semanas">
               {SEMANAS.map((s, w) => (
@@ -378,36 +392,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="gsm-secao" aria-labelledby="gsm-dep-titulo">
-          <div className="gsm-wrap">
-            <div className="gsm-cabeca">
-              <h2 id="gsm-dep-titulo">O que dizem os clientes da OutBox</h2>
-              <Barra />
-              <p className="gsm-lead">Empresas e profissionais que já trabalham com a OutBox, a criadora do método.</p>
-            </div>
-            <ul className="gsm-depoimentos">
-              {TESTIMONIALS.map((d) => (
-                <li key={d.name}>
-                  <figure>
-                    <span className="gsm-depoimentos__estrelas" aria-label="5 estrelas">
-                      ★★★★★
-                    </span>
-                    <blockquote>
-                      <p>{d.quote}</p>
-                    </blockquote>
-                    <figcaption>
-                      <Image src={d.avatar} alt="" width={96} height={96} sizes="48px" loading="lazy" />
-                      <span>
-                        <b>{d.name}</b>
-                        <span>{d.role}</span>
-                      </span>
-                    </figcaption>
-                  </figure>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <Depoimentos3D />
 
         <section className="gsm-secao gsm-secao--suave" aria-labelledby="gsm-autor-titulo">
           <div className="gsm-wrap gsm-autor">
@@ -432,7 +417,7 @@ export default function Page() {
           <div className="gsm-wrap">
             <div className="gsm-oferta">
               <div className="gsm-oferta__esq">
-                <p className="gsm-chip gsm-chip--branco">Pré-venda</p>
+                <p className="gsm-chip gsm-chip--branco">Acesso imediato depois do pagamento</p>
                 <h2 id="gsm-oferta-titulo">Tudo o que você leva</h2>
                 <ul className="gsm-pilha">
                   {OFERTA.map((o) => (
@@ -458,9 +443,11 @@ export default function Page() {
                     <b>Garantia de 7 dias.</b> Não gostou, devolvemos 100% do valor, sem perguntas.
                   </p>
                 </div>
-                <div className="gsm-oferta__form">
-                  <p className="gsm-oferta__form-titulo">Entre na lista e garanta a pré-venda</p>
-                  <ListaEspera />
+                <div className="gsm-oferta__compra">
+                  <a href={LINK_COMPRA} className="gsm-btn gsm-btn--compra" target={GSM.checkout ? undefined : "_blank"} rel="noopener">
+                    Comprar agora por {preco}
+                  </a>
+                  <p className="gsm-oferta__seguro">Pagamento seguro pelo InfinitePay. O acesso ao app chega no seu e-mail.</p>
                 </div>
               </div>
             </div>
@@ -485,6 +472,7 @@ export default function Page() {
 
       <footer className="gsm-rodape">
         <div className="gsm-wrap gsm-rodape__in">
+          <Logo className="gsm-logo--rodape" />
           <p>
             <b>Google Sem Mistério</b> é um produto independente da {SITE.name} (CNPJ {SITE.cnpj}), sem vínculo com o Google. Google é marca registrada da
             Google LLC.
@@ -496,6 +484,7 @@ export default function Page() {
           </nav>
         </div>
       </footer>
+      <WhatsFlutuante />
     </div>
   );
 }

@@ -2,11 +2,18 @@
 
 export const GSM = {
   nome: "Google Sem Mistério",
-  subtitulo: "SEO + GEO em 30 dias",
+  subtitulo: "SEO + GEO em até 30 dias",
   rota: "/google-sem-misterio",
   preco: 197,
-  og: "/google-sem-misterio-og.jpg",
+  og: "/google-sem-misterio-og.jpg?v=3",
+  /** Link de pagamento do InfinitePay. Vazio: o botão de compra leva ao WhatsApp. */
+  checkout: "",
+  whatsapp: "5547996597775",
+  mensagemWhatsapp: "Olá, Felipe! Vim pela página do Google Sem Mistério e quero comprar o método.",
 } as const;
+
+/** Para onde vão os botões de compra: o checkout, quando existir, ou o WhatsApp. */
+export const LINK_COMPRA = GSM.checkout || `https://wa.me/${GSM.whatsapp}?text=${encodeURIComponent(GSM.mensagemWhatsapp)}`;
 
 /** Buscas que a barra do topo mostra, com o trecho que o Google completa. */
 export const BUSCAS: { digitado: string; sugestoes: string[] }[] = [
@@ -128,7 +135,7 @@ export const FAQ: { pergunta: string; resposta: string }[] = [
   },
   {
     pergunta: "Quanto tempo por dia eu preciso?",
-    resposta: "Entre 15 e 30 minutos por dia, durante 30 dias. Depois, uma rotina de 30 minutos por semana mantém tudo funcionando.",
+    resposta: "Entre 15 e 30 minutos por dia. O método foi pensado para até 30 dias, mas quem se dedica mais termina antes: o ritmo é seu. Depois, uma rotina de 30 minutos por semana mantém tudo funcionando.",
   },
   {
     pergunta: "Funciona para o meu tipo de negócio?",
@@ -143,7 +150,7 @@ export const FAQ: { pergunta: string; resposta: string }[] = [
   {
     pergunta: "Quanto custa e como funciona o acesso?",
     resposta:
-      "R$ 197, pagamento único, em PIX ou cartão parcelado. O acesso à área de membros vale por 1 ano, com as atualizações do método incluídas. A pré-venda abre em breve para quem estiver na lista.",
+      "R$ 197, pagamento único, em PIX ou no cartão em até 12 vezes. Depois do pagamento você recebe o acesso ao app, que vale por 1 ano, com as atualizações do método incluídas.",
   },
   {
     pergunta: "E se eu não gostar?",

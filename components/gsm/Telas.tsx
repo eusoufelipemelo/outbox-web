@@ -174,7 +174,7 @@ export function AntesDepois() {
         </div>
       </figure>
       <figure className="gsm-ad__card gsm-ad__card--depois">
-        <figcaption className="gsm-ad__rotulo gsm-ad__rotulo--depois">Depois de 30 dias</figcaption>
+        <figcaption className="gsm-ad__rotulo gsm-ad__rotulo--depois">Depois do método</figcaption>
         <div className="gsm-perfil">
           <div className="gsm-perfil__fotos" aria-hidden="true">
             <i className="gsm-perfil__foto gsm-perfil__foto--1" />

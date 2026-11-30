@@ -110,7 +110,7 @@ export default function Diagnostico() {
             </>
           ) : null}
           <a className="gsm-btn gsm-btn--primary" href="#oferta">
-            Entrar na lista da pré-venda
+            Quero o método
           </a>
         </div>
       ) : null}
