@@ -166,7 +166,7 @@ body:has(.gsm-lp)::after { display: none; }
 .gsm-materiais li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; align-items: start; }
 .gsm-materiais b { font-weight: 500; }
 .gsm-materiais--compacto { margin-top: 20px; gap: 10px; }
-.gsm-check { display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--pill); background: var(--green-soft); color: var(--green); margin-top: 1px; }
+.gsm-check { display: grid; place-items: center; width: 26px; height: 26px; border-radius: var(--pill); background: var(--green-soft); color: #0d652d; margin-top: 1px; }
 .gsm-check svg { width: 16px; height: 16px; }
 .gsm-amostras { display: grid; gap: 16px; }
 .gsm-tarefa, .gsm-comando { border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); }
@@ -265,7 +265,7 @@ body:has(.gsm-lp)::after { display: none; }
 .gsm-confianca { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14.5px; color: var(--ink-muted); }
 .gsm-confianca li { display: inline-flex; align-items: center; gap: 8px; }
 .gsm-confianca__icone { display: grid; place-items: center; min-width: 28px; height: 28px; padding: 0 6px; border-radius: var(--pill); background: var(--surface-soft); color: var(--ink); font-size: 12.5px; font-weight: 500; font-variant-numeric: tabular-nums; }
-.gsm-confianca__icone--verde { background: var(--green-soft); color: var(--green); }
+.gsm-confianca__icone--verde { background: var(--green-soft); color: #0d652d; }
 .gsm-confianca__icone--azul { background: var(--surface-tint); color: var(--blue-ink); }
 
 /* Capa: foto + celular */
@@ -289,7 +289,7 @@ body:has(.gsm-lp)::after { display: none; }
 .gsm-app__barra i { display: block; height: 100%; background: var(--blue); border-radius: var(--pill); }
 .gsm-app__pinos { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
 .gsm-app__pinos span { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--pill); background: var(--surface-soft); font-size: 9.5px; color: var(--ink-muted); }
-.gsm-app__pinos .is-feito { background: var(--green-soft); color: var(--green); }
+.gsm-app__pinos .is-feito { background: var(--green-soft); color: #0d652d; }
 .gsm-app__pinos .is-hoje { background: var(--blue); color: #fff; }
 .gsm-app__cartao { display: grid; gap: 4px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 14px; }
 .gsm-app__cartao--azul { background: var(--surface-tint); border-color: transparent; }
@@ -362,7 +362,7 @@ body:has(.gsm-lp)::after { display: none; }
 .gsm-ad__card { margin: 0; padding: 20px; border-radius: var(--radius-lg); background: var(--surface-soft); }
 .gsm-ad__card--depois { background: var(--green-soft); }
 .gsm-ad__rotulo { display: inline-flex; height: 30px; align-items: center; padding: 0 14px; border-radius: var(--pill); background: var(--surface); font-size: 14px; font-weight: 500; color: var(--ink-muted); }
-.gsm-ad__rotulo--depois { color: var(--green); }
+.gsm-ad__rotulo--depois { color: #0d652d; }
 .gsm-perfil { margin-top: 14px; display: grid; gap: 6px; padding: 16px; border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-search); font-size: 14px; }
 .gsm-perfil__fotos { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 4px; height: 96px; border-radius: 12px; overflow: hidden; margin-bottom: 6px; }
 .gsm-perfil__fotos--vazio { display: grid; place-items: center; grid-template-columns: 1fr; background: var(--surface-soft); color: var(--ink-muted); font-size: 13px; }
@@ -418,8 +418,8 @@ body:has(.gsm-lp)::after { display: none; }
 .gsm-preco-box__de { font-size: 14px; color: var(--ink-muted); }
 .gsm-preco-box__valor { margin-top: 4px; font-size: 64px; font-weight: 500; line-height: 1; letter-spacing: -0.03em; color: var(--ink); }
 .gsm-preco-box__cond { margin-top: 10px; font-size: 14.5px; color: var(--ink-muted); }
-.gsm-preco-box__garantia { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--green-soft); font-size: 14px; line-height: 1.5; text-align: left; }
-.gsm-preco-box__garantia b { color: var(--green); font-weight: 500; }
+.gsm-preco-box__garantia { margin-top: 16px; padding: 12px 14px; border-radius: 12px; background: var(--green-soft); color: var(--ink); font-size: 14px; line-height: 1.5; text-align: left; }
+.gsm-preco-box__garantia b { color: #0d652d; font-weight: 500; }
 .gsm-oferta__form { padding: 24px; border-radius: var(--radius-lg); background: #fff; color: var(--ink); }
 .gsm-oferta__form-titulo { font-size: 18px; font-weight: 500; margin-bottom: 14px; }
 
