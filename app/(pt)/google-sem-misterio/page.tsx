@@ -60,7 +60,7 @@ function JsonLd() {
       inLanguage: "pt-BR",
       image: `${SITE.url}${GSM.og}`,
       provider: { "@type": "Organization", "@id": `${SITE.url}/#empresa`, name: SITE.name, url: SITE.url },
-      creator: { "@type": "Person", name: "Felipe Melo", url: `${SITE.url}/felipemelo` },
+      creator: { "@type": "Person", name: "Felipe Melo", url: `${SITE.url}/felipemelo`, image: `${SITE.url}/img/gsm/felipe-melo.webp`, jobTitle: "Fundador da OutBox Group" },
       educationalLevel: "Iniciante",
       teaches: ["SEO local", "GEO (otimização para IAs)", "Perfil da Empresa no Google", "Pesquisa de demanda", "Conteúdo com IA"],
       timeRequired: "P30D",
@@ -315,7 +315,7 @@ export default function Page() {
 
         <section className="gsm-secao" aria-labelledby="gsm-autor-titulo">
           <div className="gsm-wrap gsm-autor">
-            <Image src="/img/apn/felipe-perfil.webp" alt="Felipe Melo, fundador da OutBox Group" width={320} height={320} sizes="160px" loading="lazy" className="gsm-autor__foto" />
+            <Image src="/img/gsm/felipe-melo.webp" alt="Felipe Melo, fundador da OutBox Group, de terno azul" width={800} height={1000} sizes="(min-width: 1024px) 380px, (min-width: 640px) 50vw, 92vw" loading="lazy" className="gsm-autor__foto" />
             <div>
               <h2 id="gsm-autor-titulo">Quem criou o método</h2>
               <Barra />
@@ -323,6 +323,10 @@ export default function Page() {
                 Felipe Melo é fundador da OutBox Group, agência de tecnologia de Santa Cruz do Rio Pardo (SP). O Google Sem Mistério é o mesmo método que a
                 OutBox aplica nos clientes com o OutBox CMS, o sistema que escreve artigos com nota 100 em SEO e GEO e publica no Google, agora em formato
                 para você fazer sozinho.
+              </p>
+              <p className="gsm-autor__assinatura">
+                <b>Felipe Melo</b>
+                <span>Fundador da OutBox Group e criador do OutBox CMS</span>
               </p>
             </div>
           </div>

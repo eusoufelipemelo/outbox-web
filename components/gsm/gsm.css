@@ -200,8 +200,11 @@ body:has(.gsm-lp)::after { display: none; }
 .gsm-fotos p { margin-top: 12px; font-weight: 500; }
 
 /* Autor */
-.gsm-autor { display: grid; grid-template-columns: 160px minmax(0, 1fr); gap: 40px; align-items: center; }
-.gsm-autor__foto { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; }
+.gsm-autor { display: grid; grid-template-columns: minmax(0, 380px) minmax(0, 1fr); gap: 56px; align-items: center; }
+.gsm-autor__foto { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--radius-lg); }
+.gsm-autor__assinatura { margin-top: 24px; display: grid; gap: 2px; }
+.gsm-autor__assinatura b { font-size: 18px; font-weight: 500; }
+.gsm-autor__assinatura span { font-size: 14px; color: var(--ink-muted); }
 
 /* Oferta */
 .gsm-oferta { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 56px; align-items: start; }
@@ -255,7 +258,8 @@ body:has(.gsm-lp)::after { display: none; }
   .gsm-busca__lista li { font-size: 15px; padding: 8px 18px; }
   .gsm-diag__item fieldset { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .gsm-nota { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-  .gsm-autor { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .gsm-autor { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .gsm-autor__foto { max-width: 340px; }
   .gsm-topo__cta { display: none; }
   .gsm-oferta__form { padding: 22px; }
 }
