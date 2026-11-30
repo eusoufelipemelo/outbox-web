@@ -163,35 +163,12 @@ export const FAQ: { pergunta: string; resposta: string }[] = [
   },
 ];
 
-/** Clientes que já usam o OutBox CMS (cadastro do CMS em 30/11/2026, sem a própria OutBox). */
-export const CLIENTES: { nome: string; segmento: string; cidade: string }[] = [
-  { nome: "Casa 46", segmento: "Móveis planejados", cidade: "São Paulo, SP" },
-  { nome: "Dr. Moveleiro", segmento: "Indústria de móveis", cidade: "Tremembé, SP" },
-  { nome: "Ton&Cor Acabamentos", segmento: "Tintas de alto padrão", cidade: "Bento Gonçalves, RS" },
-  { nome: "Noble Design", segmento: "Revestimentos", cidade: "Bento Gonçalves, RS" },
-  { nome: "Dra. Michelle Sanches", segmento: "Cardiopediatria", cidade: "Brasília, DF" },
-  { nome: "Pneumomed", segmento: "Pneumologia", cidade: "Brasília, DF" },
-  { nome: "Werte", segmento: "Construtora", cidade: "Balneário Camboriú, SC" },
-  { nome: "Je Aromas", segmento: "Fragrâncias", cidade: "Balneário Camboriú, SC" },
-  { nome: "Mobid Marcenaria", segmento: "Móveis planejados", cidade: "Joinville, SC" },
-  { nome: "Zara Planejados", segmento: "Móveis planejados", cidade: "Goiânia, GO" },
-  { nome: "Magare", segmento: "Planejados e arquitetura", cidade: "Valparaíso de Goiás, GO" },
-  { nome: "Karla Justo", segmento: "Mentoria", cidade: "Valparaíso de Goiás, GO" },
-  { nome: "Boa Vista Brasília", segmento: "Móveis planejados", cidade: "Brasília, DF" },
-  { nome: "Modini Planejados", segmento: "Móveis planejados", cidade: "Louveira, SP" },
-  { nome: "Ápice Montagem", segmento: "Montagem de móveis", cidade: "São Paulo, SP" },
-  { nome: "Jônas Pastore", segmento: "Educação", cidade: "São Paulo, SP" },
-  { nome: "New Bike Center", segmento: "Loja de bicicletas", cidade: "Santa Cruz do Rio Pardo, SP" },
-  { nome: "Santa Rã", segmento: "Nutrição animal", cidade: "Santa Cruz do Rio Pardo, SP" },
-  { nome: "InCasa Projetos", segmento: "Mobiliário à medida", cidade: "Lisboa, Portugal" },
-];
-
-/** Números reais do OutBox CMS (30/11/2026). */
-export const NUMEROS = [
-  { valor: "19", rotulo: "empresas usando o método" },
-  { valor: "45", rotulo: "artigos publicados com nota 100" },
-  { valor: "89", rotulo: "posts publicados no Instagram" },
-  { valor: "2", rotulo: "países: Brasil e Portugal" },
+/** Empresas atendidas pela OutBox, por país (números do Felipe, 30/11/2026). */
+export const PAISES = [
+  { mapa: "brasil", valor: "+320", rotulo: "empresas atendidas no Brasil", cor: "azul", passo: 9 },
+  { mapa: "eua", valor: "1", rotulo: "empresa nos EUA", cor: "vermelho", passo: 11 },
+  { mapa: "portugal", valor: "1", rotulo: "empresa em Portugal", cor: "amarelo", passo: 13 },
+  { mapa: "espanha", valor: "2", rotulo: "empresas na Espanha", cor: "verde", passo: 11 },
 ] as const;
 
 /** O que a pessoa leva: a oferta. */

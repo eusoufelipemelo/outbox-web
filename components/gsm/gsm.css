@@ -545,3 +545,65 @@ body:has(.gsm-lp)::after { display: none; }
 .gsm-lp .gsm-whats svg { width: 30px; height: 30px; }
 @media (max-width: 900px) { .gsm-rodape__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); } .gsm-rodape__marca { grid-column: 1 / -1; } }
 @media (max-width: 520px) { .gsm-rodape__grade { grid-template-columns: minmax(0, 1fr); } .gsm-lp .gsm-whats { width: 52px; height: 52px; } }
+
+/* ===== v5: mapas dos países ===== */
+.gsm-mapa { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.gsm-mapa__pais { display: grid; justify-items: start; align-content: start; gap: 12px; padding: 16px; border-radius: var(--radius-md); background: var(--surface); min-width: 0; }
+.gsm-mapa__pais--grande { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 20px; padding: 20px 24px; }
+.gsm-mapa__svg { display: block; width: 100%; height: auto; }
+.gsm-mapa__pais--grande .gsm-mapa__svg { max-width: 240px; justify-self: center; }
+.gsm-mapa__caixa { display: flex; align-items: center; justify-content: flex-start; width: 100%; height: 72px; }
+.gsm-mapa__caixa .gsm-mapa__svg { width: auto; height: 100%; max-width: 100%; }
+.gsm-mapa__texto { display: grid; gap: 2px; line-height: 1.3; }
+.gsm-mapa__texto b { font-size: 32px; font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.gsm-mapa__pais--grande .gsm-mapa__texto b { font-size: clamp(48px, 7vw, 64px); }
+.gsm-mapa__texto span { font-size: 14px; color: var(--ink-muted); }
+.gsm-mapa__pais--grande .gsm-mapa__texto span { font-size: 16px; color: var(--ink); }
+.gsm-mapa--azul { color: var(--blue); }
+.gsm-mapa--vermelho { color: var(--red); }
+.gsm-mapa--amarelo { color: var(--yellow); }
+.gsm-mapa--verde { color: var(--green); }
+.gsm-mapa--azul b { color: var(--blue-ink); }
+.gsm-mapa--vermelho b { color: #b3261e; }
+.gsm-mapa--amarelo b { color: #8a4b00; }
+.gsm-mapa--verde b { color: #0d652d; }
+.gsm-confianca__icone--azul { min-width: 40px; }
+
+/* ===== v5: celular (regras finais, valem sobre as anteriores) ===== */
+@media (max-width: 1023px) {
+  .gsm-hero__grade, .gsm-lugares-grade, .gsm-oferta, .gsm-diag-grade, .gsm-dentro, .gsm-clientes__topo { grid-template-columns: minmax(0, 1fr); gap: 36px; }
+  .gsm-hero__visual { padding: 0; display: flex; justify-content: center; }
+  .gsm-hero__cel { position: static; transform: none; }
+}
+@media (max-width: 720px) {
+  .gsm-hero { padding-block: 24px 48px; }
+  .gsm-hero h1 { font-size: clamp(34px, 10vw, 44px); line-height: 1.08; }
+  .gsm-hero__acoes { display: grid; gap: 10px; }
+  .gsm-hero__acoes .gsm-btn { width: 100%; }
+  .gsm-confianca { gap: 10px 16px; font-size: 14px; }
+  .gsm-mapa { gap: 10px; }
+  .gsm-mapa__pais { padding: 12px; gap: 10px; }
+  .gsm-mapa__pais--grande { padding: 16px; gap: 14px; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .gsm-mapa__caixa { height: 56px; }
+  .gsm-mapa__texto b { font-size: 26px; }
+  .gsm-mapa__pais--grande .gsm-mapa__texto b { font-size: 44px; }
+  .gsm-mapa__texto span { font-size: 12.5px; }
+  .gsm-mapa__pais--grande .gsm-mapa__texto span { font-size: 15px; }
+  .gsm-sr { clip-path: inset(50%); }
+}
+.gsm-cel__tela { text-align: left; }
+.gsm-arraste { display: none; }
+@media (max-width: 720px) {
+  /* Telas do app e semanas viram carrossel de arrastar, em vez de uma pilha enorme. */
+  .gsm-lp .gsm-carrossel { display: flex; gap: 14px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; margin: 20px -16px 0; padding: 4px 16px 12px; scroll-padding-inline: 16px; scrollbar-width: none; }
+  .gsm-lp .gsm-carrossel::-webkit-scrollbar { display: none; }
+  .gsm-lp .gsm-carrossel > li { position: relative; flex: 0 0 82%; scroll-snap-align: start; }
+  .gsm-lp .gsm-telas > li { flex-basis: 72%; }
+  .gsm-arraste { display: flex; align-items: center; gap: 8px; margin-top: 24px; font-size: 13.5px; color: var(--ink-muted); }
+  .gsm-arraste::after { content: ""; width: 28px; height: 2px; border-radius: 2px; background: var(--blue); }
+  .gsm-lp .gsm-autor__foto { max-width: 240px; }
+  .gsm-rodape { padding-block: 40px 96px; }
+  .gsm-rodape__grade { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+  .gsm-rodape__marca, .gsm-rodape__grade > .gsm-rodape__col:last-child { grid-column: 1 / -1; }
+  .gsm-rodape__base { flex-direction: column; margin-top: 28px; }
+}

@@ -6,7 +6,8 @@ import Diagnostico from "@/components/gsm/Diagnostico";
 import Depoimentos3D from "@/components/gsm/Depoimentos3D";
 import { Logo } from "@/components/gsm/Logo";
 import WhatsFlutuante from "@/components/gsm/WhatsFlutuante";
-import { CLIENTES, FAQ, GSM, LINK_COMPRA, LUGARES, NUMEROS, OFERTA, SEMANAS } from "@/components/gsm/conteudo";
+import { FAQ, GSM, LINK_COMPRA, LUGARES, OFERTA, SEMANAS } from "@/components/gsm/conteudo";
+import MapaPaises from "@/components/gsm/MapaPaises";
 import { AntesDepois, Celular, SeloGarantia, TelaBuscador, TelaHoje, TelaNota, TelaTarefa } from "@/components/gsm/Telas";
 import { SITE } from "@/lib/site";
 import "@/components/gsm/gsm.css";
@@ -167,7 +168,7 @@ export default function Page() {
                   <span className="gsm-confianca__icone">15</span>minutos por dia
                 </li>
                 <li>
-                  <span className="gsm-confianca__icone gsm-confianca__icone--azul">19</span>empresas já usam o método
+                  <span className="gsm-confianca__icone gsm-confianca__icone--azul">+320</span>empresas atendidas
                 </li>
               </ul>
             </div>
@@ -196,35 +197,14 @@ export default function Page() {
             <div className="gsm-clientes__topo">
               <div>
                 <p className="gsm-chip gsm-chip--verde">Método testado na prática</p>
-                <h2 id="gsm-clientes-titulo">19 empresas já aparecem no Google com o método da OutBox</h2>
+                <h2 id="gsm-clientes-titulo">Mais de 320 empresas atendidas pela OutBox, em 4 países</h2>
                 <Barra />
                 <p className="gsm-lead">
-                  O Google Sem Mistério é o mesmo método que a OutBox aplica todos os dias com o OutBox CMS. Agora ele cabe no seu celular.
+                  Do Brasil aos Estados Unidos, Portugal e Espanha. O Google Sem Mistério reúne o método que a OutBox usa com esses clientes, e agora ele cabe no seu celular.
                 </p>
               </div>
-              <ul className="gsm-numeros">
-                {NUMEROS.map((n) => (
-                  <li key={n.rotulo}>
-                    <b>{n.valor}</b>
-                    <span>{n.rotulo}</span>
-                  </li>
-                ))}
-              </ul>
+              <MapaPaises />
             </div>
-            <ul className="gsm-clientes__lista">
-              {CLIENTES.map((c, k) => (
-                <li key={c.nome}>
-                  <span className={`gsm-clientes__sigla gsm-clientes__sigla--${k % 4}`} aria-hidden="true">
-                    {c.nome.replace(/^(Dra?\. )/, "").split(/[\s&]+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase()}
-                  </span>
-                  <span className="gsm-clientes__info">
-                    <b>{c.nome}</b>
-                    <span>{c.segmento}</span>
-                    <span className="gsm-clientes__cidade">{c.cidade}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
           </div>
         </section>
 
@@ -266,7 +246,8 @@ export default function Page() {
                 Nada de curso parado ou e-book esquecido. O app diz o que fazer hoje, entrega o material pronto e mede a sua evolução até o dia 30.
               </p>
             </div>
-            <ol className="gsm-telas">
+            <p className="gsm-arraste" aria-hidden="true">Arraste para o lado para ver as 4 telas</p>
+            <ol className="gsm-telas gsm-carrossel" tabIndex={0} aria-label="Telas do app">
               <li>
                 <Celular rotulo="Tela Hoje: progresso do dia 8 de 30, dias feitos e tarefa de hoje">
                   <TelaHoje />
@@ -364,7 +345,8 @@ export default function Page() {
               <Barra />
               <p className="gsm-lead">Tudo o que você vai fazer dentro do app, na ordem. Quem se dedica mais termina antes: o ritmo é seu.</p>
             </div>
-            <ol className="gsm-semanas">
+            <p className="gsm-arraste" aria-hidden="true">Arraste para o lado para ver as 4 semanas</p>
+            <ol className="gsm-semanas gsm-carrossel" tabIndex={0} aria-label="As 4 semanas do método">
               {SEMANAS.map((s, w) => (
                 <li key={s.titulo} className="gsm-semana">
                   <p className="gsm-semana__rotulo">Semana {w + 1}</p>
