@@ -14,7 +14,7 @@ import { GE_CONDICOES, GE_IMPLANTACAO, GE_ITENS_AUTORIDADE, GE_ITENS_COMUNS, GE_
 export type SlideProps = { on: boolean };
 
 /** Foto pequena do Felipe (capa). Troque aqui para mudar em todas as miniaturas. */
-const FOTO_MINI = "/img/felipe-retrato.jpg";
+const FOTO_MINI = "/img/apn/felipe-perfil.webp";
 
 /** Área útil de cada slide: duas colunas no computador, empilhado no celular. */
 function Frame({ children, className }: { children: ReactNode; className?: string }) {
@@ -1366,7 +1366,10 @@ export function Mensagem({ on }: SlideProps) {
       </Lead>
       <In d={800} className="relative mt-10 flex flex-col items-center gap-3">
         <Image src="/brand/outbox-horizontal-preto.svg" alt="OutBox" width={170} height={42} className="h-9 w-auto" />
-        <p className="text-[15px] text-[var(--muted)]">Obrigado pela atenção. Felipe Melo e equipe OutBox</p>
+        <p className="flex items-center gap-2.5 text-[15px] text-[var(--muted)]">
+          <Image src={FOTO_MINI} alt="" width={36} height={36} className="size-9 rounded-full object-cover" />
+          Obrigado pela atenção. Felipe Melo e equipe OutBox
+        </p>
       </In>
     </div>
   );
