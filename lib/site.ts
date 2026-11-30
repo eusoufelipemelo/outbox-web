@@ -37,6 +37,8 @@ export const SITE = {
     lng: -49.61907,
   },
   cnpj: "51.174.401/0001-07",
+  /** Razão social do CNPJ (MEI), igual ao cartão da Receita: a Meta e o Google conferem. */
+  razaoSocial: "51.174.401 Giovana Jacomo Melo Rocha",
 } as const;
 
 /** Mensagem que já vai escrita quando o lead abre o WhatsApp. Nas versões

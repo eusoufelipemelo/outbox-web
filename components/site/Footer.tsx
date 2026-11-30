@@ -182,7 +182,7 @@ export default function Footer() {
           <p className="text-center sm:text-left">
             © {year} {SITE.name}. {t("Todos os direitos reservados.")}
             <br className="sm:hidden" />
-            <span className="sm:ml-2">CNPJ {SITE.cnpj}</span>
+            <span className="sm:ml-2">{SITE.razaoSocial}, CNPJ {SITE.cnpj}</span>
           </p>
           <p>
             {t("Desenvolvido por")}{" "}

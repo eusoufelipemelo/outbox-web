@@ -71,7 +71,7 @@ export default function LegalPage({
               <dl className="mt-4 grid gap-3 text-[14.5px] sm:grid-cols-2">
                 <div>
                   <dt className="text-[var(--color-fg-subtle)]">{t("Razão social")}</dt>
-                  <dd className="text-white">{SITE.name}</dd>
+                  <dd className="text-white">{SITE.razaoSocial}</dd>
                 </div>
                 <div>
                   <dt className="text-[var(--color-fg-subtle)]">CNPJ</dt>

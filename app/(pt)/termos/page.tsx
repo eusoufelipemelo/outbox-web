@@ -12,7 +12,7 @@ export default function Termos() {
     <LegalPage titulo={DOCS_LEGAIS.termos.titulo} resumo={DOCS_LEGAIS.termos.resumo}>
       <h2>1. Quem somos</h2>
       <p>
-        Este site é mantido pela {SITE.name}, inscrita no CNPJ {SITE.cnpj}, com
+        Este site é mantido pela {SITE.name} (razão social {SITE.razaoSocial}), inscrita no CNPJ {SITE.cnpj}, com
         sede em {SITE.city}. Contato: <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
       </p>
 

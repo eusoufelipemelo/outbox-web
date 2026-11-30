@@ -23,7 +23,7 @@ export default function TermosCms() {
 
       <h2>1. O serviço</h2>
       <p>
-        O OutBox CMS, em cms.outboxgroup.com.br, é operado pela OutBox Group (CNPJ{" "}
+        O OutBox CMS, em cms.outboxgroup.com.br, é operado pela OutBox Group (razão social {SITE.razaoSocial}, CNPJ{" "}
         {SITE.cnpj}). Ele ajuda empresas a planejar, aprovar e publicar conteúdo no blog, no
         Perfil da Empresa no Google, no Instagram e no LinkedIn. O acesso é liberado pela
         OutBox para a equipe e para empresas com contrato ativo.
@@ -94,7 +94,7 @@ export default function TermosCms() {
       <ol>
         <li>
           <strong>The service.</strong> OutBox CMS (cms.outboxgroup.com.br) is operated by
-          OutBox Group (CNPJ {SITE.cnpj}). It helps businesses plan, approve and publish
+          OutBox Group (legal name {SITE.razaoSocial}, CNPJ {SITE.cnpj}). It helps businesses plan, approve and publish
           content on their blog, Google Business Profile, Instagram and LinkedIn. Access is
           granted by OutBox to its team and to businesses with an active contract.
         </li>

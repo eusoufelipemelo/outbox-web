@@ -26,6 +26,7 @@ export default function Documento({ locale, children }: { locale: Locale; childr
     description: t(SITE.description),
     email: SITE.email,
     telephone: [SITE.telefoneSedeE164, SITE.phoneE164],
+    legalName: SITE.razaoSocial,
     taxID: SITE.cnpj,
     address: {
       "@type": "PostalAddress",
