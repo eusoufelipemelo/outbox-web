@@ -471,17 +471,39 @@ export default function Page() {
       </main>
 
       <footer className="gsm-rodape">
-        <div className="gsm-wrap gsm-rodape__in">
-          <Logo className="gsm-logo--rodape" />
-          <p>
-            <b>Google Sem Mistério</b> é um produto independente da {SITE.name} (CNPJ {SITE.cnpj}), sem vínculo com o Google. Google é marca registrada da
-            Google LLC.
-          </p>
-          <nav aria-label="Links do rodapé" className="gsm-rodape__links">
-            <a href="/">Site da OutBox</a>
-            <a href="/privacidade">Privacidade</a>
-            <a href="/termos">Termos de uso</a>
-          </nav>
+        <div className="gsm-wrap">
+          <div className="gsm-rodape__grade">
+            <div className="gsm-rodape__marca">
+              <Logo />
+              <p>O app que mostra, dia a dia, o que fazer para o seu negócio aparecer no Google, no Maps e nas respostas das IAs.</p>
+            </div>
+            <nav className="gsm-rodape__col" aria-label="O método">
+              <p className="gsm-rodape__titulo">O método</p>
+              <a href="#app">Como é o app</a>
+              <a href="#diagnostico">Diagnóstico grátis</a>
+              <a href="#trilha">Os 30 dias</a>
+              <a href="#oferta">Comprar</a>
+            </nav>
+            <nav className="gsm-rodape__col" aria-label="OutBox">
+              <p className="gsm-rodape__titulo">OutBox</p>
+              <a href="/">Site da OutBox</a>
+              <a href="/privacidade">Privacidade</a>
+              <a href="/termos">Termos de uso</a>
+            </nav>
+            <div className="gsm-rodape__col">
+              <p className="gsm-rodape__titulo">Fale com a gente</p>
+              <a href={`https://wa.me/${GSM.whatsapp}`} target="_blank" rel="noopener">
+                WhatsApp {SITE.phoneDisplay}
+              </a>
+              <span>{SITE.email}</span>
+            </div>
+          </div>
+          <div className="gsm-rodape__base">
+            <p>
+              © {new Date().getFullYear()} {SITE.name}. CNPJ {SITE.cnpj}.
+            </p>
+            <p>Produto independente, sem vínculo com o Google. Google é marca registrada da Google LLC.</p>
+          </div>
         </div>
       </footer>
       <WhatsFlutuante />
