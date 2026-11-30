@@ -32,6 +32,10 @@ const MENSAGENS: Record<Jornada | "padrao", { titulo: string; texto: string }> =
     titulo: "A apresentação já está liberada para você.",
     texto: "Abra em outboxgroup.com.br/apn-cms. A equipe da OutBox também vai falar com você pelo WhatsApp.",
   },
+  "google-sem-misterio": {
+    titulo: "Você está na lista do Google Sem Mistério.",
+    texto: "Quando a pré-venda abrir, você recebe o link no WhatsApp e no e-mail antes de todo mundo.",
+  },
   padrao: {
     titulo: "Recebemos o seu interesse.",
     texto: "Suas informações foram enviadas.",

@@ -10,6 +10,7 @@ export const JORNADAS = {
   "mentoria-individual": { rotulo: "Mentoria individual", assunto: "Mentoria individual" },
   "mentoria-grupo": { rotulo: "Lista de interesse: mentoria em grupo", assunto: "Lista da mentoria em grupo" },
   "apn-cms": { rotulo: "Apresentação do OutBox CMS (Google Empresas)", assunto: "Pediu a apresentação do OutBox CMS" },
+  "google-sem-misterio": { rotulo: "Lista da pré-venda: Google Sem Mistério", assunto: "Entrou na lista do Google Sem Mistério" },
 } as const;
 
 /** Cookie que libera a apresentação /apn-cms para quem deixou os dados (1 ano). */

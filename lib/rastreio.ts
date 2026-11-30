@@ -22,7 +22,8 @@ export type NomeEvento =
   | "form_start"
   | "generate_lead"
   | "click_whatsapp"
-  | "view_case";
+  | "view_case"
+  | "diagnostico_concluido";
 
 /** Lê a URL atual e guarda a origem da visita (a UTM mais recente vence). */
 export function registrarOrigem() {

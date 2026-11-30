@@ -19,6 +19,7 @@ export async function GET() {
     ["Consultoria Estratégica Empresarial (diagnóstico pago, sem obrigação de contratar a OutBox)", "/consultoria-empresarial"],
     ["Mentorias com Felipe Melo para profissionais de serviços digitais", "/mentoria"],
     ["Google Empresas (Google Meu Negócio): artigos com SEO e GEO todo mês", "/google-empresas"],
+    ["Google Sem Mistério: método de 30 dias de SEO e GEO para qualquer negócio aparecer no Google, no Maps e nas IAs (R$ 197, diagnóstico grátis)", "/google-sem-misterio"],
     ["Agência digital em Santa Cruz do Rio Pardo (SP) e região: Ourinhos, Bauru, Marília, Assis", ROTA_REGIAO],
     ["Cases e clientes", "/cases"],
     ["Blog", "/blog"],
