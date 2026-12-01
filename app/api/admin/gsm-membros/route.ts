@@ -77,7 +77,7 @@ export async function PATCH(request: Request) {
       await atualizarMembro(m.id, { status: "ativo", acesso_ate: new Date(base + 365 * 864e5).toISOString() });
     } else if (acao === "boas-vindas") {
       const r = await boasVindas(m.email, m.nome);
-      if (!r.ok) return NextResponse.json({ erro: `O e-mail não saiu. ${r.erro}` }, { status: 502 });
+      if (!r.ok) return NextResponse.json({ erro: `O e-mail não saiu. ${r.erro}` }, { status: 422 });
     } else return NextResponse.json({ erro: "Ação inválida." }, { status: 400 });
     return NextResponse.json({ ok: true });
   } catch (e) {

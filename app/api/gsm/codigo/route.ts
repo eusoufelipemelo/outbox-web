@@ -35,7 +35,7 @@ export async function POST(request: Request) {
         console.log(`[gsm] código de ${email}: ${codigo}`);
         return NextResponse.json({ ok: true });
       }
-      return NextResponse.json({ erro: "Não conseguimos enviar o e-mail agora. Tente de novo em 1 minuto." }, { status: 502 });
+      return NextResponse.json({ erro: "Não conseguimos enviar o e-mail agora. Tente de novo em 1 minuto." }, { status: 422 });
     }
     return NextResponse.json({ ok: true });
   } catch (e) {
