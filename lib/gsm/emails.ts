@@ -25,24 +25,32 @@ function moldura(corpo: string) {
   </div>`;
 }
 
-export async function enviarCodigo(email: string, codigo: string) {
-  const html = moldura(`
+export function htmlCodigo(codigo: string) {
+  return moldura(`
     <h1 style="margin:0 0 10px;font-size:22px;font-weight:500">Seu código para entrar</h1>
     <p style="margin:0 0 20px">Digite este código no app. Ele vale por 15 minutos.</p>
     <p style="margin:0 0 20px;font-size:34px;letter-spacing:8px;font-weight:700;color:#174ea6">${codigo}</p>
     <p style="margin:0;color:#5f6368;font-size:14px">Se não foi você quem pediu, ignore este e-mail. Ninguém entra sem o código.</p>`);
+}
+
+export async function enviarCodigo(email: string, codigo: string) {
+  const html = htmlCodigo(codigo);
   const texto = `Seu código para entrar no Google Sem Mistério: ${codigo}\nEle vale por 15 minutos. Se não foi você quem pediu, ignore este e-mail.`;
   return enviarEmail({ para: email, assunto: `${codigo} é o seu código do Google Sem Mistério`, html, texto, remetente: REMETENTE });
 }
 
-export async function enviarBoasVindas(email: string, nome: string | null) {
+export function htmlBoasVindas(email: string, nome: string | null) {
   const ola = nome ? `Olá, ${escapeHtml(nome.split(" ")[0])}!` : "Olá!";
-  const html = moldura(`
+  return moldura(`
     <h1 style="margin:0 0 10px;font-size:22px;font-weight:500">${ola} Seu acesso está liberado.</h1>
     <p style="margin:0 0 18px">A partir de hoje, o app mostra uma tarefa por dia para o seu negócio aparecer no Google, no Maps e nas respostas das IAs.</p>
     <p style="margin:0 0 22px">Para entrar, use este e-mail: <b>${escapeHtml(email)}</b>. Você recebe um código na hora, sem senha para lembrar.</p>
     <p style="margin:0 0 22px"><a href="${URL_APP}" style="display:inline-block;background:#1a73e8;color:#fff;text-decoration:none;padding:13px 22px;border-radius:999px;font-weight:600">Abrir o app</a></p>
     <p style="margin:0;color:#5f6368;font-size:14px">Dica: depois de entrar, adicione o app à tela inicial do celular para abrir com um toque.</p>`);
+}
+
+export async function enviarBoasVindas(email: string, nome: string | null) {
+  const html = htmlBoasVindas(email, nome);
   const texto = `${nome ? `Olá, ${nome.split(" ")[0]}!` : "Olá!"} Seu acesso ao Google Sem Mistério está liberado.\nEntre em ${URL_APP} com o e-mail ${email}. Você recebe um código na hora, sem senha.`;
   return enviarEmail({ para: email, assunto: "Seu acesso ao Google Sem Mistério está liberado", html, texto, remetente: REMETENTE });
 }
