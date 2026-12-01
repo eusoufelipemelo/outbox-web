@@ -51,12 +51,14 @@ export function htmlCodigo(codigo: string) {
     <h1 style="margin:0 0 10px;font-size:22px;font-weight:500;line-height:1.3">Seu código para entrar</h1>
     <p style="margin:0 0 20px">Digite este código no app. Ele vale por 15 minutos.</p>
     <p style="margin:0 0 20px;padding:16px 0;text-align:center;background:#e8f0fe;border-radius:14px;font-size:34px;letter-spacing:8px;font-weight:700;color:#174ea6">${codigo}</p>
+    <p style="margin:0 0 22px"><a href="${URL_APP}/entrar" style="display:inline-block;background:#1a73e8;color:#ffffff;text-decoration:none;padding:12px 22px;border-radius:999px;font-weight:700">Abrir o app</a></p>
+    <p style="margin:0 0 6px;color:#5f6368;font-size:14px">Ou acesse: <a href="${URL_APP}" style="color:#174ea6">outboxgroup.com.br/google-sem-misterio/app</a></p>
     <p style="margin:0;color:#5f6368;font-size:14px">Se não foi você quem pediu, ignore este e-mail. Ninguém entra sem o código.</p>`);
 }
 
 export async function enviarCodigo(email: string, codigo: string) {
   const html = htmlCodigo(codigo);
-  const texto = `Seu código para entrar no Google Sem Mistério: ${codigo}\nEle vale por 15 minutos. Se não foi você quem pediu, ignore este e-mail.`;
+  const texto = `Seu código para entrar no Google Sem Mistério: ${codigo}\nEle vale por 15 minutos.\nAbrir o app: ${URL_APP}\nSe não foi você quem pediu, ignore este e-mail.`;
   return enviarEmail({ para: email, assunto: `${codigo} é o seu código do Google Sem Mistério`, html, texto, remetente: REMETENTE });
 }
 

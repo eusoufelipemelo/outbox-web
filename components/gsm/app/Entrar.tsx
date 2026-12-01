@@ -82,6 +82,24 @@ export default function Entrar({ whatsapp }: { whatsapp: string }) {
                 {enviando ? "Enviando..." : "Receber código"}
               </button>
             </form>
+            <div className="gsm-entrar__acoes">
+              <button
+                type="button"
+                className="gsm-link-botao"
+                onClick={() => {
+                  if (!email.includes("@")) {
+                    setErro("Digite primeiro o seu e-mail.");
+                    return;
+                  }
+                  setErro("");
+                  setAviso(`Use o código que chegou em ${email.trim()}.`);
+                  setEtapa("codigo");
+                  requestAnimationFrame(() => campoCodigo.current?.focus());
+                }}
+              >
+                Já tenho um código
+              </button>
+            </div>
           </>
         ) : (
           <>
