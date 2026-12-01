@@ -5,6 +5,8 @@ export const GSM = {
   subtitulo: "SEO + GEO em até 30 dias",
   rota: "/google-sem-misterio",
   preco: 197,
+  /** Maior parcelamento no cartão, como aparece no checkout da InfinitePay (com juros). Conferir se as taxas da conta mudarem. */
+  parcela: { vezes: 12, valor: "R$ 20,22" },
   og: "/google-sem-misterio-og.jpg?v=3",
   /** InfiniteTag da conta InfinitePay, sem o "$" (é pública). Vazia: o botão de compra leva ao WhatsApp. */
   infiniteTag: "outboxgroup",
@@ -154,7 +156,7 @@ export const FAQ: { pergunta: string; resposta: string }[] = [
   {
     pergunta: "Quanto custa e como funciona o acesso?",
     resposta:
-      "R$ 197 à vista no Pix. No cartão de crédito, você parcela em até 12 vezes, com juros (o valor de cada parcela aparece na tela de pagamento). Depois do pagamento você recebe na hora o acesso ao app, que vale por 1 ano, com as atualizações do método incluídas.",
+      "R$ 197 à vista no Pix. No cartão de crédito, você parcela em até 12x de R$ 20,22, com juros. Depois do pagamento você recebe na hora o acesso ao app, que vale por 1 ano, com as atualizações do método incluídas.",
   },
   {
     pergunta: "E se eu não gostar?",

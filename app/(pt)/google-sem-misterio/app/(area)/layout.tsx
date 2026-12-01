@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Simbolo } from "@/components/gsm/Logo";
 import Abas from "@/components/gsm/app/Abas";
+import PuxarAtualizar from "@/components/gsm/app/PuxarAtualizar";
 import { ROTA_APP, estadoTrilha } from "@/components/gsm/app/trilha";
 import { progressoDoMembro } from "@/lib/gsm/banco";
 import { membroAtual } from "@/lib/gsm/sessao";
@@ -28,6 +29,7 @@ export default async function LayoutArea({ children }: { children: React.ReactNo
           <span className="gsm-am-topo__dia">Trilha concluída</span>
         )}
       </header>
+      <PuxarAtualizar />
       <main className="gsm-am-corpo">{children}</main>
       <Abas />
     </>

@@ -639,3 +639,13 @@ body:has(.gsm-lp)::after { display: none; }
 /* Preço: deixa claro que R$ 197 é no Pix */
 .gsm-preco-box__pix { font-size: 22px; font-weight: 500; letter-spacing: 0; color: var(--ink-muted); }
 .gsm-preco-box__cond b, .gsm-compra__cond b { font-weight: 500; color: var(--ink); }
+
+/* Cabeçalho no celular: logo e botão numa linha só */
+.gsm-topo__cta { white-space: nowrap; flex: none; }
+@media (max-width: 480px) {
+  .gsm-topo__in { gap: 10px; }
+  .gsm-topo .gsm-logo { gap: 8px; min-width: 0; }
+  .gsm-topo .gsm-logo svg { width: 30px; height: 30px; flex: none; }
+  .gsm-topo .gsm-logo__nome { font-size: 15.5px; white-space: nowrap; }
+  .gsm-lp .gsm-topo__cta { min-height: 36px; padding: 0 12px; font-size: 13px; }
+}

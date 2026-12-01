@@ -288,3 +288,13 @@ body:has(.gsm-appm) [data-aviso-cookies] { bottom: calc(84px + env(safe-area-ins
 .gsm-oferta-site p { color: #3c4043; font-size: 15.5px; }
 .gsm-oferta-site b { color: var(--green-ink); font-weight: 500; }
 .gsm-oferta-site .gsm-am-btn { margin-top: 4px; }
+
+/* Ícones das ferramentas: a regra de texto acima não pode pegar a caixa do ícone */
+.gsm-ferr .gsm-ferr__icone { display: grid; place-items: center; margin: 0; color: inherit; }
+
+/* Puxar para atualizar */
+html:has(.gsm-appm) { overscroll-behavior-y: contain; }
+.gsm-puxar { position: fixed; z-index: 25; left: 50%; top: calc(60px + env(safe-area-inset-top, 0px)); display: grid; place-items: center; width: 40px; height: 40px; margin-left: -20px; border-radius: 50%; background: #fff; box-shadow: 0 2px 10px rgba(32, 33, 36, 0.22); color: var(--blue); pointer-events: none; opacity: 0; transform: translateY(-56px); transition: opacity .15s ease; }
+.gsm-puxar svg { width: 22px; height: 22px; }
+.gsm-puxar.is-girando svg { animation: gsm-girar .8s linear infinite; }
+@keyframes gsm-girar { to { transform: rotate(360deg); } }

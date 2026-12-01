@@ -55,7 +55,7 @@ export default async function Comprar({ searchParams }: Props) {
             <b>{preco}</b>
           </div>
           <p className="gsm-compra__cond">
-            <b>{preco} é o valor à vista, somente no Pix.</b> No cartão de crédito, em até 12x com juros: o valor de cada parcela aparece na próxima tela. Garantia de 7 dias.
+            <b>{preco} é o valor à vista, somente no Pix.</b> {eTeste ? "No cartão, com juros." : `Ou em até ${GSM.parcela.vezes}x de ${GSM.parcela.valor} no cartão de crédito, com juros.`} Garantia de 7 dias.
           </p>
         </section>
 

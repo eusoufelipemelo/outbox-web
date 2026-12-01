@@ -281,7 +281,7 @@ export default function Page() {
               <a href="#oferta" className="gsm-btn gsm-btn--primary gsm-btn--grande">
                 Quero o app por {preco} no Pix
               </a>
-              <span className="gsm-mudo">{preco} à vista no Pix ou até 12x no cartão, com juros. Acesso por 1 ano.</span>
+              <span className="gsm-mudo">{preco} à vista no Pix ou {GSM.parcela.vezes}x de {GSM.parcela.valor} no cartão. Acesso por 1 ano.</span>
             </div>
           </div>
         </section>
@@ -421,7 +421,7 @@ export default function Page() {
                   <p className="gsm-preco-box__de">Menos do que um mês de qualquer agência</p>
                   <p className="gsm-preco-box__valor">{preco} <span className="gsm-preco-box__pix">no Pix</span></p>
                   <p className="gsm-preco-box__cond">
-                    <b>Valor à vista, somente no Pix.</b> No cartão de crédito, em até 12x com juros. O valor de cada parcela aparece na tela de pagamento.
+                    <b>Valor à vista, somente no Pix.</b> Ou em até {GSM.parcela.vezes}x de {GSM.parcela.valor} no cartão de crédito, com juros.
                   </p>
                   <p className="gsm-preco-box__garantia">
                     <b>Garantia de 7 dias.</b> Não gostou, devolvemos 100% do valor, sem perguntas.
