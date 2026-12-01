@@ -32,7 +32,9 @@ export async function enviarEmail({
     greetingTimeout: 15_000,
     socketTimeout: 20_000,
   });
-  await transporter.sendMail({ from: `"${remetente}" <${user}>`, to: para, replyTo: responderPara, subject: assunto, text: texto, html });
+  // SMTP_FROM: o endereço que aparece como remetente (no Resend, o login é "resend", não um e-mail).
+  const de = process.env.SMTP_FROM || user;
+  await transporter.sendMail({ from: `"${remetente}" <${de}>`, to: para, replyTo: responderPara, subject: assunto, text: texto, html });
   return true;
 }
 

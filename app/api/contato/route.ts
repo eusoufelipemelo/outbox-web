@@ -163,6 +163,9 @@ export async function POST(request: Request) {
         port,
         secure: port === 465,
         auth: { user, pass },
+        connectionTimeout: 15_000,
+        greetingTimeout: 15_000,
+        socketTimeout: 20_000,
       });
 
       const linhas = comercial
@@ -221,7 +224,7 @@ export async function POST(request: Request) {
         </div>`;
 
       await transporter.sendMail({
-        from: comercial ? `"Página Felipe Melo" <${user}>` : `"Site OutBox" <${user}>`,
+        from: comercial ? `"Página Felipe Melo" <${process.env.SMTP_FROM || user}>` : `"Site OutBox" <${process.env.SMTP_FROM || user}>`,
         to: SITE.email,
         replyTo: `"${nome}" <${email}>`,
         subject: `${comercial ? "Contato comercial" : jornada ? JORNADAS[jornada].assunto : "Novo lead"}: ${nome} · ${servico}${
