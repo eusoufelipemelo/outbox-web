@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import type { ReactNode } from "react";
 import type { ItemChecklist } from "./conteudo/tipos";
 
-export default function Checklist({ itens, inicial }: { itens: ItemChecklist[]; inicial: number[] }) {
+export default function Checklist({ itens, inicial, antesDoSite }: { itens: ItemChecklist[]; inicial: number[]; antesDoSite?: ReactNode }) {
   const [feitos, setFeitos] = useState<number[]>(inicial);
   const [erro, setErro] = useState("");
   const grupos = [...new Set(itens.map((i) => i.grupo))];
@@ -28,6 +29,7 @@ export default function Checklist({ itens, inicial }: { itens: ItemChecklist[]; 
         const doGrupo = itens.map((it, i) => ({ it, i })).filter(({ it }) => it.grupo === g);
         return (
           <section key={g} className="gsm-check-grupo" aria-label={g}>
+            {/^site/i.test(g) ? antesDoSite : null}
             <h2>{g}<span>{doGrupo.filter(({ i }) => feitos.includes(i)).length} de {doGrupo.length}</span></h2>
             <ul className="gsm-check-lista">
               {doGrupo.map(({ it, i }) => {

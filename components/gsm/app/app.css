@@ -280,3 +280,11 @@ body:has(.gsm-appm) [data-aviso-cookies] { bottom: calc(84px + env(safe-area-ins
 @media (prefers-reduced-motion: reduce) {
   .gsm-appm *, .gsm-appm *::before, .gsm-appm *::after { transition: none !important; animation: none !important; }
 }
+
+/* Oferta de site da OutBox para alunos */
+.gsm-oferta-site { margin-top: 24px; display: grid; gap: 10px; padding: 20px; border-radius: 22px; background: var(--green-soft); border: 1px solid #ceead6; }
+.gsm-oferta-site__selo { justify-self: start; display: inline-flex; align-items: center; height: 28px; padding: 0 12px; border-radius: var(--pill); background: #fff; color: var(--green-ink); font-size: 13px; font-weight: 500; }
+.gsm-oferta-site h2 { font-size: 20px; color: var(--ink); }
+.gsm-oferta-site p { color: #3c4043; font-size: 15.5px; }
+.gsm-oferta-site b { color: var(--green-ink); font-weight: 500; }
+.gsm-oferta-site .gsm-am-btn { margin-top: 4px; }

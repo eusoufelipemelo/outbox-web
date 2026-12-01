@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight, Gauge, ListChecks, Megaphone, Search, Sparkles, Star } from "lucide-react";
 import { FERRAMENTAS } from "@/components/gsm/app/ferramentas";
+import OfertaSite from "@/components/gsm/app/OfertaSite";
 import { ROTA_APP } from "@/components/gsm/app/trilha";
 
 export const metadata: Metadata = { title: "Ferramentas" };
@@ -25,6 +26,7 @@ export default function Ferramentas() {
           );
         })}
       </div>
+      <OfertaSite />
     </>
   );
 }

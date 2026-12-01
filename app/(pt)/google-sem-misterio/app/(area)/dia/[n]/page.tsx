@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import Tarefa from "@/components/gsm/app/Tarefa";
 import Copiar from "@/components/gsm/app/Copiar";
+import OfertaSite, { DIAS_COM_SITE } from "@/components/gsm/app/OfertaSite";
 import { DIAS, ROTA_APP, classeSemana, semanaDoDia } from "@/components/gsm/app/trilha";
 import { FERRAMENTAS } from "@/components/gsm/app/ferramentas";
 import { SEMANAS } from "@/components/gsm/conteudo";
@@ -78,6 +79,7 @@ export default async function PaginaDia({ params }: Props) {
                 </div>
               </section>
             ) : null}
+            {DIAS_COM_SITE.includes(dia.n) ? <OfertaSite /> : null}
             {dia.cuidado ? (
               <div className="gsm-caixa gsm-caixa--cuidado">
                 <b>Cuidado</b>
