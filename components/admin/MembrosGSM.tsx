@@ -38,7 +38,7 @@ export default function MembrosGSM({ membros }: { membros: Linha[] }) {
     if (!r.ok) return setMsg({ tipo: "erro", texto: j.erro ?? "Não deu certo." });
     setMsg({
       tipo: "ok",
-      texto: `${j.novo ? "Acesso liberado" : "Acesso renovado"} para ${email}.${enviarEmail ? (j.emailEnviado ? " O e-mail de boas-vindas saiu." : " O e-mail de boas-vindas NÃO saiu (confira o SMTP).") : ""}`,
+      texto: `${j.novo ? "Acesso liberado" : "Acesso renovado"} para ${email}.${enviarEmail ? (j.emailEnviado ? " O e-mail de boas-vindas saiu." : ` O e-mail de boas-vindas NÃO saiu. ${j.emailErro ?? ""}`) : ""}`,
     });
     setEmail("");
     setNome("");

@@ -6,6 +6,21 @@ import { enviarBoasVindas } from "@/lib/gsm/emails";
 /* Membros do Google Sem Mistério, pelo painel do site. Só quem está logado no
    /admin (Supabase Auth do site). Os membros em si não têm conta lá. */
 
+/** Envia as boas-vindas e devolve o motivo exato quando falha (sem senhas). */
+async function boasVindas(email: string, nome: string | null) {
+  if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
+    const falta = ["SMTP_HOST", "SMTP_USER", "SMTP_PASS"].filter((k) => !process.env[k]).join(", ");
+    return { ok: false, erro: `O Easypanel do site não tem ${falta}.` };
+  }
+  try {
+    const ok = await enviarBoasVindas(email, nome);
+    return ok ? { ok: true, erro: "" } : { ok: false, erro: "SMTP não configurado." };
+  } catch (e) {
+    const err = e as { message?: string; code?: string; responseCode?: number };
+    return { ok: false, erro: `O servidor de e-mail recusou (${[err.code, err.responseCode].filter(Boolean).join(" ")}): ${String(err.message ?? e).slice(0, 220)}` };
+  }
+}
+
 async function admin() {
   if (process.env.NODE_ENV !== "production" && !process.env.NEXT_PUBLIC_SUPABASE_URL) return true;
   const supabase = await createClient();
@@ -25,8 +40,13 @@ export async function POST(request: Request) {
   try {
     const { membro, novo } = await liberarMembro({ email, nome, dias, origem: "manual" });
     let emailEnviado = false;
-    if (body?.enviarEmail !== false) emailEnviado = await enviarBoasVindas(membro.email, membro.nome).catch(() => false);
-    return NextResponse.json({ ok: true, novo, emailEnviado });
+    let emailErro = "";
+    if (body?.enviarEmail !== false) {
+      const r = await boasVindas(membro.email, membro.nome);
+      emailEnviado = r.ok;
+      emailErro = r.erro;
+    }
+    return NextResponse.json({ ok: true, novo, emailEnviado, emailErro });
   } catch (e) {
     console.error("[gsm] admin liberar", e);
     return NextResponse.json({ erro: "Não salvou. As tabelas do Google Sem Mistério já foram criadas no Supabase?" }, { status: 500 });
@@ -48,8 +68,8 @@ export async function PATCH(request: Request) {
       const base = Math.max(Date.now(), new Date(m.acesso_ate).getTime());
       await atualizarMembro(m.id, { status: "ativo", acesso_ate: new Date(base + 365 * 864e5).toISOString() });
     } else if (acao === "boas-vindas") {
-      const ok = await enviarBoasVindas(m.email, m.nome).catch(() => false);
-      if (!ok) return NextResponse.json({ erro: "O e-mail não saiu. Confira o SMTP do site." }, { status: 502 });
+      const r = await boasVindas(m.email, m.nome);
+      if (!r.ok) return NextResponse.json({ erro: `O e-mail não saiu. ${r.erro}` }, { status: 502 });
     } else return NextResponse.json({ erro: "Ação inválida." }, { status: 400 });
     return NextResponse.json({ ok: true });
   } catch (e) {
