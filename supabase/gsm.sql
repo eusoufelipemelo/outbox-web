@@ -54,3 +54,7 @@ alter table public.gsm_membros   enable row level security;
 alter table public.gsm_codigos   enable row level security;
 alter table public.gsm_sessoes   enable row level security;
 alter table public.gsm_progresso enable row level security;
+
+-- Projetos novos do Supabase não dão permissão automática nas tabelas novas.
+-- Só o servidor (service_role) acessa; anon e authenticated ficam sem nada.
+grant select, insert, update, delete on public.gsm_membros, public.gsm_codigos, public.gsm_sessoes, public.gsm_progresso to service_role;
