@@ -426,7 +426,7 @@ export default function Page() {
                   </p>
                 </div>
                 <div className="gsm-oferta__compra">
-                  <a href={LINK_COMPRA} className="gsm-btn gsm-btn--compra" target={GSM.checkout ? undefined : "_blank"} rel="noopener">
+                  <a href={LINK_COMPRA} className="gsm-btn gsm-btn--compra" target={GSM.infiniteTag ? undefined : "_blank"} rel="noopener">
                     Comprar agora por {preco}
                   </a>
                   <p className="gsm-oferta__seguro">Pagamento seguro pelo InfinitePay. O acesso ao app chega no seu e-mail.</p>

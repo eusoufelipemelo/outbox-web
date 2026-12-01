@@ -6,14 +6,16 @@ export const GSM = {
   rota: "/google-sem-misterio",
   preco: 197,
   og: "/google-sem-misterio-og.jpg?v=3",
-  /** Link de pagamento do InfinitePay. Vazio: o botão de compra leva ao WhatsApp. */
-  checkout: "",
+  /** InfiniteTag da conta InfinitePay, sem o "$" (é pública). Vazia: o botão de compra leva ao WhatsApp. */
+  infiniteTag: "",
   whatsapp: "5547996597775",
   mensagemWhatsapp: "Olá, Felipe! Vim pela página do Google Sem Mistério e quero comprar o método.",
 } as const;
 
-/** Para onde vão os botões de compra: o checkout, quando existir, ou o WhatsApp. */
-export const LINK_COMPRA = GSM.checkout || `https://wa.me/${GSM.whatsapp}?text=${encodeURIComponent(GSM.mensagemWhatsapp)}`;
+/** Para onde vão os botões de compra: a página de compra (checkout InfinitePay) ou, sem a InfiniteTag, o WhatsApp. */
+export const LINK_COMPRA = GSM.infiniteTag
+  ? `${GSM.rota}/comprar`
+  : `https://wa.me/${GSM.whatsapp}?text=${encodeURIComponent(GSM.mensagemWhatsapp)}`;
 
 /** Buscas que a barra do topo mostra, com o trecho que o Google completa. */
 export const BUSCAS: { digitado: string; sugestoes: string[] }[] = [

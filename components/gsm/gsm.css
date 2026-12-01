@@ -607,3 +607,31 @@ body:has(.gsm-lp)::after { display: none; }
   .gsm-rodape__marca, .gsm-rodape__grade > .gsm-rodape__col:last-child { grid-column: 1 / -1; }
   .gsm-rodape__base { flex-direction: column; margin-top: 28px; }
 }
+
+/* ===== Compra e pagamento confirmado ===== */
+.gsm-compra__topo { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.gsm-compra__topo a { text-decoration: none; }
+.gsm-compra { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 440px); grid-template-areas: "texto resumo" "form resumo"; gap: 24px 48px; padding-block: 40px 64px; align-items: start; }
+.gsm-compra__texto { grid-area: texto; display: grid; gap: 12px; }
+.gsm-compra__texto h1 { font-size: clamp(30px, 4vw, 40px); line-height: 1.12; }
+.gsm-compra__resumo { grid-area: resumo; padding: 22px; border-radius: var(--radius-lg); background: var(--surface-soft); display: grid; gap: 14px; }
+.gsm-compra__produto { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.gsm-compra__produto b { display: block; font-size: 19px; font-weight: 500; }
+.gsm-compra__produto span { display: block; font-size: 14px; color: var(--ink-muted); }
+.gsm-compra__resumo ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.gsm-compra__resumo li { position: relative; padding-left: 24px; font-size: 15px; line-height: 1.45; }
+.gsm-compra__resumo li::before { content: ""; position: absolute; left: 2px; top: 6px; width: 12px; height: 7px; border: solid var(--green); border-width: 0 0 2.5px 2.5px; transform: rotate(-45deg); }
+.gsm-compra__preco { display: flex; justify-content: space-between; align-items: baseline; padding-top: 14px; border-top: 1px solid var(--line); }
+.gsm-compra__preco span { font-size: 15px; color: var(--ink-muted); }
+.gsm-compra__preco b { font-size: 34px; font-weight: 500; letter-spacing: -0.02em; }
+.gsm-compra__cond { font-size: 14px; color: var(--ink-muted); }
+.gsm-compra__form { grid-area: form; display: grid; gap: 14px; }
+.gsm-compra__ajuda { font-size: 13.5px; color: var(--ink-muted); }
+.gsm-lp .gsm-compra__form .gsm-btn--compra { width: 100%; margin-top: 4px; }
+.gsm-compra__seguro { font-size: 13.5px; color: var(--ink-muted); text-align: center; }
+.gsm-obrigado { max-width: 560px; padding-block: 56px 72px; display: grid; gap: 16px; justify-items: start; }
+.gsm-obrigado h1 { font-size: clamp(30px, 5vw, 40px); line-height: 1.12; }
+.gsm-obrigado .gsm-btn { width: 100%; }
+@media (max-width: 900px) {
+  .gsm-compra { grid-template-columns: minmax(0, 1fr); grid-template-areas: "texto" "resumo" "form"; padding-block: 24px 48px; gap: 20px; }
+}

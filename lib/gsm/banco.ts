@@ -303,3 +303,80 @@ export async function diasFeitosPorMembro(): Promise<Record<string, number>> {
   for (const p of (data as { membro_id: string }[]) ?? []) r[p.membro_id] = (r[p.membro_id] ?? 0) + 1;
   return r;
 }
+
+/* ---------------- pedidos (checkout InfinitePay) ---------------- */
+export type Pedido = {
+  id: string;
+  email: string;
+  nome: string;
+  telefone: string | null;
+  valor_centavos: number;
+  status: "aguardando" | "pago" | "cancelado" | "estornado";
+  checkout_url: string | null;
+  slug: string | null;
+  transaction_nsu: string | null;
+  capture_method: string | null;
+  installments: number | null;
+  paid_amount: number | null;
+  receipt_url: string | null;
+  teste: boolean;
+  criado_em: string;
+  pago_em: string | null;
+};
+
+const gm = globalThis as unknown as { __gsmPedidos?: Pedido[] };
+const pedidosMem = () => (gm.__gsmPedidos ??= []);
+
+export async function criarPedido(p: { email: string; nome: string; telefone: string | null; valor_centavos: number; teste: boolean }): Promise<Pedido> {
+  const email = normalizarEmail(p.email);
+  if (usaMemoria()) {
+    const novo: Pedido = { id: uuid(), ...p, email, status: "aguardando", checkout_url: null, slug: null, transaction_nsu: null, capture_method: null, installments: null, paid_amount: null, receipt_url: null, criado_em: new Date().toISOString(), pago_em: null };
+    pedidosMem().push(novo);
+    return novo;
+  }
+  const { data, error } = await db().from("gsm_pedidos").insert({ ...p, email }).select("*").single();
+  if (error) throw error;
+  return data as Pedido;
+}
+
+export async function pedidoPorId(id: string): Promise<Pedido | null> {
+  if (!/^[0-9a-f-]{36}$/i.test(id)) return null;
+  if (usaMemoria()) return pedidosMem().find((p) => p.id === id) ?? null;
+  const { data } = await db().from("gsm_pedidos").select("*").eq("id", id).maybeSingle();
+  return (data as Pedido) ?? null;
+}
+
+export async function atualizarPedido(id: string, patch: Partial<Omit<Pedido, "id" | "criado_em">>) {
+  if (usaMemoria()) {
+    const p = pedidosMem().find((x) => x.id === id);
+    if (p) Object.assign(p, patch);
+    return;
+  }
+  const { error } = await db().from("gsm_pedidos").update(patch).eq("id", id);
+  if (error) throw error;
+}
+
+/**
+ * Marca como pago só se ainda não estava pago. Devolve true para quem fez a
+ * mudança: assim, webhook e página de obrigado chegando juntos liberam o
+ * acesso e mandam os e-mails uma vez só.
+ */
+export async function marcarPedidoPago(id: string, patch: Partial<Pedido>): Promise<boolean> {
+  const dados = { ...patch, status: "pago" as const, pago_em: new Date().toISOString() };
+  if (usaMemoria()) {
+    const p = pedidosMem().find((x) => x.id === id);
+    if (!p || p.status === "pago") return false;
+    Object.assign(p, dados);
+    return true;
+  }
+  const { data, error } = await db().from("gsm_pedidos").update(dados).eq("id", id).neq("status", "pago").select("id");
+  if (error) throw error;
+  return (data?.length ?? 0) > 0;
+}
+
+export async function listarPedidos(limite = 100): Promise<Pedido[]> {
+  if (usaMemoria()) return [...pedidosMem()].reverse().slice(0, limite);
+  const { data, error } = await db().from("gsm_pedidos").select("*").order("criado_em", { ascending: false }).limit(limite);
+  if (error) throw error;
+  return (data as Pedido[]) ?? [];
+}
