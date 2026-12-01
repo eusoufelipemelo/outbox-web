@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import BuscaViva from "@/components/gsm/BuscaViva";
 import Diagnostico from "@/components/gsm/Diagnostico";
 import Depoimentos3D from "@/components/gsm/Depoimentos3D";
+import FacaPorMim from "@/components/gsm/FacaPorMim";
 import { Logo } from "@/components/gsm/Logo";
 import WhatsFlutuante from "@/components/gsm/WhatsFlutuante";
 import { FAQ, GSM, LINK_COMPRA, LUGARES, OFERTA, SEMANAS } from "@/components/gsm/conteudo";
@@ -437,6 +438,8 @@ export default function Page() {
             </div>
           </div>
         </section>
+
+        <FacaPorMim />
 
         <section className="gsm-secao" aria-labelledby="gsm-faq-titulo">
           <div className="gsm-wrap gsm-wrap--texto">
