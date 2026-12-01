@@ -35,7 +35,7 @@ export default function MembrosGSM({ membros }: { membros: Linha[] }) {
     const r = await fetch("/api/admin/gsm-membros", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ email, nome, dias, enviarEmail }) });
     const j = await r.json().catch(() => ({}));
     setOcupado(false);
-    if (!r.ok) return setMsg({ tipo: "erro", texto: j.erro ?? "Não deu certo." });
+    if (!r.ok) return setMsg({ tipo: "erro", texto: j.erro ?? `Não deu certo (resposta ${r.status} do servidor, sem detalhe).` });
     setMsg({
       tipo: "ok",
       texto: `${j.novo ? "Acesso liberado" : "Acesso renovado"} para ${email}.${enviarEmail ? (j.emailEnviado ? " O e-mail de boas-vindas saiu." : ` O e-mail de boas-vindas NÃO saiu. ${j.emailErro ?? ""}`) : ""}`,
@@ -49,7 +49,7 @@ export default function MembrosGSM({ membros }: { membros: Linha[] }) {
     if (confirmar && !window.confirm(confirmar)) return;
     const r = await fetch("/api/admin/gsm-membros", { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, acao: a }) });
     const j = await r.json().catch(() => ({}));
-    if (!r.ok) setMsg({ tipo: "erro", texto: j.erro ?? "Não deu certo." });
+    if (!r.ok) setMsg({ tipo: "erro", texto: j.erro ?? `Não deu certo (resposta ${r.status} do servidor, sem detalhe). Tente de novo em 1 minuto.` });
     else setMsg({ tipo: "ok", texto: a === "boas-vindas" ? "E-mail de boas-vindas reenviado." : "Pronto." });
     router.refresh();
   }

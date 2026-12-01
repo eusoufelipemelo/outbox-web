@@ -17,7 +17,15 @@ async function boasVindas(email: string, nome: string | null) {
     return ok ? { ok: true, erro: "" } : { ok: false, erro: "SMTP não configurado." };
   } catch (e) {
     const err = e as { message?: string; code?: string; responseCode?: number };
-    return { ok: false, erro: `O servidor de e-mail recusou (${[err.code, err.responseCode].filter(Boolean).join(" ")}): ${String(err.message ?? e).slice(0, 220)}` };
+    const host = process.env.SMTP_HOST;
+    const porta = process.env.SMTP_PORT ?? "587";
+    const tempo = err.code === "ETIMEDOUT" || err.code === "ECONNECTION" || /timeout/i.test(String(err.message));
+    return {
+      ok: false,
+      erro: tempo
+        ? `O servidor de e-mail (${host}, porta ${porta}) não respondeu. A porta pode estar bloqueada no servidor do site. Erro: ${String(err.message ?? e).slice(0, 160)}`
+        : `O servidor de e-mail (${host}, porta ${porta}) recusou (${[err.code, err.responseCode].filter(Boolean).join(" ")}): ${String(err.message ?? e).slice(0, 200)}`,
+    };
   }
 }
 

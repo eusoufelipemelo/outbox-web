@@ -22,7 +22,16 @@ export async function enviarEmail({
   if (!host || !user || !pass) return false;
 
   const port = Number(process.env.SMTP_PORT ?? 587);
-  const transporter = nodemailer.createTransport({ host, port, secure: port === 465, auth: { user, pass } });
+  const transporter = nodemailer.createTransport({
+    host,
+    port,
+    secure: port === 465,
+    auth: { user, pass },
+    // Sem resposta do servidor de e-mail em 15 s, desiste com erro claro (em vez de travar a tela).
+    connectionTimeout: 15_000,
+    greetingTimeout: 15_000,
+    socketTimeout: 20_000,
+  });
   await transporter.sendMail({ from: `"${remetente}" <${user}>`, to: para, replyTo: responderPara, subject: assunto, text: texto, html });
   return true;
 }
