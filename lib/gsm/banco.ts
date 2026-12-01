@@ -105,8 +105,11 @@ export async function manterVivo(): Promise<{ ok: boolean; motivo?: string }> {
   const chave = process.env.GSM_SUPABASE_SERVICE_ROLE_KEY ?? "";
   if (!url || !chave) return { ok: false, motivo: `sem_config (url: ${url ? "ok" : "falta"}, chave: ${chave ? "ok" : "falta"})` };
   const tipo = chave.startsWith("sb_secret_") ? "sb_secret" : chave.startsWith("sb_publishable_") ? "publishable (errada)" : chave.startsWith("eyJ") ? "jwt" : "desconhecida";
-  const { error } = await db().from("gsm_membros").select("id", { head: true, count: "exact" }).limit(1);
-  return error ? { ok: false, motivo: `banco: ${error.code ?? ""} ${error.message ?? ""} (chave ${tipo}, ${chave.length} caracteres)`.slice(0, 300) } : { ok: true };
+  const limpa = /^[A-Za-z0-9_.-]+$/.test(chave) ? "só caracteres válidos" : "TEM caracteres inválidos (espaço, pontinhos ou quebra de linha)";
+  const { error, status } = await db().from("gsm_membros").select("id").limit(1);
+  return error
+    ? { ok: false, motivo: `banco ${status}: ${error.code ?? ""} ${error.message ?? ""} ${error.hint ?? ""} (chave ${tipo}, ${chave.length} caracteres, ${limpa}; url ${url.replace(/^https:\/\/([a-z0-9]{4})[a-z0-9]*/, "https://$1…")})`.slice(0, 400) }
+    : { ok: true };
 }
 
 /* ---------------- membros ---------------- */
