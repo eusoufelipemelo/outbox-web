@@ -13,6 +13,7 @@ import {
   Moon,
   PenSquare,
   Sun,
+  GraduationCap,
 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
@@ -21,6 +22,7 @@ const NAV = [
   { href: "/admin/posts/novo", label: "Novo post", icon: PenSquare },
   { href: "/admin/leads", label: "Leads", icon: Inbox },
   { href: "/admin/comentarios", label: "Comentários", icon: MessageCircle },
+  { href: "/admin/membros", label: "Membros GSM", icon: GraduationCap },
 ];
 
 export default function AdminShell({

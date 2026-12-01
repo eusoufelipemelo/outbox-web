@@ -1,0 +1,279 @@
+import "server-only";
+import { createAdminClient } from "@/lib/supabase/server";
+
+/**
+ * Dados da área de membros do Google Sem Mistério.
+ *
+ * Segurança: os compradores NÃO ganham conta no Supabase Auth do site. Lá,
+ * qualquer usuário autenticado é tratado como administrador (leads, blog).
+ * Por isso a área de membros tem login próprio (código por e-mail) e só o
+ * servidor acessa estas tabelas, com a service_role. As tabelas gsm_* têm RLS
+ * ligado e nenhuma política: pelo navegador, ninguém lê nada.
+ *
+ * Sem o Supabase configurado (no computador de quem desenvolve), usa uma
+ * memória de teste com o membro teste@gsm.test.
+ */
+
+export type Membro = {
+  id: string;
+  email: string;
+  nome: string | null;
+  status: "ativo" | "bloqueado" | "reembolsado";
+  acesso_ate: string;
+  origem: string;
+  pagamento_ref: string | null;
+  diagnostico: { inicial?: Diagnostico; final?: Diagnostico };
+  extras: Extras;
+  criado_em: string;
+  ultimo_acesso: string | null;
+};
+
+export type Diagnostico = { nota: number; respostas: boolean[]; em: string };
+
+/** Marcações das ferramentas (checklist feito, posts usados). */
+export type Extras = { checklist?: number[]; posts?: number[] };
+
+export type Progresso = {
+  dia: number;
+  passos: number[];
+  anotacao: string | null;
+  feito_em: string | null;
+};
+
+type Codigo = { id: string; email: string; codigo_hash: string; expira_em: string; tentativas: number; usado_em: string | null; criado_em: string };
+
+const usaMemoria = () => !createAdminClient() && process.env.NODE_ENV !== "production";
+
+/* ---------------- memória de teste ---------------- */
+type Memoria = {
+  membros: Membro[];
+  codigos: Codigo[];
+  sessoes: { token_hash: string; membro_id: string; expira_em: string }[];
+  progresso: (Progresso & { membro_id: string })[];
+};
+const g = globalThis as unknown as { __gsmMem?: Memoria };
+function mem(): Memoria {
+  if (!g.__gsmMem) {
+    const agora = new Date();
+    g.__gsmMem = {
+      membros: [
+        {
+          id: "00000000-0000-4000-8000-000000000001",
+          email: "teste@gsm.test",
+          nome: "Ana Teste",
+          status: "ativo",
+          acesso_ate: new Date(agora.getTime() + 365 * 864e5).toISOString(),
+          origem: "manual",
+          pagamento_ref: null,
+          diagnostico: {},
+          extras: {},
+          criado_em: agora.toISOString(),
+          ultimo_acesso: null,
+        },
+      ],
+      codigos: [],
+      sessoes: [],
+      progresso: [],
+    };
+  }
+  return g.__gsmMem;
+}
+const uuid = () => crypto.randomUUID();
+
+function db() {
+  const admin = createAdminClient();
+  if (!admin) throw new Error("Supabase não configurado");
+  return admin;
+}
+
+/* ---------------- membros ---------------- */
+export function normalizarEmail(email: string) {
+  return email.trim().toLowerCase();
+}
+
+export async function membroPorEmail(email: string): Promise<Membro | null> {
+  const e = normalizarEmail(email);
+  if (usaMemoria()) return mem().membros.find((m) => m.email === e) ?? null;
+  const { data } = await db().from("gsm_membros").select("*").eq("email", e).maybeSingle();
+  return (data as Membro) ?? null;
+}
+
+export async function membroPorId(id: string): Promise<Membro | null> {
+  if (usaMemoria()) return mem().membros.find((m) => m.id === id) ?? null;
+  const { data } = await db().from("gsm_membros").select("*").eq("id", id).maybeSingle();
+  return (data as Membro) ?? null;
+}
+
+export async function atualizarMembro(id: string, patch: Partial<Pick<Membro, "nome" | "status" | "acesso_ate" | "diagnostico" | "extras" | "ultimo_acesso">>) {
+  if (usaMemoria()) {
+    const m = mem().membros.find((x) => x.id === id);
+    if (m) Object.assign(m, patch);
+    return;
+  }
+  const { error } = await db().from("gsm_membros").update(patch).eq("id", id);
+  if (error) throw error;
+}
+
+export async function listarMembros(): Promise<Membro[]> {
+  if (usaMemoria()) return [...mem().membros];
+  const { data, error } = await db().from("gsm_membros").select("*").order("criado_em", { ascending: false }).limit(500);
+  if (error) throw error;
+  return (data as Membro[]) ?? [];
+}
+
+/** Cria o membro ou, se o e-mail já existe, renova o acesso e reativa. */
+export async function liberarMembro({ email, nome, dias, origem, pagamentoRef }: { email: string; nome?: string; dias: number; origem: string; pagamentoRef?: string }) {
+  const e = normalizarEmail(email);
+  const ate = new Date(Date.now() + dias * 864e5).toISOString();
+  const existente = await membroPorEmail(e);
+  if (existente) {
+    // Nunca encurta um acesso que já vai além do novo prazo.
+    const novoAte = new Date(existente.acesso_ate).getTime() > new Date(ate).getTime() ? existente.acesso_ate : ate;
+    await atualizarMembro(existente.id, { status: "ativo", acesso_ate: novoAte, nome: nome || existente.nome });
+    return { membro: { ...existente, status: "ativo" as const, acesso_ate: novoAte }, novo: false };
+  }
+  const novo: Membro = {
+    id: uuid(),
+    email: e,
+    nome: nome || null,
+    status: "ativo",
+    acesso_ate: ate,
+    origem,
+    pagamento_ref: pagamentoRef ?? null,
+    diagnostico: {},
+    extras: {},
+    criado_em: new Date().toISOString(),
+    ultimo_acesso: null,
+  };
+  if (usaMemoria()) {
+    mem().membros.push(novo);
+    return { membro: novo, novo: true };
+  }
+  const { data, error } = await db()
+    .from("gsm_membros")
+    .insert({ email: e, nome: nome || null, acesso_ate: ate, origem, pagamento_ref: pagamentoRef ?? null })
+    .select("*")
+    .single();
+  if (error) throw error;
+  return { membro: data as Membro, novo: true };
+}
+
+export function acessoValido(m: Membro | null): m is Membro {
+  return !!m && m.status === "ativo" && new Date(m.acesso_ate).getTime() > Date.now();
+}
+
+/* ---------------- códigos de acesso ---------------- */
+export async function codigosRecentes(email: string, desdeMs: number): Promise<number> {
+  const desde = new Date(Date.now() - desdeMs).toISOString();
+  if (usaMemoria()) return mem().codigos.filter((c) => c.email === email && c.criado_em > desde).length;
+  const { count } = await db().from("gsm_codigos").select("id", { count: "exact", head: true }).eq("email", email).gt("criado_em", desde);
+  return count ?? 0;
+}
+
+export async function criarCodigo(email: string, codigoHash: string, expiraEm: string) {
+  if (usaMemoria()) {
+    mem().codigos.push({ id: uuid(), email, codigo_hash: codigoHash, expira_em: expiraEm, tentativas: 0, usado_em: null, criado_em: new Date().toISOString() });
+    return;
+  }
+  const { error } = await db().from("gsm_codigos").insert({ email, codigo_hash: codigoHash, expira_em: expiraEm });
+  if (error) throw error;
+}
+
+/** O código mais recente ainda válido do e-mail. */
+export async function codigoAtivo(email: string): Promise<Codigo | null> {
+  const agora = new Date().toISOString();
+  if (usaMemoria()) {
+    return [...mem().codigos].reverse().find((c) => c.email === email && !c.usado_em && c.expira_em > agora) ?? null;
+  }
+  const { data } = await db()
+    .from("gsm_codigos")
+    .select("*")
+    .eq("email", email)
+    .is("usado_em", null)
+    .gt("expira_em", agora)
+    .order("criado_em", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return (data as Codigo) ?? null;
+}
+
+export async function atualizarCodigo(id: string, patch: { tentativas?: number; usado_em?: string }) {
+  if (usaMemoria()) {
+    const c = mem().codigos.find((x) => x.id === id);
+    if (c) Object.assign(c, patch);
+    return;
+  }
+  await db().from("gsm_codigos").update(patch).eq("id", id);
+}
+
+/* ---------------- sessões ---------------- */
+export async function criarSessao(tokenHash: string, membroId: string, expiraEm: string) {
+  if (usaMemoria()) {
+    mem().sessoes.push({ token_hash: tokenHash, membro_id: membroId, expira_em: expiraEm });
+    return;
+  }
+  const { error } = await db().from("gsm_sessoes").insert({ token_hash: tokenHash, membro_id: membroId, expira_em: expiraEm });
+  if (error) throw error;
+}
+
+export async function membroDaSessao(tokenHash: string): Promise<Membro | null> {
+  const agora = new Date().toISOString();
+  if (usaMemoria()) {
+    const s = mem().sessoes.find((x) => x.token_hash === tokenHash && x.expira_em > agora);
+    return s ? mem().membros.find((m) => m.id === s.membro_id) ?? null : null;
+  }
+  const { data } = await db()
+    .from("gsm_sessoes")
+    .select("membro_id, expira_em, gsm_membros(*)")
+    .eq("token_hash", tokenHash)
+    .gt("expira_em", agora)
+    .maybeSingle();
+  const m = (data as unknown as { gsm_membros: Membro | null } | null)?.gsm_membros;
+  return m ?? null;
+}
+
+export async function apagarSessao(tokenHash: string) {
+  if (usaMemoria()) {
+    mem().sessoes = mem().sessoes.filter((s) => s.token_hash !== tokenHash);
+    return;
+  }
+  await db().from("gsm_sessoes").delete().eq("token_hash", tokenHash);
+}
+
+/* ---------------- progresso ---------------- */
+export async function progressoDoMembro(membroId: string): Promise<Progresso[]> {
+  if (usaMemoria()) return mem().progresso.filter((p) => p.membro_id === membroId).map(({ membro_id: _, ...p }) => p);
+  const { data, error } = await db().from("gsm_progresso").select("dia, passos, anotacao, feito_em").eq("membro_id", membroId);
+  if (error) throw error;
+  return (data as Progresso[]) ?? [];
+}
+
+export async function salvarProgresso(membroId: string, dia: number, patch: Partial<Omit<Progresso, "dia">>) {
+  if (usaMemoria()) {
+    const lista = mem().progresso;
+    let p = lista.find((x) => x.membro_id === membroId && x.dia === dia);
+    if (!p) {
+      p = { membro_id: membroId, dia, passos: [], anotacao: null, feito_em: null };
+      lista.push(p);
+    }
+    Object.assign(p, patch);
+    return;
+  }
+  const { error } = await db()
+    .from("gsm_progresso")
+    .upsert({ membro_id: membroId, dia, ...patch, atualizado_em: new Date().toISOString() }, { onConflict: "membro_id,dia" });
+  if (error) throw error;
+}
+
+/** Só para a tela de membros do admin: quantos dias cada membro já concluiu. */
+export async function diasFeitosPorMembro(): Promise<Record<string, number>> {
+  if (usaMemoria()) {
+    const r: Record<string, number> = {};
+    for (const p of mem().progresso) if (p.feito_em) r[p.membro_id] = (r[p.membro_id] ?? 0) + 1;
+    return r;
+  }
+  const { data } = await db().from("gsm_progresso").select("membro_id").not("feito_em", "is", null).limit(20000);
+  const r: Record<string, number> = {};
+  for (const p of (data as { membro_id: string }[]) ?? []) r[p.membro_id] = (r[p.membro_id] ?? 0) + 1;
+  return r;
+}
