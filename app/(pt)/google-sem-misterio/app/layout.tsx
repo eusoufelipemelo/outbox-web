@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { googleSans } from "@/components/gsm/fonte";
 import "@/components/gsm/app/app.css";
+import "@/components/gsm/cookies.css";
+import FonteCookies from "@/components/gsm/FonteCookies";
 
 export const metadata: Metadata = {
   title: { default: "Google Sem Mistério", template: "%s | Google Sem Mistério" },
@@ -12,5 +14,10 @@ export const metadata: Metadata = {
 export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function LayoutApp({ children }: { children: React.ReactNode }) {
-  return <div className={`${googleSans.variable} gsm-appm`}>{children}</div>;
+  return (
+    <div className={`${googleSans.variable} gsm-appm`}>
+      {children}
+      <FonteCookies familia={googleSans.style.fontFamily} />
+    </div>
+  );
 }

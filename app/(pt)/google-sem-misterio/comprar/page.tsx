@@ -6,6 +6,8 @@ import { SeloGarantia } from "@/components/gsm/Telas";
 import { GSM } from "@/components/gsm/conteudo";
 import { googleSans } from "@/components/gsm/fonte";
 import "@/components/gsm/gsm.css";
+import "@/components/gsm/cookies.css";
+import FonteCookies from "@/components/gsm/FonteCookies";
 
 export const metadata: Metadata = {
   title: "Comprar o Google Sem Mistério",
@@ -64,6 +66,7 @@ export default async function Comprar({ searchParams }: Props) {
           <p className="gsm-compra__seguro">Pagamento seguro pela InfinitePay. Na próxima tela você escolhe Pix ou cartão.</p>
         </section>
       </main>
+      <FonteCookies familia={googleSans.style.fontFamily} />
     </div>
   );
 }

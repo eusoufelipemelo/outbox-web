@@ -12,6 +12,8 @@ import MapaPaises from "@/components/gsm/MapaPaises";
 import { AntesDepois, Celular, SeloGarantia, TelaBuscador, TelaHoje, TelaNota, TelaTarefa } from "@/components/gsm/Telas";
 import { SITE } from "@/lib/site";
 import "@/components/gsm/gsm.css";
+import "@/components/gsm/cookies.css";
+import FonteCookies from "@/components/gsm/FonteCookies";
 
 /** Google Sans (OFL, Google Fonts), servida pelo próprio site. */
 const googleSans = localFont({
@@ -494,6 +496,7 @@ export default function Page() {
         </div>
       </footer>
       <WhatsFlutuante />
+      <FonteCookies familia={googleSans.style.fontFamily} />
     </div>
   );
 }

@@ -6,6 +6,8 @@ import { googleSans } from "@/components/gsm/fonte";
 import { confirmarPagamento } from "@/lib/gsm/infinitepay";
 import { pedidoPorId } from "@/lib/gsm/banco";
 import "@/components/gsm/gsm.css";
+import "@/components/gsm/cookies.css";
+import FonteCookies from "@/components/gsm/FonteCookies";
 
 export const metadata: Metadata = { title: "Pagamento", robots: { index: false, follow: false } };
 export const dynamic = "force-dynamic";
@@ -66,6 +68,7 @@ export default async function Obrigado({ searchParams }: Props) {
           </>
         )}
       </main>
+      <FonteCookies familia={googleSans.style.fontFamily} />
     </div>
   );
 }
