@@ -635,3 +635,7 @@ body:has(.gsm-lp)::after { display: none; }
 @media (max-width: 900px) {
   .gsm-compra { grid-template-columns: minmax(0, 1fr); grid-template-areas: "texto" "resumo" "form"; padding-block: 24px 48px; gap: 20px; }
 }
+
+/* Preço: deixa claro que R$ 197 é no Pix */
+.gsm-preco-box__pix { font-size: 22px; font-weight: 500; letter-spacing: 0; color: var(--ink-muted); }
+.gsm-preco-box__cond b, .gsm-compra__cond b { font-weight: 500; color: var(--ink); }

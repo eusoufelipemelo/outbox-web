@@ -154,7 +154,7 @@ export const FAQ: { pergunta: string; resposta: string }[] = [
   {
     pergunta: "Quanto custa e como funciona o acesso?",
     resposta:
-      "R$ 197, pagamento único, em PIX ou no cartão em até 12 vezes. Depois do pagamento você recebe o acesso ao app, que vale por 1 ano, com as atualizações do método incluídas.",
+      "R$ 197 à vista no Pix. No cartão de crédito, você parcela em até 12 vezes, com juros (o valor de cada parcela aparece na tela de pagamento). Depois do pagamento você recebe na hora o acesso ao app, que vale por 1 ano, com as atualizações do método incluídas.",
   },
   {
     pergunta: "E se eu não gostar?",

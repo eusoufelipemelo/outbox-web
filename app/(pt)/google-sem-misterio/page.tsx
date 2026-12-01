@@ -154,7 +154,7 @@ export default function Page() {
               </p>
               <div className="gsm-hero__acoes">
                 <a href="#oferta" className="gsm-btn gsm-btn--primary gsm-btn--grande">
-                  Quero o app por {preco}
+                  Quero o app por {preco} no Pix
                 </a>
                 <a href="#diagnostico" className="gsm-btn gsm-btn--secundario gsm-btn--grande">
                   Fazer o diagnóstico grátis
@@ -279,9 +279,9 @@ export default function Page() {
             </ol>
             <div className="gsm-cta-faixa">
               <a href="#oferta" className="gsm-btn gsm-btn--primary gsm-btn--grande">
-                Quero o app por {preco}
+                Quero o app por {preco} no Pix
               </a>
-              <span className="gsm-mudo">Pagamento único. Acesso por 1 ano.</span>
+              <span className="gsm-mudo">{preco} à vista no Pix ou até 12x no cartão, com juros. Acesso por 1 ano.</span>
             </div>
           </div>
         </section>
@@ -419,15 +419,17 @@ export default function Page() {
                 <div className="gsm-preco-box">
                   <SeloGarantia />
                   <p className="gsm-preco-box__de">Menos do que um mês de qualquer agência</p>
-                  <p className="gsm-preco-box__valor">{preco}</p>
-                  <p className="gsm-preco-box__cond">Pagamento único · PIX ou até 12x no cartão</p>
+                  <p className="gsm-preco-box__valor">{preco} <span className="gsm-preco-box__pix">no Pix</span></p>
+                  <p className="gsm-preco-box__cond">
+                    <b>Valor à vista, somente no Pix.</b> No cartão de crédito, em até 12x com juros. O valor de cada parcela aparece na tela de pagamento.
+                  </p>
                   <p className="gsm-preco-box__garantia">
                     <b>Garantia de 7 dias.</b> Não gostou, devolvemos 100% do valor, sem perguntas.
                   </p>
                 </div>
                 <div className="gsm-oferta__compra">
                   <a href={LINK_COMPRA} className="gsm-btn gsm-btn--compra" target={GSM.infiniteTag && GSM.vendaAtiva ? undefined : "_blank"} rel="noopener">
-                    Comprar agora por {preco}
+                    Comprar agora
                   </a>
                   <p className="gsm-oferta__seguro">Pagamento seguro pelo InfinitePay. O acesso ao app chega no seu e-mail.</p>
                 </div>

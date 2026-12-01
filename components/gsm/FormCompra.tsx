@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-export default function FormCompra({ teste, preco }: { teste: boolean; preco: string }) {
+export default function FormCompra({ teste }: { teste: boolean }) {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [telefone, setTelefone] = useState("");
@@ -58,7 +58,7 @@ export default function FormCompra({ teste, preco }: { teste: boolean; preco: st
       </label>
       {erro ? <p className="gsm-form__erro" role="alert">{erro}</p> : null}
       <button type="submit" className="gsm-btn gsm-btn--compra" disabled={enviando}>
-        {enviando ? "Abrindo o pagamento..." : `Ir para o pagamento de ${preco}`}
+        {enviando ? "Abrindo o pagamento..." : "Ir para o pagamento"}
       </button>
     </form>
   );

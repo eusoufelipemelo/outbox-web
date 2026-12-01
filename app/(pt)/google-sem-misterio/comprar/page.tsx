@@ -51,14 +51,16 @@ export default async function Comprar({ searchParams }: Props) {
             {LEVA.map((t) => <li key={t}>{t}</li>)}
           </ul>
           <div className="gsm-compra__preco">
-            <span>Total</span>
+            <span>Total no Pix</span>
             <b>{preco}</b>
           </div>
-          <p className="gsm-compra__cond">Pagamento único. Pix ou até 12x no cartão. Garantia de 7 dias.</p>
+          <p className="gsm-compra__cond">
+            <b>{preco} é o valor à vista, somente no Pix.</b> No cartão de crédito, em até 12x com juros: o valor de cada parcela aparece na próxima tela. Garantia de 7 dias.
+          </p>
         </section>
 
         <section className="gsm-compra__form" aria-label="Seus dados">
-          <FormCompra teste={eTeste} preco={preco} />
+          <FormCompra teste={eTeste} />
           <p className="gsm-compra__seguro">Pagamento seguro pela InfinitePay. Na próxima tela você escolhe Pix ou cartão.</p>
         </section>
       </main>
