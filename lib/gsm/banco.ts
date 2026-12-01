@@ -1,14 +1,17 @@
 import "server-only";
-import { createAdminClient } from "@/lib/supabase/server";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 /**
  * Dados da área de membros do Google Sem Mistério.
  *
- * Segurança: os compradores NÃO ganham conta no Supabase Auth do site. Lá,
- * qualquer usuário autenticado é tratado como administrador (leads, blog).
- * Por isso a área de membros tem login próprio (código por e-mail) e só o
- * servidor acessa estas tabelas, com a service_role. As tabelas gsm_* têm RLS
- * ligado e nenhuma política: pelo navegador, ninguém lê nada.
+ * Banco próprio: um projeto Supabase só do produto (conta felipe@outboxgroup.com.br),
+ * separado do banco do site. Variáveis no Easypanel: GSM_SUPABASE_URL e
+ * GSM_SUPABASE_SERVICE_ROLE_KEY (a chave secreta, só no servidor).
+ *
+ * Segurança: os compradores não ganham conta no Supabase Auth. A área de
+ * membros tem login próprio (código por e-mail) e só o servidor acessa estas
+ * tabelas. As tabelas gsm_* têm RLS ligado e nenhuma política: pelo
+ * navegador, ninguém lê nada.
  *
  * Sem o Supabase configurado (no computador de quem desenvolve), usa uma
  * memória de teste com o membro teste@gsm.test.
@@ -42,7 +45,16 @@ export type Progresso = {
 
 type Codigo = { id: string; email: string; codigo_hash: string; expira_em: string; tentativas: number; usado_em: string | null; criado_em: string };
 
-const usaMemoria = () => !createAdminClient() && process.env.NODE_ENV !== "production";
+let cliente: SupabaseClient | null = null;
+function gsmClient(): SupabaseClient | null {
+  const url = process.env.GSM_SUPABASE_URL;
+  const chave = process.env.GSM_SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !chave) return null;
+  cliente ??= createClient(url, chave, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
+  return cliente;
+}
+
+const usaMemoria = () => !gsmClient() && process.env.NODE_ENV !== "production";
 
 /* ---------------- memória de teste ---------------- */
 type Memoria = {
@@ -81,9 +93,16 @@ function mem(): Memoria {
 const uuid = () => crypto.randomUUID();
 
 function db() {
-  const admin = createAdminClient();
-  if (!admin) throw new Error("Supabase não configurado");
-  return admin;
+  const c = gsmClient();
+  if (!c) throw new Error("Banco do Google Sem Mistério não configurado (GSM_SUPABASE_URL e GSM_SUPABASE_SERVICE_ROLE_KEY)");
+  return c;
+}
+
+/** Consulta leve para o projeto gratuito do Supabase não ser pausado por falta de uso. */
+export async function manterVivo() {
+  if (usaMemoria()) return true;
+  const { error } = await db().from("gsm_membros").select("id", { head: true, count: "exact" }).limit(1);
+  return !error;
 }
 
 /* ---------------- membros ---------------- */

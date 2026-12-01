@@ -1,10 +1,10 @@
 -- ============================================================
 -- Google Sem Mistério: área de membros (dez/2026)
--- Rodar no SQL Editor do Supabase do SITE (projeto fqfisqifwtaavxdttypy).
+-- Rodar no SQL Editor do projeto Supabase PRÓPRIO do produto
+-- (conta felipe@outboxgroup.com.br), separado do banco do site.
 --
 -- Segurança: RLS ligado e NENHUMA política. Só o servidor do site acessa,
--- com a service_role. Os compradores não ganham conta no Supabase Auth
--- (lá, qualquer usuário autenticado é tratado como admin do site).
+-- com a chave secreta (GSM_SUPABASE_SERVICE_ROLE_KEY no Easypanel).
 -- ============================================================
 
 create table if not exists public.gsm_membros (
