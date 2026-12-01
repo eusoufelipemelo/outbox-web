@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { GSM } from "@/components/gsm/conteudo";
 import { atualizarPedido, criarPedido } from "@/lib/gsm/banco";
 import { criarLinkCheckout } from "@/lib/gsm/infinitepay";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, isSupabaseConfigured } from "@/lib/supabase/server";
 
 const TENTATIVAS = new Map<string, { n: number; reset: number }>();
 
@@ -27,9 +27,12 @@ export async function POST(request: Request) {
   // Compra de teste de R$ 1,00: só para quem está logado no painel do site.
   let teste = false;
   if (body?.teste) {
-    const supabase = await createClient();
-    const { data: { user } } = await supabase.auth.getUser();
-    teste = !!user;
+    if (!isSupabaseConfigured) teste = process.env.NODE_ENV !== "production";
+    else {
+      const supabase = await createClient();
+      const { data: { user } } = await supabase.auth.getUser();
+      teste = !!user;
+    }
   }
 
   try {

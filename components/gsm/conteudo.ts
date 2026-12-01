@@ -7,13 +7,15 @@ export const GSM = {
   preco: 197,
   og: "/google-sem-misterio-og.jpg?v=3",
   /** InfiniteTag da conta InfinitePay, sem o "$" (é pública). Vazia: o botão de compra leva ao WhatsApp. */
-  infiniteTag: "",
+  infiniteTag: "outboxgroup",
+  /** Liga os botões de compra da landing na página de compra. Desligado: os botões levam ao WhatsApp (a /comprar continua funcionando para teste). */
+  vendaAtiva: false,
   whatsapp: "5547996597775",
   mensagemWhatsapp: "Olá, Felipe! Vim pela página do Google Sem Mistério e quero comprar o método.",
 } as const;
 
 /** Para onde vão os botões de compra: a página de compra (checkout InfinitePay) ou, sem a InfiniteTag, o WhatsApp. */
-export const LINK_COMPRA = GSM.infiniteTag
+export const LINK_COMPRA = GSM.infiniteTag && GSM.vendaAtiva
   ? `${GSM.rota}/comprar`
   : `https://wa.me/${GSM.whatsapp}?text=${encodeURIComponent(GSM.mensagemWhatsapp)}`;
 
