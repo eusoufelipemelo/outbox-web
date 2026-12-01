@@ -99,10 +99,14 @@ function db() {
 }
 
 /** Consulta leve para o projeto gratuito do Supabase não ser pausado por falta de uso. */
-export async function manterVivo() {
-  if (usaMemoria()) return true;
+export async function manterVivo(): Promise<{ ok: boolean; motivo?: string }> {
+  if (usaMemoria()) return { ok: true, motivo: "memoria" };
+  const url = process.env.GSM_SUPABASE_URL ?? "";
+  const chave = process.env.GSM_SUPABASE_SERVICE_ROLE_KEY ?? "";
+  if (!url || !chave) return { ok: false, motivo: `sem_config (url: ${url ? "ok" : "falta"}, chave: ${chave ? "ok" : "falta"})` };
+  const tipo = chave.startsWith("sb_secret_") ? "sb_secret" : chave.startsWith("sb_publishable_") ? "publishable (errada)" : chave.startsWith("eyJ") ? "jwt" : "desconhecida";
   const { error } = await db().from("gsm_membros").select("id", { head: true, count: "exact" }).limit(1);
-  return !error;
+  return error ? { ok: false, motivo: `banco: ${error.code ?? ""} ${error.message ?? ""} (chave ${tipo}, ${chave.length} caracteres)`.slice(0, 300) } : { ok: true };
 }
 
 /* ---------------- membros ---------------- */
