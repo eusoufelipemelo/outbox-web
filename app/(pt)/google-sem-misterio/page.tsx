@@ -383,7 +383,7 @@ export default function Page() {
               <h2 id="gsm-autor-titulo">Quem criou o método</h2>
               <Barra />
               <p className="gsm-lead">
-                Felipe Melo é fundador da OutBox Group, agência de tecnologia de Santa Cruz do Rio Pardo (SP). O Google Sem Mistério é o mesmo método que a
+                Felipe Melo é fundador da OutBox Group. O Google Sem Mistério é o mesmo método que a
                 OutBox aplica nos clientes com o OutBox CMS, o sistema que escreve artigos com nota 100 em SEO e GEO e publica no Google, agora em um app
                 para você fazer sozinho.
               </p>

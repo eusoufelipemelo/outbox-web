@@ -165,7 +165,7 @@ export const FAQ: { pergunta: string; resposta: string }[] = [
   {
     pergunta: "Quem está por trás do método?",
     resposta:
-      "A OutBox Group, agência de tecnologia de Santa Cruz do Rio Pardo (SP), fundada por Felipe Melo. É o mesmo método que a OutBox aplica nos clientes com o OutBox CMS, agora em formato para você fazer sozinho.",
+      "A OutBox Group, fundada por Felipe Melo. É o mesmo método que a OutBox aplica nos clientes com o OutBox CMS, agora em formato para você fazer sozinho.",
   },
 ];
 
