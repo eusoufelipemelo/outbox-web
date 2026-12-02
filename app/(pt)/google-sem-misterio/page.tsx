@@ -283,7 +283,7 @@ export default function Page() {
             </ol>
             <div className="gsm-cta-faixa">
               <a href="#oferta" className="gsm-btn gsm-btn--primary gsm-btn--grande">
-                Quero o app por {preco} no Pix
+                Quero o app
               </a>
               <span className="gsm-mudo">{preco} à vista no Pix ou {GSM.parcela.vezes}x de {GSM.parcela.valor} no cartão. Acesso por 1 ano.</span>
             </div>
