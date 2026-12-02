@@ -42,7 +42,7 @@ body:has(.gsm-appm) [data-aviso-cookies] { bottom: calc(84px + env(safe-area-ins
 :where(.gsm-appm) :where(ul, ol) { padding: 0; list-style: none; }
 :where(.gsm-appm) a { color: var(--blue-ink); }
 .gsm-appm :focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; border-radius: 8px; }
-.gsm-appm button { font: inherit; color: inherit; }
+:where(.gsm-appm) button { font: inherit; color: inherit; }
 .gsm-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* Cores por semana */
