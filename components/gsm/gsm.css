@@ -357,6 +357,7 @@ body:has(.gsm-lp)::after { display: none; }
 .gsm-telas h3 { margin-top: 20px; font-size: 18px; }
 .gsm-telas p { margin-top: 4px; font-size: 14.5px; color: var(--ink-muted); max-width: 26ch; }
 .gsm-cta-faixa { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 20px; margin-top: 40px; }
+.gsm-cta-faixa .gsm-btn { width: 100%; max-width: 440px; }
 
 /* Antes e depois */
 .gsm-ad { margin-top: 36px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 900px; margin-inline: auto; }
