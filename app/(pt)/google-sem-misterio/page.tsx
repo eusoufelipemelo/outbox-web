@@ -157,7 +157,7 @@ export default function Page() {
               </p>
               <div className="gsm-hero__acoes">
                 <a href="#oferta" className="gsm-btn gsm-btn--primary gsm-btn--grande">
-                  Quero o app por {preco} no Pix
+                  Quero o app
                 </a>
                 <a href="#diagnostico" className="gsm-btn gsm-btn--secundario gsm-btn--grande">
                   Fazer o diagnóstico grátis
