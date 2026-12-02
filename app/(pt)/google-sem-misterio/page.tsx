@@ -7,6 +7,7 @@ import Depoimentos3D from "@/components/gsm/Depoimentos3D";
 import FacaPorMim from "@/components/gsm/FacaPorMim";
 import { Logo } from "@/components/gsm/Logo";
 import WhatsFlutuante from "@/components/gsm/WhatsFlutuante";
+import RolagemSuave from "@/components/gsm/RolagemSuave";
 import { FAQ, GSM, LINK_COMPRA, LUGARES, OFERTA, SEMANAS } from "@/components/gsm/conteudo";
 import MapaPaises from "@/components/gsm/MapaPaises";
 import { AntesDepois, Celular, SeloGarantia, TelaBuscador, TelaHoje, TelaNota, TelaTarefa } from "@/components/gsm/Telas";
@@ -496,6 +497,7 @@ export default function Page() {
         </div>
       </footer>
       <WhatsFlutuante />
+      <RolagemSuave />
       <FonteCookies familia={googleSans.style.fontFamily} />
     </div>
   );
