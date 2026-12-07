@@ -50,6 +50,7 @@ export default function CookieConsent() {
     } catch {
       // Sem armazenamento disponível: apenas fecha o aviso.
     }
+    window.dispatchEvent(new Event("outbox:cookies"));
     setSaindo(true);
     setTimeout(() => setVisivel(false), 320);
   }

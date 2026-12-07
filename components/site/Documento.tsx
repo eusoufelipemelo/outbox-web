@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { SITE } from "@/lib/site";
 import CookieConsent from "@/components/site/CookieConsent";
 import Atribuicao from "@/components/site/Atribuicao";
+import Placar from "@/components/site/Placar";
 import { HTML_LANG, type Locale } from "@/lib/i18n/config";
 import { DICIONARIOS } from "@/lib/i18n/dicionarios";
 import { I18nProvider } from "@/lib/i18n/client";
@@ -70,6 +71,7 @@ export default function Documento({ locale, children }: { locale: Locale; childr
           {children}
           <CookieConsent />
           <Atribuicao />
+          <Placar />
         </I18nProvider>
       </body>
     </html>

@@ -21,8 +21,9 @@ export default function Cookies() {
       <h2>2. O que usamos hoje</h2>
       <p>
         Sendo direto: <strong>este site não usa cookies de publicidade nem de
-        rastreamento</strong>. Não temos pixel de rede social, não temos
-        ferramenta de análise de audiência e não montamos perfil de navegação.
+        rastreamento</strong>. Não temos pixel de rede social e não montamos
+        perfil de navegação. A única medição de audiência é o placar descrito
+        abaixo, e ele só liga se você aceitar.
       </p>
       <p>A lista completa do que é guardado no seu navegador:</p>
 
@@ -56,8 +57,13 @@ export default function Cookies() {
 
       <h3>Análise e marketing</h3>
       <p>
-        Nenhum no momento. Se um dia passarmos a usar, esta página será atualizada
-        antes, e a ferramenta só será carregada se você aceitar.
+        <strong>Placar de visitas e contatos</strong> (OutBox CMS): se você
+        aceitar os cookies, contamos de forma agregada de onde as visitas chegam
+        (por exemplo, uma busca no Google) e os cliques nos botões de contato,
+        como WhatsApp e telefone. Não usa cookie, não guarda o seu IP e não
+        identifica você. Enquanto a aba estiver aberta, o navegador guarda a
+        origem da visita (obx_placar), que some quando você fecha a aba. Se você
+        recusar, nada disso é carregado.
       </p>
 
       <h2>3. Serviços externos</h2>
